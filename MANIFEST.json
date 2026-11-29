@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "35c0e2f9d48cb83e300fa49299032977463c70f9e31cd5c3f93f7c7f19b5a747",
+      "bytes": 101
+    },
+    {
+      "path": "Build_Influence_Observatory_Step_by_Step.ipynb",
+      "sha256": "173901f589747aa667ab25702d038f3e469cfffe7082c28807d23b665697f196",
+      "bytes": 71875
+    },
+    {
+      "path": "DATA_CARD.md",
+      "sha256": "699a48ee43a57715ada25143ce36b3479a6dc53b58ce183991b6f470bb17c8da",
+      "bytes": 2000
+    },
+    {
+      "path": "Influence_Observatory.html",
+      "sha256": "a21b1d328f094e4f75caff5691f3c66cf3bdd4c88c022d21dfe820b8969c8878",
+      "bytes": 230354
+    },
+    {
+      "path": "README.md",
+      "sha256": "19516c9395ef1a2942d599f8540aad3b64d7f5ca791ee80388bf074d9d7526a7",
+      "bytes": 8215
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "8efd99fe1728558471ad0298e08ae8349527efdff733e1f117e4f4e769978766",
+      "bytes": 1981
+    },
+    {
+      "path": "benchmarks/browser_validation.json",
+      "sha256": "8aec634a1dcd96a801b2b14558fe0f5e6ce66a8a136e0cb919097542630b2315",
+      "bytes": 930
+    },
+    {
+      "path": "benchmarks/notebook_validation.json",
+      "sha256": "5be032af4f25c5bcade35b1b0123359a6d39454cf09e733417ccde735e7e16ab",
+      "bytes": 570
+    },
+    {
+      "path": "benchmarks/package_validation.json",
+      "sha256": "8c1f8d0f0fcaf5b85234d9ade40229567c0e50c3d6381ed0d52052ae9b22adad",
+      "bytes": 208
+    },
+    {
+      "path": "benchmarks/python_validation.json",
+      "sha256": "2c95d6ebb35b1cacba72b126b5f584427658525dd1a23fb1b3df7365ba393e56",
+      "bytes": 100
+    },
+    {
+      "path": "benchmarks/reference_analysis.json",
+      "sha256": "64a19233c7c54c5354cead5adc1173c2e0eb86a32899c765243476a46389d75a",
+      "bytes": 1066
+    },
+    {
+      "path": "data/demo_posts.csv",
+      "sha256": "8a0fd6f2bb17f34e074e74952714928d59ec6e6b28d9320693946f3af47152c1",
+      "bytes": 65323
+    },
+    {
+      "path": "data/demo_truth.json",
+      "sha256": "a1fc62c0c623b2d47d252fb865f485d76396f35da9751ed0d1b1d49a707ba921",
+      "bytes": 1561
+    },
+    {
+      "path": "influence_observatory/__init__.py",
+      "sha256": "d9e0fc5b7ca8ab095fc871c3998153aa3659853defa0d6c1cf3a1c75ffaec2cc",
+      "bytes": 95
+    },
+    {
+      "path": "influence_observatory/__main__.py",
+      "sha256": "ee0d710f0a2b5adc0a46cb2136010800694b748e08855ba07e96d0320c2ce671",
+      "bytes": 2140
+    },
+    {
+      "path": "influence_observatory/core.py",
+      "sha256": "f585d4ef64ebd8631ce40ed3f41ac4705cab41d8aa99e9f27d59af709b1a68d0",
+      "bytes": 11215
+    },
+    {
+      "path": "influence_observatory/demo.py",
+      "sha256": "97285d5bbdf603b0c37d10a4a9f640f4f4c2ce1e271d61631726e96be02c577a",
+      "bytes": 3248
+    },
+    {
+      "path": "influence_observatory/explorer.html",
+      "sha256": "47a36fe96354288598c8420a2ae57ea9c63b9a9c1c979af10a9d2737a22eeecf",
+      "bytes": 29367
+    },
+    {
+      "path": "influence_observatory/report.py",
+      "sha256": "53ef0acf2babf7a52ab78f957403340a296058df9ef45f62d047b2a0a7acfac2",
+      "bytes": 1710
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "84116cf44ee2996e569c6877e1e18be8bc8eb26afea2060186d7e41c74a7a2be",
+      "bytes": 501
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "sha256": "256fa80617597cf163fbf5f0f066afa50b710d63e1bae98680e7abc719659fed",
+      "bytes": 9742
+    },
+    {
+      "path": "tools/build_notebook.py",
+      "sha256": "f4599db750b7eb2850f6e9015bf4bf5e41decca60076914b7b3dbaf11f83279a",
+      "bytes": 30127
+    },
+    {
+      "path": "tools/validate_explorer.py",
+      "sha256": "b18d4f512b7f7c2f939754160ce65754625657c0da5751948aacdd73d0cea5a4",
+      "bytes": 8480
+    },
+    {
+      "path": "tools/validate_notebook.py",
+      "sha256": "a5c380a60cf4f29e0325e3409e8e9bdd9bb6dbb8bc0b56dc07ca760084378336",
+      "bytes": 4507
+    }
+  ]
+}

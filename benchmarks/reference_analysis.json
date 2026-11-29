@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0",
+  "dataset_sha256": "8a0fd6f2bb17f34e074e74952714928d59ec6e6b28d9320693946f3af47152c1",
+  "posts": 553,
+  "accounts": 44,
+  "parameters": {
+    "window_seconds": 60,
+    "minimum_distinct_links": 3
+  },
+  "synthetic_evaluation": {
+    "true_positive_pairs": 21,
+    "false_positive_pairs": 0,
+    "false_negative_pairs": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "reference_randomization": {
+    "observed_edges": 21,
+    "shuffled_edge_counts": [
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1,
+      0,
+      3,
+      1,
+      1,
+      3,
+      2,
+      4,
+      2,
+      1,
+      1,
+      3,
+      1,
+      2,
+      1,
+      3,
+      1,
+      3,
+      0,
+      0,
+      2,
+      3,
+      4
+    ],
+    "shuffled_mean": 1.6129032258064515,
+    "repeats": 31,
+    "seed": 100,
+    "window_seconds": 60,
+    "min_objects": 3,
+    "signal": "url",
+    "method": "Account labels shuffled within UTC-hour buckets"
+  },
+  "scope": "Fictional generator only; no real-world accuracy or attribution claim."
+}

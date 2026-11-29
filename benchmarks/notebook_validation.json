@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "project",
+    "status": "passed",
+    "code_cells": 33,
+    "explanation_cells": 24,
+    "svg_outputs": 3,
+    "schema_validation": "passed",
+    "python_version": "3.12.14",
+    "execution": "Fresh IPython process; no Jupyter server or kernel-transport test"
+  },
+  {
+    "mode": "standalone",
+    "status": "passed",
+    "code_cells": 33,
+    "explanation_cells": 24,
+    "svg_outputs": 3,
+    "schema_validation": "passed",
+    "python_version": "3.12.14",
+    "execution": "Fresh IPython process; no Jupyter server or kernel-transport test"
+  }
+]

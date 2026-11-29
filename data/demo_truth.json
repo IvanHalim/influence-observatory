@@ -1,0 +1,108 @@
+{
+  "dataset": "Entirely synthetic; no real accounts or events",
+  "seed": 17,
+  "groups": {
+    "synchronized_example": [
+      "acct_031",
+      "acct_032",
+      "acct_033",
+      "acct_034",
+      "acct_035",
+      "acct_036"
+    ],
+    "legitimate_volunteers": [
+      "acct_037",
+      "acct_038",
+      "acct_039",
+      "acct_040"
+    ]
+  },
+  "coordinated_pairs": [
+    [
+      "acct_031",
+      "acct_032"
+    ],
+    [
+      "acct_031",
+      "acct_033"
+    ],
+    [
+      "acct_031",
+      "acct_034"
+    ],
+    [
+      "acct_031",
+      "acct_035"
+    ],
+    [
+      "acct_031",
+      "acct_036"
+    ],
+    [
+      "acct_032",
+      "acct_033"
+    ],
+    [
+      "acct_032",
+      "acct_034"
+    ],
+    [
+      "acct_032",
+      "acct_035"
+    ],
+    [
+      "acct_032",
+      "acct_036"
+    ],
+    [
+      "acct_033",
+      "acct_034"
+    ],
+    [
+      "acct_033",
+      "acct_035"
+    ],
+    [
+      "acct_033",
+      "acct_036"
+    ],
+    [
+      "acct_034",
+      "acct_035"
+    ],
+    [
+      "acct_034",
+      "acct_036"
+    ],
+    [
+      "acct_035",
+      "acct_036"
+    ],
+    [
+      "acct_037",
+      "acct_038"
+    ],
+    [
+      "acct_037",
+      "acct_039"
+    ],
+    [
+      "acct_037",
+      "acct_040"
+    ],
+    [
+      "acct_038",
+      "acct_039"
+    ],
+    [
+      "acct_038",
+      "acct_040"
+    ],
+    [
+      "acct_039",
+      "acct_040"
+    ]
+  ],
+  "target": "Repeated synchronized sharing, including legitimate coordination",
+  "limitation": "Generator labels do not measure deception, intent, sponsorship or impact."
+}

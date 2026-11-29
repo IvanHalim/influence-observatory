@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "wheel_contains_html_template": true,
+  "isolated_installed_cli_demo": "passed",
+  "isolated_installed_cli_csv": "passed",
+  "runtime_dependencies": "Python standard library only"
+}

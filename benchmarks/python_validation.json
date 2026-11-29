@@ -1,0 +1,5 @@
+{
+  "command": "python -m unittest discover -s tests -q",
+  "status": "passed",
+  "tests_run": 28
+}

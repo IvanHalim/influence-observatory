@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "engine": "Chromium via Playwright",
+  "checks": [
+    "default dataset metrics and components",
+    "Python/JavaScript agreement across 24 settings; fixed reference unchanged",
+    "pair filtering, selection and source-post evidence",
+    "keyboard interaction on graph edges and nodes",
+    "CSV exports all selected pairs and evidence IDs",
+    "empty results and disabled export",
+    "CSV instructions dialog and keyboard dismissal",
+    "390px mobile layout without horizontal overflow; controls remain functional",
+    "imported text remains inert; imported mode has no synthetic labels",
+    "notebook-built standalone application and input validation",
+    "no JavaScript errors or automatic HTTP requests"
+  ],
+  "scorer_configurations": 24,
+  "viewports": [
+    [
+      1440,
+      1100
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "javascript_errors": [],
+  "automatic_http_requests": []
+}
