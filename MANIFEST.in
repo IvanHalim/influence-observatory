@@ -1,0 +1,7 @@
+include README.md CHANGELOG.md DATA_CARD.md ROADMAP.md IMPLEMENTATION_STATUS.md VALIDATION_REPORT.md MANIFEST.json
+include Build_Influence_Observatory_Step_by_Step.ipynb Influence_Observatory.html
+recursive-include influence_observatory *.html *.js
+recursive-include data *.csv *.json
+recursive-include benchmarks *.json
+recursive-include tests *.py
+recursive-include tools *.py

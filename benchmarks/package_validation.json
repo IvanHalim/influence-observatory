@@ -1,7 +1,17 @@
 {
+  "version": "0.3.0",
   "status": "passed",
-  "wheel_contains_html_template": true,
-  "isolated_installed_cli_demo": "passed",
-  "isolated_installed_cli_csv": "passed",
-  "runtime_dependencies": "Python standard library only"
+  "python": "3.12.14",
+  "wheel_build": "passed",
+  "sdist_build": "passed",
+  "clean_runtime_environment": true,
+  "optional_dependencies_installed": [],
+  "checks": [
+    "Isolated wheel CLI runs from an empty directory under python -I",
+    "Zero-dependency lightweight demo produces 78-post schema-v3 report",
+    "Wheel includes HTML template and JavaScript scorer",
+    "Source distribution includes notebook, validation tools and datasets",
+    "No unreplaced HTML placeholders"
+  ],
+  "github_push_performed": false
 }

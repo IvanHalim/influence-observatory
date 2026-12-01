@@ -1,0 +1,212 @@
+{
+  "dataset": "Entirely fictional content and temporal scenarios",
+  "seed": 17,
+  "target": "Generator-planted recurring relationships, including legitimate volunteers",
+  "coordinated_pairs": [
+    [
+      "copy_A",
+      "copy_B"
+    ],
+    [
+      "rewrite_A",
+      "rewrite_B"
+    ],
+    [
+      "delayed_A",
+      "delayed_B"
+    ],
+    [
+      "volunteer_A",
+      "volunteer_B"
+    ]
+  ],
+  "similar_post_pairs": [
+    [
+      "content_0001",
+      "content_0002"
+    ],
+    [
+      "content_0003",
+      "content_0004"
+    ],
+    [
+      "content_0005",
+      "content_0006"
+    ],
+    [
+      "content_0007",
+      "content_0008"
+    ],
+    [
+      "content_0009",
+      "content_0010"
+    ],
+    [
+      "content_0011",
+      "content_0012"
+    ],
+    [
+      "content_0013",
+      "content_0014"
+    ],
+    [
+      "content_0015",
+      "content_0016"
+    ],
+    [
+      "content_0017",
+      "content_0018"
+    ],
+    [
+      "content_0019",
+      "content_0020"
+    ],
+    [
+      "content_0021",
+      "content_0022"
+    ],
+    [
+      "content_0023",
+      "content_0024"
+    ],
+    [
+      "content_0025",
+      "content_0026"
+    ],
+    [
+      "content_0027",
+      "content_0028"
+    ],
+    [
+      "content_0029",
+      "content_0030"
+    ],
+    [
+      "content_0031",
+      "content_0032"
+    ],
+    [
+      "content_0033",
+      "content_0034"
+    ],
+    [
+      "content_0035",
+      "content_0036"
+    ],
+    [
+      "content_0037",
+      "content_0038"
+    ],
+    [
+      "content_0039",
+      "content_0040"
+    ],
+    [
+      "content_0041",
+      "content_0042"
+    ],
+    [
+      "content_0043",
+      "content_0044"
+    ],
+    [
+      "content_0045",
+      "content_0046"
+    ],
+    [
+      "content_0047",
+      "content_0048"
+    ],
+    [
+      "content_0049",
+      "content_0050"
+    ],
+    [
+      "content_0051",
+      "content_0052"
+    ],
+    [
+      "content_0053",
+      "content_0054"
+    ],
+    [
+      "content_0055",
+      "content_0056"
+    ],
+    [
+      "content_0057",
+      "content_0058"
+    ],
+    [
+      "content_0059",
+      "content_0060"
+    ],
+    [
+      "content_0061",
+      "content_0062"
+    ],
+    [
+      "content_0063",
+      "content_0064"
+    ]
+  ],
+  "scenarios": {
+    "exact_duplication": {
+      "accounts": [
+        "copy_A",
+        "copy_B"
+      ],
+      "planted_relationship": true
+    },
+    "paraphrase": {
+      "accounts": [
+        "rewrite_A",
+        "rewrite_B"
+      ],
+      "planted_relationship": true
+    },
+    "independent_convergence": {
+      "accounts": [
+        "reader_A",
+        "reader_B"
+      ],
+      "planted_relationship": false
+    },
+    "ordinary_reposting": {
+      "accounts": [
+        "repost_A",
+        "repost_B"
+      ],
+      "planted_relationship": false
+    },
+    "shared_news": {
+      "accounts": [
+        "news_A",
+        "news_B"
+      ],
+      "planted_relationship": false
+    },
+    "opposing_viewpoints": {
+      "accounts": [
+        "debate_A",
+        "debate_B"
+      ],
+      "planted_relationship": false
+    },
+    "recurring_delayed": {
+      "accounts": [
+        "delayed_A",
+        "delayed_B"
+      ],
+      "planted_relationship": true
+    },
+    "legitimate_volunteers": {
+      "accounts": [
+        "volunteer_A",
+        "volunteer_B"
+      ],
+      "planted_relationship": true
+    }
+  },
+  "limitation": "Planted relationships are an evaluation target, not an intent judgment. Independent news and opposing viewpoints can score highly."
+}

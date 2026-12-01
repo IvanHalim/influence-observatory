@@ -63,3 +63,72 @@ def make_demo(seed=17):
              "target": "Repeated synchronized sharing, including legitimate coordination",
              "limitation": "Generator labels do not measure deception, intent, sponsorship or impact."}
     return sorted(posts, key=lambda p: (p.timestamp, p.post_id)), truth
+
+
+def make_content_demo(seed=17):
+    """Multi-month, deliberately confounded fixture; never used to train a model."""
+    rng = random.Random(seed)
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    posts, scenarios, positive, similar_posts = [], {}, [], []
+
+    def add(account, days, text, url=""):
+        post = Post(f"content_{len(posts)+1:04d}", account,
+                    start + timedelta(days=days, seconds=rng.randrange(30)), text, url)
+        posts.append(post)
+        return post.post_id
+
+    subjects = ["library renovation", "river monitoring", "bus timetable", "park restoration"]
+    for scenario, a, b, planted, delay in [
+        ("exact_duplication", "copy_A", "copy_B", True, 30/86400),
+        ("paraphrase", "rewrite_A", "rewrite_B", True, 2),
+        ("independent_convergence", "reader_A", "reader_B", False, 4),
+        ("ordinary_reposting", "repost_A", "repost_B", False, 1/24),
+        ("shared_news", "news_A", "news_B", False, 10/86400),
+        ("opposing_viewpoints", "debate_A", "debate_B", False, 1),
+        ("recurring_delayed", "delayed_A", "delayed_B", True, 12),
+        ("legitimate_volunteers", "volunteer_A", "volunteer_B", True, 20/86400),
+    ]:
+        scenarios[scenario] = {"accounts": [a, b], "planted_relationship": planted}
+        if planted:
+            positive.append([a, b])
+        for event, subject in enumerate(subjects):
+            day = event * 28
+            url = f"https://example.org/{scenario}/{event}"
+            left = f"The {subject} project publishes its quarterly schedule for public review."
+            right = left
+            if scenario == "paraphrase":
+                left = f"Residents can review the upcoming {subject} schedule at the town hall."
+                right = f"Visit the civic center to inspect plans for next season's {subject}."
+            elif scenario == "independent_convergence":
+                left = f"We need better {subject} plans and transparent public funding."
+                right = f"Transparent public funding and better {subject} plans are needed."
+            elif scenario == "ordinary_reposting":
+                # Many reposts of one item must still contribute only one event.
+                left = right = "Public service reminder: the fictional library is open on weekdays."
+                url = "https://example.org/repost/notice"
+            elif scenario == "shared_news":
+                left = right = f"Breaking public bulletin: a new {subject} schedule was announced today."
+            elif scenario == "opposing_viewpoints":
+                left = f"I support the proposed {subject} plan because the costs are justified."
+                right = f"I oppose the proposed {subject} plan because the costs are not justified."
+            elif scenario == "recurring_delayed":
+                left = f"Public records about {subject} deserve careful review this quarter."
+                right = f"This quarter deserves careful review of public records about {subject}."
+            elif scenario == "legitimate_volunteers":
+                left = right = f"Volunteer invitation: help explain the {subject} consultation this month."
+            pa = add(a, day, left, url)
+            pb = add(b, day + delay, right, url if scenario != "paraphrase" else "")
+            similar_posts.append([pa, pb])
+    # Unrelated vocabulary and known >90-day boundary examples.
+    for i in range(12):
+        add(f"independent_{i % 4}", rng.randrange(100),
+            ["Orchids blossom under glass", "Chess puzzles reward patient calculation",
+             "Sourdough needs warmth and water", "Distant galaxies emit radio waves"][i % 4] + f". Journal entry {i}.")
+    add("boundary_A", 0, "A distant archive releases a unique historical map.")
+    add("boundary_B", 100, "A distant archive releases a unique historical map.")
+    truth = {"dataset": "Entirely fictional content and temporal scenarios", "seed": seed,
+             "target": "Generator-planted recurring relationships, including legitimate volunteers",
+             "coordinated_pairs": positive, "similar_post_pairs": similar_posts,
+             "scenarios": scenarios,
+             "limitation": "Planted relationships are an evaluation target, not an intent judgment. Independent news and opposing viewpoints can score highly."}
+    return sorted(posts, key=lambda p: (p.timestamp, p.post_id)), truth

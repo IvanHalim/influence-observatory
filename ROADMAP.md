@@ -1,42 +1,36 @@
-# A bounded next project stage
+# Roadmap after v0.3
 
-Version 0.1 is complete as a teaching prototype for coordinated sharing. The next
-stage should answer one empirical question with one documented dataset.
+Version 0.3 delivers content similarity and temporal evidence investigation. Similarity,
+time proximity and descriptive unusualness remain separate from attribution.
 
-## 1. Real-data replication
+## 1. Real-data validation
 
-Choose an accessible research export and record coverage and collection limits.
-Reproduce the baseline with legitimate organizers, ordinary news bursts and
-high-volume publishers as controls. Have a reviewer annotate a sample without
-seeing the model's scores. Report disagreement, sampling design and errors.
+Choose one documented, consent-compatible research export and one falsifiable question.
+Record collection coverage, missingness, language, timezone and sampling. Have reviewers
+annotate relatedness and independent events separately from any intent hypothesis.
+Include shared-news, syndication, quotations, opposing views, high-volume publishers
+and legitimate organizers. Split evaluation by event/time and report disagreement.
 
-Deliverable: a second notebook with a reproducible analysis and an error review.
+## 2. Better event definitions and scale
 
-## 2. Indonesian–English narrative similarity
+Compare the current distinct-content maximum matching with documented time-bounded
+event definitions. Measure repost inflation and collapsed recurring announcements.
+Profile dense corpora before adding incremental processing or approximate retrieval.
+Any approximate semantic candidate index must report measured recall and missingness;
+never quietly describe approximate results as complete evidence.
 
-Create a small annotated set of related and unrelated posts. Split by event or
-time so near-duplicate posts do not leak across evaluation partitions. Compare
-exact matching, TF–IDF and multilingual embeddings on the same held-out pairs.
-Distinguish agreement from quotation, criticism and rebuttal.
+## 3. Future research modules — explicitly outside v0.3
 
-Deliverable: a measured similarity component with visible failure examples.
+| Area | Evidence needed before implementation |
+| --- | --- |
+| Advanced narrative extraction | Annotated narratives and evidence-linked evaluation |
+| Stance detection | Negation, quotation, irony and multilingual challenge sets |
+| Worldview mapping | Validated constructs, uncertainty and ethical review |
+| Bayesian coordination inference | Defensible priors, likelihoods and calibration data |
+| Advanced causal inference | Identifiable estimands and appropriate research designs |
+| Cross-platform collection | Documented access, coverage, consent and identity uncertainty |
 
-## 3. Evidence-linked summaries
-
-Introduce an optional LLM only after the evidence contract is stable. Every
-summary claim should cite post IDs. Separate quoted claims from verified facts.
-Measure unsupported claims, omitted counterexamples, cost and latency against
-human review; do not treat the model as the ground-truth annotator.
-
-Deliverable: an optional summarizer with explicit inputs, prompts and evaluation.
-
-## 4. Engineering depth
-
-Add durable dataset versions, incremental processing, bounded-memory indexes,
-profiling, reproducible experiment metadata and deployment only when dataset
-size or user workflows justify them. This stage draws on backend engineering and
-performance work without making the learning notebook dependent on a complex stack.
-
-Campaign attribution and causal effects on beliefs require evidence and study
-designs beyond a co-sharing graph. They are not automatic extensions of a higher
-coordination score.
+Optional summaries should cite source post IDs and be evaluated for unsupported claims.
+Deployment, live connectors and a larger software stack should follow a demonstrated
+research workflow, not precede it. No graph score automatically establishes motive,
+affiliation, factual truth or effects on beliefs.

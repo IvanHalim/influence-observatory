@@ -1,0 +1,79 @@
+post_id,account_id,timestamp,text,url
+content_0057,volunteer_A,2026-01-01T00:00:02+00:00,Volunteer invitation: help explain the library renovation consultation this month.,https://example.org/legitimate_volunteers/0
+content_0077,boundary_A,2026-01-01T00:00:06+00:00,A distant archive releases a unique historical map.,
+content_0017,reader_A,2026-01-01T00:00:07+00:00,We need better library renovation plans and transparent public funding.,https://example.org/independent_convergence/0
+content_0034,news_B,2026-01-01T00:00:11+00:00,Breaking public bulletin: a new library renovation schedule was announced today.,https://example.org/shared_news/0
+content_0001,copy_A,2026-01-01T00:00:16+00:00,The library renovation project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/0
+content_0033,news_A,2026-01-01T00:00:17+00:00,Breaking public bulletin: a new library renovation schedule was announced today.,https://example.org/shared_news/0
+content_0049,delayed_A,2026-01-01T00:00:17+00:00,Public records about library renovation deserve careful review this quarter.,https://example.org/recurring_delayed/0
+content_0009,rewrite_A,2026-01-01T00:00:22+00:00,Residents can review the upcoming library renovation schedule at the town hall.,https://example.org/paraphrase/0
+content_0025,repost_A,2026-01-01T00:00:25+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0074,independent_1,2026-01-01T00:00:27+00:00,Chess puzzles reward patient calculation. Journal entry 9.,
+content_0041,debate_A,2026-01-01T00:00:28+00:00,I support the proposed library renovation plan because the costs are justified.,https://example.org/opposing_viewpoints/0
+content_0058,volunteer_B,2026-01-01T00:00:36+00:00,Volunteer invitation: help explain the library renovation consultation this month.,https://example.org/legitimate_volunteers/0
+content_0002,copy_B,2026-01-01T00:00:43+00:00,The library renovation project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/0
+content_0026,repost_B,2026-01-01T01:00:10+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0042,debate_B,2026-01-02T00:00:22+00:00,I oppose the proposed library renovation plan because the costs are not justified.,https://example.org/opposing_viewpoints/0
+content_0010,rewrite_B,2026-01-03T00:00:22+00:00,Visit the civic center to inspect plans for next season's library renovation.,
+content_0018,reader_B,2026-01-05T00:00:12+00:00,Transparent public funding and better library renovation plans are needed.,https://example.org/independent_convergence/0
+content_0050,delayed_B,2026-01-13T00:00:03+00:00,This quarter deserves careful review of public records about library renovation.,https://example.org/recurring_delayed/0
+content_0076,independent_3,2026-01-15T00:00:17+00:00,Distant galaxies emit radio waves. Journal entry 11.,
+content_0035,news_A,2026-01-29T00:00:04+00:00,Breaking public bulletin: a new river monitoring schedule was announced today.,https://example.org/shared_news/1
+content_0011,rewrite_A,2026-01-29T00:00:17+00:00,Residents can review the upcoming river monitoring schedule at the town hall.,https://example.org/paraphrase/1
+content_0043,debate_A,2026-01-29T00:00:17+00:00,I support the proposed river monitoring plan because the costs are justified.,https://example.org/opposing_viewpoints/1
+content_0027,repost_A,2026-01-29T00:00:20+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0003,copy_A,2026-01-29T00:00:25+00:00,The river monitoring project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/1
+content_0019,reader_A,2026-01-29T00:00:26+00:00,We need better river monitoring plans and transparent public funding.,https://example.org/independent_convergence/1
+content_0059,volunteer_A,2026-01-29T00:00:27+00:00,Volunteer invitation: help explain the river monitoring consultation this month.,https://example.org/legitimate_volunteers/1
+content_0051,delayed_A,2026-01-29T00:00:28+00:00,Public records about river monitoring deserve careful review this quarter.,https://example.org/recurring_delayed/1
+content_0060,volunteer_B,2026-01-29T00:00:35+00:00,Volunteer invitation: help explain the river monitoring consultation this month.,https://example.org/legitimate_volunteers/1
+content_0036,news_B,2026-01-29T00:00:36+00:00,Breaking public bulletin: a new river monitoring schedule was announced today.,https://example.org/shared_news/1
+content_0004,copy_B,2026-01-29T00:00:39+00:00,The river monitoring project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/1
+content_0028,repost_B,2026-01-29T01:00:27+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0044,debate_B,2026-01-30T00:00:17+00:00,I oppose the proposed river monitoring plan because the costs are not justified.,https://example.org/opposing_viewpoints/1
+content_0012,rewrite_B,2026-01-31T00:00:21+00:00,Visit the civic center to inspect plans for next season's river monitoring.,
+content_0020,reader_B,2026-02-02T00:00:23+00:00,Transparent public funding and better river monitoring plans are needed.,https://example.org/independent_convergence/1
+content_0052,delayed_B,2026-02-10T00:00:22+00:00,This quarter deserves careful review of public records about river monitoring.,https://example.org/recurring_delayed/1
+content_0067,independent_2,2026-02-13T00:00:00+00:00,Sourdough needs warmth and water. Journal entry 2.,
+content_0071,independent_2,2026-02-15T00:00:01+00:00,Sourdough needs warmth and water. Journal entry 6.,
+content_0075,independent_2,2026-02-21T00:00:07+00:00,Sourdough needs warmth and water. Journal entry 10.,
+content_0065,independent_0,2026-02-22T00:00:26+00:00,Orchids blossom under glass. Journal entry 0.,
+content_0068,independent_3,2026-02-25T00:00:11+00:00,Distant galaxies emit radio waves. Journal entry 3.,
+content_0013,rewrite_A,2026-02-26T00:00:08+00:00,Residents can review the upcoming bus timetable schedule at the town hall.,https://example.org/paraphrase/2
+content_0005,copy_A,2026-02-26T00:00:11+00:00,The bus timetable project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/2
+content_0021,reader_A,2026-02-26T00:00:13+00:00,We need better bus timetable plans and transparent public funding.,https://example.org/independent_convergence/2
+content_0053,delayed_A,2026-02-26T00:00:20+00:00,Public records about bus timetable deserve careful review this quarter.,https://example.org/recurring_delayed/2
+content_0061,volunteer_A,2026-02-26T00:00:20+00:00,Volunteer invitation: help explain the bus timetable consultation this month.,https://example.org/legitimate_volunteers/2
+content_0029,repost_A,2026-02-26T00:00:21+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0037,news_A,2026-02-26T00:00:25+00:00,Breaking public bulletin: a new bus timetable schedule was announced today.,https://example.org/shared_news/2
+content_0045,debate_A,2026-02-26T00:00:25+00:00,I support the proposed bus timetable plan because the costs are justified.,https://example.org/opposing_viewpoints/2
+content_0038,news_B,2026-02-26T00:00:38+00:00,Breaking public bulletin: a new bus timetable schedule was announced today.,https://example.org/shared_news/2
+content_0006,copy_B,2026-02-26T00:00:39+00:00,The bus timetable project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/2
+content_0062,volunteer_B,2026-02-26T00:00:39+00:00,Volunteer invitation: help explain the bus timetable consultation this month.,https://example.org/legitimate_volunteers/2
+content_0030,repost_B,2026-02-26T01:00:23+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0046,debate_B,2026-02-27T00:00:21+00:00,I oppose the proposed bus timetable plan because the costs are not justified.,https://example.org/opposing_viewpoints/2
+content_0014,rewrite_B,2026-02-28T00:00:03+00:00,Visit the civic center to inspect plans for next season's bus timetable.,
+content_0022,reader_B,2026-03-02T00:00:08+00:00,Transparent public funding and better bus timetable plans are needed.,https://example.org/independent_convergence/2
+content_0072,independent_3,2026-03-03T00:00:11+00:00,Distant galaxies emit radio waves. Journal entry 7.,
+content_0066,independent_1,2026-03-06T00:00:29+00:00,Chess puzzles reward patient calculation. Journal entry 1.,
+content_0054,delayed_B,2026-03-10T00:00:02+00:00,This quarter deserves careful review of public records about bus timetable.,https://example.org/recurring_delayed/2
+content_0069,independent_0,2026-03-15T00:00:01+00:00,Orchids blossom under glass. Journal entry 4.,
+content_0073,independent_0,2026-03-16T00:00:24+00:00,Orchids blossom under glass. Journal entry 8.,
+content_0063,volunteer_A,2026-03-26T00:00:04+00:00,Volunteer invitation: help explain the park restoration consultation this month.,https://example.org/legitimate_volunteers/3
+content_0007,copy_A,2026-03-26T00:00:05+00:00,The park restoration project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/3
+content_0039,news_A,2026-03-26T00:00:06+00:00,Breaking public bulletin: a new park restoration schedule was announced today.,https://example.org/shared_news/3
+content_0047,debate_A,2026-03-26T00:00:06+00:00,I support the proposed park restoration plan because the costs are justified.,https://example.org/opposing_viewpoints/3
+content_0055,delayed_A,2026-03-26T00:00:09+00:00,Public records about park restoration deserve careful review this quarter.,https://example.org/recurring_delayed/3
+content_0031,repost_A,2026-03-26T00:00:12+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0040,news_B,2026-03-26T00:00:14+00:00,Breaking public bulletin: a new park restoration schedule was announced today.,https://example.org/shared_news/3
+content_0023,reader_A,2026-03-26T00:00:27+00:00,We need better park restoration plans and transparent public funding.,https://example.org/independent_convergence/3
+content_0015,rewrite_A,2026-03-26T00:00:29+00:00,Residents can review the upcoming park restoration schedule at the town hall.,https://example.org/paraphrase/3
+content_0064,volunteer_B,2026-03-26T00:00:41+00:00,Volunteer invitation: help explain the park restoration consultation this month.,https://example.org/legitimate_volunteers/3
+content_0008,copy_B,2026-03-26T00:00:54+00:00,The park restoration project publishes its quarterly schedule for public review.,https://example.org/exact_duplication/3
+content_0032,repost_B,2026-03-26T01:00:04+00:00,Public service reminder: the fictional library is open on weekdays.,https://example.org/repost/notice
+content_0048,debate_B,2026-03-27T00:00:10+00:00,I oppose the proposed park restoration plan because the costs are not justified.,https://example.org/opposing_viewpoints/3
+content_0016,rewrite_B,2026-03-28T00:00:00+00:00,Visit the civic center to inspect plans for next season's park restoration.,
+content_0024,reader_B,2026-03-30T00:00:16+00:00,Transparent public funding and better park restoration plans are needed.,https://example.org/independent_convergence/3
+content_0056,delayed_B,2026-04-07T00:00:13+00:00,This quarter deserves careful review of public records about park restoration.,https://example.org/recurring_delayed/3
+content_0070,independent_1,2026-04-07T00:00:23+00:00,Chess puzzles reward patient calculation. Journal entry 5.,
+content_0078,boundary_B,2026-04-11T00:00:07+00:00,A distant archive releases a unique historical map.,

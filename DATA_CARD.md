@@ -32,3 +32,46 @@ here must not be reported as general campaign-detection performance.
 The real-data importer accepts user-supplied CSVs; it does not infer or invent
 ground truth. Record source, collection method, coverage, missingness, timezone
 handling and any annotation procedure when using a real dataset.
+
+# Additional v0.3 content and temporal fixture
+
+**Generator:** `make_content_demo(seed=17)`. **Files:** `content_demo_posts.csv` and
+`content_demo_truth.json`. The original fixture above and `make_demo` are preserved.
+The v0.3 fixture has **78 posts, 22 accounts, approximately 100 days**, with fictional
+UTC dates from 1 January to 11 April 2026. Jitter uses a reproducible random seed.
+
+| Scenario | Accounts | Generator-planted recurring relationship? |
+| --- | --- | --- |
+| Exact copies | `copy_A`, `copy_B` | Yes |
+| Paraphrased material | `rewrite_A`, `rewrite_B` | Yes |
+| Independent convergence | `reader_A`, `reader_B` | No |
+| Ordinary repeated repost | `repost_A`, `repost_B` | No |
+| Shared news bulletins | `news_A`, `news_B` | No |
+| Opposing viewpoints | `debate_A`, `debate_B` | No |
+| Recurring posts delayed about 12 days | `delayed_A`, `delayed_B` | Yes |
+| Legitimate volunteers | `volunteer_A`, `volunteer_B` | Yes |
+| Independent topic journals | `independent_0`–`independent_3` | No |
+| Single identical posts about 100 days apart | `boundary_A`, `boundary_B` | No |
+
+There are four event opportunities per scenario, about 28 days apart. Repost text
+remains identical across all four; the event counter must collapse it. The other
+scenarios vary the subject. The generator's paired examples are stored as
+`similar_post_pairs` for educational inspection; they are not exhaustive labels for
+all possible semantically related post pairs. They do not enter detection.
+
+The relationship target contains exactly the four planted account pairs. All other
+unordered account pairs are negative **for that generator target**, including content
+that is independently similar. Account-pair precision/recall is therefore not a direct
+measure of semantic relatedness or real-world coordination. A high semantic score for
+opposing viewpoints is not an embedding bug by itself; treating it as agreement would
+be an interpretation error.
+
+The lexical evaluation covers seeds 17, 43 and 91. These change jitter and background
+observations, not the scenario design. No held-out natural-language benchmark, human
+annotation reliability estimate or real-world accuracy claim is provided. The optional
+MiniLM run uses one pinned public English model and does not establish multilingual
+performance. Its weights are not part of the release.
+
+Report HTML may contain labels under a separate evaluation key for auditability;
+scoring functions and browser filters receive only posts or source-evidence records.
+The interface does not color accounts by generator truth or feed labels into scores.

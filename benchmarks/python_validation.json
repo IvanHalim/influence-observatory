@@ -1,5 +1,11 @@
 {
-  "command": "python -m unittest discover -s tests -q",
+  "version": "0.3.0",
   "status": "passed",
-  "tests_run": 28
+  "tests": 50,
+  "original_tests_preserved": 28,
+  "new_tests": 22,
+  "python_version": "3.12.14",
+  "javascript_scorer_configurations": 165,
+  "lexical_oracle_configurations": 64,
+  "clean_environment": true
 }

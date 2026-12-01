@@ -1,0 +1,2766 @@
+{
+  "status": "passed",
+  "model": {
+    "model": "models/all-MiniLM-L6-v2",
+    "revision": null,
+    "fingerprint": "sentence-transformers:5.7.0:normalized-v1:bcfe46d679df602d6e8ef958d98ba6bf8854ca13a2785a5f76f3f0244912f93b",
+    "score": "100 * max(0, cosine); negative cosine clipped to zero",
+    "execution": "local CPU inference; no paid API"
+  },
+  "runtime": {
+    "sentence-transformers": "5.7.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "numpy": "2.5.5"
+  },
+  "model_load_seconds": 6.099187864999976,
+  "cold_encode_and_collect_seconds": 2.252967265999814,
+  "warm_collect_seconds": 0.05771380900000622,
+  "warm_cache_no_encoder_calls": true,
+  "scored_witnesses": 2845,
+  "evaluation": [
+    {
+      "method": "semantic",
+      "similarity": 30,
+      "window_seconds": 60,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 43,
+      "false_negative_pairs": 2,
+      "precision": 0.044444444444444446,
+      "recall": 0.5,
+      "false_positive_rate": 0.1894273127753304,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "debate_A"
+        ],
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "debate_A"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "delayed_A"
+        ],
+        [
+          "debate_A",
+          "news_A"
+        ],
+        [
+          "debate_A",
+          "news_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "delayed_A",
+          "volunteer_A"
+        ],
+        [
+          "delayed_A",
+          "volunteer_B"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0005416559999957826
+    },
+    {
+      "method": "semantic",
+      "similarity": 30,
+      "window_seconds": 86400,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 49,
+      "false_negative_pairs": 2,
+      "precision": 0.0392156862745098,
+      "recall": 0.5,
+      "false_positive_rate": 0.21585903083700442,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "debate_A"
+        ],
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "debate_A"
+        ],
+        [
+          "copy_B",
+          "debate_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "delayed_A"
+        ],
+        [
+          "debate_A",
+          "news_A"
+        ],
+        [
+          "debate_A",
+          "news_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "debate_B",
+          "news_B"
+        ],
+        [
+          "debate_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_B",
+          "rewrite_B"
+        ],
+        [
+          "debate_B",
+          "volunteer_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "delayed_A",
+          "volunteer_A"
+        ],
+        [
+          "delayed_A",
+          "volunteer_B"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.000549217000070712
+    },
+    {
+      "method": "semantic",
+      "similarity": 30,
+      "window_seconds": 1209600,
+      "min_events": 3,
+      "true_positive_pairs": 4,
+      "false_positive_pairs": 87,
+      "false_negative_pairs": 0,
+      "precision": 0.04395604395604396,
+      "recall": 1.0,
+      "false_positive_rate": 0.3832599118942731,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "debate_A"
+        ],
+        [
+          "copy_A",
+          "debate_B"
+        ],
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "delayed_B"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "reader_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_B"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "debate_A"
+        ],
+        [
+          "copy_B",
+          "debate_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "delayed_B"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "reader_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_B"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "delayed_A"
+        ],
+        [
+          "debate_A",
+          "delayed_B"
+        ],
+        [
+          "debate_A",
+          "news_A"
+        ],
+        [
+          "debate_A",
+          "news_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "reader_B"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_B"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "debate_B",
+          "delayed_A"
+        ],
+        [
+          "debate_B",
+          "delayed_B"
+        ],
+        [
+          "debate_B",
+          "news_A"
+        ],
+        [
+          "debate_B",
+          "news_B"
+        ],
+        [
+          "debate_B",
+          "reader_A"
+        ],
+        [
+          "debate_B",
+          "reader_B"
+        ],
+        [
+          "debate_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_B",
+          "rewrite_B"
+        ],
+        [
+          "debate_B",
+          "volunteer_A"
+        ],
+        [
+          "debate_B",
+          "volunteer_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "reader_B"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_B"
+        ],
+        [
+          "delayed_A",
+          "volunteer_A"
+        ],
+        [
+          "delayed_A",
+          "volunteer_B"
+        ],
+        [
+          "delayed_B",
+          "news_A"
+        ],
+        [
+          "delayed_B",
+          "news_B"
+        ],
+        [
+          "delayed_B",
+          "reader_A"
+        ],
+        [
+          "delayed_B",
+          "reader_B"
+        ],
+        [
+          "delayed_B",
+          "rewrite_A"
+        ],
+        [
+          "delayed_B",
+          "rewrite_B"
+        ],
+        [
+          "delayed_B",
+          "volunteer_A"
+        ],
+        [
+          "delayed_B",
+          "volunteer_B"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "reader_B"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "rewrite_B"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "reader_B"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "rewrite_B"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "rewrite_B"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "reader_B",
+          "rewrite_A"
+        ],
+        [
+          "reader_B",
+          "rewrite_B"
+        ],
+        [
+          "reader_B",
+          "volunteer_A"
+        ],
+        [
+          "reader_B",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": true,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0008034899999529443
+    },
+    {
+      "method": "semantic",
+      "similarity": 30,
+      "window_seconds": 7776000,
+      "min_events": 3,
+      "true_positive_pairs": 4,
+      "false_positive_pairs": 87,
+      "false_negative_pairs": 0,
+      "precision": 0.04395604395604396,
+      "recall": 1.0,
+      "false_positive_rate": 0.3832599118942731,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "debate_A"
+        ],
+        [
+          "copy_A",
+          "debate_B"
+        ],
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "delayed_B"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "reader_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_B"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "debate_A"
+        ],
+        [
+          "copy_B",
+          "debate_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "delayed_B"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "reader_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_B"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "delayed_A"
+        ],
+        [
+          "debate_A",
+          "delayed_B"
+        ],
+        [
+          "debate_A",
+          "news_A"
+        ],
+        [
+          "debate_A",
+          "news_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "reader_B"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_B"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "debate_B",
+          "delayed_A"
+        ],
+        [
+          "debate_B",
+          "delayed_B"
+        ],
+        [
+          "debate_B",
+          "news_A"
+        ],
+        [
+          "debate_B",
+          "news_B"
+        ],
+        [
+          "debate_B",
+          "reader_A"
+        ],
+        [
+          "debate_B",
+          "reader_B"
+        ],
+        [
+          "debate_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_B",
+          "rewrite_B"
+        ],
+        [
+          "debate_B",
+          "volunteer_A"
+        ],
+        [
+          "debate_B",
+          "volunteer_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "reader_B"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_B"
+        ],
+        [
+          "delayed_A",
+          "volunteer_A"
+        ],
+        [
+          "delayed_A",
+          "volunteer_B"
+        ],
+        [
+          "delayed_B",
+          "news_A"
+        ],
+        [
+          "delayed_B",
+          "news_B"
+        ],
+        [
+          "delayed_B",
+          "reader_A"
+        ],
+        [
+          "delayed_B",
+          "reader_B"
+        ],
+        [
+          "delayed_B",
+          "rewrite_A"
+        ],
+        [
+          "delayed_B",
+          "rewrite_B"
+        ],
+        [
+          "delayed_B",
+          "volunteer_A"
+        ],
+        [
+          "delayed_B",
+          "volunteer_B"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "reader_B"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "rewrite_B"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "reader_B"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "rewrite_B"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "rewrite_B"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "reader_B",
+          "rewrite_A"
+        ],
+        [
+          "reader_B",
+          "rewrite_B"
+        ],
+        [
+          "reader_B",
+          "volunteer_A"
+        ],
+        [
+          "reader_B",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": true,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0011167929999373882
+    },
+    {
+      "method": "semantic",
+      "similarity": 50,
+      "window_seconds": 60,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 36,
+      "false_negative_pairs": 2,
+      "precision": 0.05263157894736842,
+      "recall": 0.5,
+      "false_positive_rate": 0.15859030837004406,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0003265020000071672
+    },
+    {
+      "method": "semantic",
+      "similarity": 50,
+      "window_seconds": 86400,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 37,
+      "false_negative_pairs": 2,
+      "precision": 0.05128205128205128,
+      "recall": 0.5,
+      "false_positive_rate": 0.16299559471365638,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.00033389300006092526
+    },
+    {
+      "method": "semantic",
+      "similarity": 50,
+      "window_seconds": 1209600,
+      "min_events": 3,
+      "true_positive_pairs": 4,
+      "false_positive_pairs": 65,
+      "false_negative_pairs": 0,
+      "precision": 0.057971014492753624,
+      "recall": 1.0,
+      "false_positive_rate": 0.28634361233480177,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "delayed_B"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "reader_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_B"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "delayed_B"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "reader_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_B"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "reader_B"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_B"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "debate_B",
+          "reader_A"
+        ],
+        [
+          "debate_B",
+          "reader_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "reader_B"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_B"
+        ],
+        [
+          "delayed_B",
+          "news_A"
+        ],
+        [
+          "delayed_B",
+          "news_B"
+        ],
+        [
+          "delayed_B",
+          "reader_A"
+        ],
+        [
+          "delayed_B",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "reader_B"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "rewrite_B"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "reader_B"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "rewrite_B"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "rewrite_B"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "reader_B",
+          "rewrite_A"
+        ],
+        [
+          "reader_B",
+          "rewrite_B"
+        ],
+        [
+          "reader_B",
+          "volunteer_A"
+        ],
+        [
+          "reader_B",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": true,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0005697779999991326
+    },
+    {
+      "method": "semantic",
+      "similarity": 50,
+      "window_seconds": 7776000,
+      "min_events": 3,
+      "true_positive_pairs": 4,
+      "false_positive_pairs": 65,
+      "false_negative_pairs": 0,
+      "precision": 0.057971014492753624,
+      "recall": 1.0,
+      "false_positive_rate": 0.28634361233480177,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "delayed_A"
+        ],
+        [
+          "copy_A",
+          "delayed_B"
+        ],
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "reader_A"
+        ],
+        [
+          "copy_A",
+          "reader_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_A",
+          "rewrite_B"
+        ],
+        [
+          "copy_A",
+          "volunteer_A"
+        ],
+        [
+          "copy_A",
+          "volunteer_B"
+        ],
+        [
+          "copy_B",
+          "delayed_A"
+        ],
+        [
+          "copy_B",
+          "delayed_B"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "reader_A"
+        ],
+        [
+          "copy_B",
+          "reader_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "rewrite_B"
+        ],
+        [
+          "copy_B",
+          "volunteer_A"
+        ],
+        [
+          "copy_B",
+          "volunteer_B"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "debate_A",
+          "reader_B"
+        ],
+        [
+          "debate_A",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "rewrite_B"
+        ],
+        [
+          "debate_A",
+          "volunteer_A"
+        ],
+        [
+          "debate_A",
+          "volunteer_B"
+        ],
+        [
+          "debate_B",
+          "reader_A"
+        ],
+        [
+          "debate_B",
+          "reader_B"
+        ],
+        [
+          "delayed_A",
+          "news_A"
+        ],
+        [
+          "delayed_A",
+          "news_B"
+        ],
+        [
+          "delayed_A",
+          "reader_A"
+        ],
+        [
+          "delayed_A",
+          "reader_B"
+        ],
+        [
+          "delayed_A",
+          "rewrite_A"
+        ],
+        [
+          "delayed_A",
+          "rewrite_B"
+        ],
+        [
+          "delayed_B",
+          "news_A"
+        ],
+        [
+          "delayed_B",
+          "news_B"
+        ],
+        [
+          "delayed_B",
+          "reader_A"
+        ],
+        [
+          "delayed_B",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "news_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "reader_B"
+        ],
+        [
+          "news_A",
+          "rewrite_A"
+        ],
+        [
+          "news_A",
+          "rewrite_B"
+        ],
+        [
+          "news_A",
+          "volunteer_A"
+        ],
+        [
+          "news_A",
+          "volunteer_B"
+        ],
+        [
+          "news_B",
+          "reader_A"
+        ],
+        [
+          "news_B",
+          "reader_B"
+        ],
+        [
+          "news_B",
+          "rewrite_A"
+        ],
+        [
+          "news_B",
+          "rewrite_B"
+        ],
+        [
+          "news_B",
+          "volunteer_A"
+        ],
+        [
+          "news_B",
+          "volunteer_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ],
+        [
+          "reader_A",
+          "rewrite_A"
+        ],
+        [
+          "reader_A",
+          "rewrite_B"
+        ],
+        [
+          "reader_A",
+          "volunteer_A"
+        ],
+        [
+          "reader_A",
+          "volunteer_B"
+        ],
+        [
+          "reader_B",
+          "rewrite_A"
+        ],
+        [
+          "reader_B",
+          "rewrite_B"
+        ],
+        [
+          "reader_B",
+          "volunteer_A"
+        ],
+        [
+          "reader_B",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_A",
+          "volunteer_B"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_A"
+        ],
+        [
+          "rewrite_B",
+          "volunteer_B"
+        ]
+      ],
+      "missed_pairs": [],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": true,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0006297690001701994
+    },
+    {
+      "method": "semantic",
+      "similarity": 70,
+      "window_seconds": 60,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 8,
+      "false_negative_pairs": 2,
+      "precision": 0.2,
+      "recall": 0.5,
+      "false_positive_rate": 0.03524229074889868,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.00010836299998118193
+    },
+    {
+      "method": "semantic",
+      "similarity": 70,
+      "window_seconds": 86400,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 9,
+      "false_negative_pairs": 2,
+      "precision": 0.18181818181818182,
+      "recall": 0.5,
+      "false_positive_rate": 0.039647577092511016,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.00011251899991293612
+    },
+    {
+      "method": "semantic",
+      "similarity": 70,
+      "window_seconds": 1209600,
+      "min_events": 3,
+      "true_positive_pairs": 4,
+      "false_positive_pairs": 10,
+      "false_negative_pairs": 0,
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "false_positive_rate": 0.04405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ]
+      ],
+      "missed_pairs": [],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": true,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.00012982599992028554
+    },
+    {
+      "method": "semantic",
+      "similarity": 70,
+      "window_seconds": 7776000,
+      "min_events": 3,
+      "true_positive_pairs": 4,
+      "false_positive_pairs": 10,
+      "false_negative_pairs": 0,
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "false_positive_rate": 0.04405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "copy_A",
+          "news_A"
+        ],
+        [
+          "copy_A",
+          "news_B"
+        ],
+        [
+          "copy_A",
+          "rewrite_A"
+        ],
+        [
+          "copy_B",
+          "news_A"
+        ],
+        [
+          "copy_B",
+          "news_B"
+        ],
+        [
+          "copy_B",
+          "rewrite_A"
+        ],
+        [
+          "debate_A",
+          "debate_B"
+        ],
+        [
+          "debate_A",
+          "reader_A"
+        ],
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ]
+      ],
+      "missed_pairs": [],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": true,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": true,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 0.0001461100000597071
+    },
+    {
+      "method": "semantic",
+      "similarity": 90,
+      "window_seconds": 60,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 1,
+      "false_negative_pairs": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_positive_rate": 0.004405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 5.835799993292312e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 90,
+      "window_seconds": 86400,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 1,
+      "false_negative_pairs": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_positive_rate": 0.004405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 6.031999987499148e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 90,
+      "window_seconds": 1209600,
+      "min_events": 3,
+      "true_positive_pairs": 3,
+      "false_positive_pairs": 2,
+      "false_negative_pairs": 1,
+      "precision": 0.6,
+      "recall": 0.75,
+      "false_positive_rate": 0.00881057268722467,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 7.480299996132089e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 90,
+      "window_seconds": 7776000,
+      "min_events": 3,
+      "true_positive_pairs": 3,
+      "false_positive_pairs": 2,
+      "false_negative_pairs": 1,
+      "precision": 0.6,
+      "recall": 0.75,
+      "false_positive_rate": 0.00881057268722467,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ],
+        [
+          "reader_A",
+          "reader_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": true,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": true,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 8.206400002563896e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 100,
+      "window_seconds": 60,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 1,
+      "false_negative_pairs": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_positive_rate": 0.004405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 5.680599997504032e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 100,
+      "window_seconds": 86400,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 1,
+      "false_negative_pairs": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_positive_rate": 0.004405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 6.0220000023036846e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 100,
+      "window_seconds": 1209600,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 1,
+      "false_negative_pairs": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_positive_rate": 0.004405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 7.393100008812326e-05
+    },
+    {
+      "method": "semantic",
+      "similarity": 100,
+      "window_seconds": 7776000,
+      "min_events": 3,
+      "true_positive_pairs": 2,
+      "false_positive_pairs": 1,
+      "false_negative_pairs": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "false_positive_rate": 0.004405286343612335,
+      "false_positive_pairs_detail": [
+        [
+          "news_A",
+          "news_B"
+        ]
+      ],
+      "missed_pairs": [
+        [
+          "delayed_A",
+          "delayed_B"
+        ],
+        [
+          "rewrite_A",
+          "rewrite_B"
+        ]
+      ],
+      "scenario_detections": {
+        "exact_duplication": true,
+        "paraphrase": false,
+        "independent_convergence": false,
+        "ordinary_reposting": false,
+        "shared_news": true,
+        "opposing_viewpoints": false,
+        "recurring_delayed": false,
+        "legitimate_volunteers": true
+      },
+      "candidate_comparisons": 2845,
+      "collection_seconds": 0.06136114299988549,
+      "filter_seconds": 6.687999984933413e-05
+    }
+  ],
+  "limitations": "Fictional fixture only; no real-world accuracy claim. No network/model download during this validation."
+}

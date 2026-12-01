@@ -1,20 +1,14 @@
 {
-  "version": "0.1.0",
-  "dataset_sha256": "8a0fd6f2bb17f34e074e74952714928d59ec6e6b28d9320693946f3af47152c1",
-  "posts": 553,
-  "accounts": 44,
-  "parameters": {
-    "window_seconds": 60,
-    "minimum_distinct_links": 3
-  },
-  "synthetic_evaluation": {
+  "version": "0.3.0",
+  "preserved_fixture": "v0.1 seed 17",
+  "evaluation": {
     "true_positive_pairs": 21,
     "false_positive_pairs": 0,
     "false_negative_pairs": 0,
     "precision": 1.0,
     "recall": 1.0
   },
-  "reference_randomization": {
+  "randomization": {
     "observed_edges": 21,
     "shuffled_edge_counts": [
       1,
@@ -56,6 +50,5 @@
     "min_objects": 3,
     "signal": "url",
     "method": "Account labels shuffled within UTC-hour buckets"
-  },
-  "scope": "Fictional generator only; no real-world accuracy or attribution claim."
+  }
 }

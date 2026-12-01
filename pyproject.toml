@@ -4,16 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "influence-observatory"
-version = "0.1.0"
-description = "A notebook-first lab for evidence-backed coordinated sharing analysis"
+version = "0.3.0"
+description = "An offline, notebook-first lab for content similarity and temporal relationship evidence"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
+
+[project.optional-dependencies]
+semantic = ["sentence-transformers>=3.0,<6"]
+notebook = ["jupyterlab>=4,<5", "nbformat>=5.10,<6", "nbclient>=0.10,<1", "ipykernel>=6,<8"]
+dev = ["build>=1,<2", "nbformat>=5.10,<6", "nbclient>=0.10,<1", "ipykernel>=6,<8", "playwright>=1.48,<2"]
+
+[project.urls]
+Repository = "https://github.com/IvanHalim/influence-observatory"
 
 [project.scripts]
 influence-observatory = "influence_observatory.__main__:main"
 
 [tool.setuptools.package-data]
-influence_observatory = ["explorer.html"]
+influence_observatory = ["explorer.html", "relationships.js"]
 
 [tool.setuptools.packages.find]
 include = ["influence_observatory*"]
