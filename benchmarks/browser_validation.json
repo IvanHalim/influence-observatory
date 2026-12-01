@@ -1,30 +1,28 @@
 {
+  "version": "0.3.0",
   "status": "passed",
-  "engine": "Chromium via Playwright",
+  "engine": "Managed Chrome via supported browser interface",
+  "date": "2026-12-02",
   "checks": [
-    "default dataset metrics and components",
-    "Python/JavaScript agreement across 24 settings; fixed reference unchanged",
-    "pair filtering, selection and source-post evidence",
-    "keyboard interaction on graph edges and nodes",
-    "CSV exports all selected pairs and evidence IDs",
-    "empty results and disabled export",
-    "CSV instructions dialog and keyboard dismissal",
-    "390px mobile layout without horizontal overflow; controls remain functional",
-    "imported text remains inert; imported mode has no synthetic labels",
-    "notebook-built standalone application and input validation",
-    "no JavaScript errors or automatic HTTP requests"
+    "Default fixture: 78 posts, 22 accounts, 5 Jaccard relationships",
+    "All seven method selectors: URL 6, legacy normalized 3, exact 3, normalized 3, Jaccard 5, TF-IDF 6, semantic 14 at score 70 / 14 days / 3 events",
+    "Heatmap click changes score and gap; 50/14 days produces 6 Jaccard relationships",
+    "Chronological next/previous evidence, side-by-side texts, timestamp and gap inspection",
+    "Analysis start 2026-02-01 leaves zero pairs at minimum three events; disabled export",
+    "Gap beyond 90-day export scope clears results, displays error and disables export",
+    "Pair search filters displayed rows while retaining total qualifying relationships",
+    "Graph mouse selection and keyboard Enter selection confirmed after adding nonzero SVG bounds",
+    "Legacy hourly link randomization reference retained: observed 3; content reference observed 5",
+    "CSV export activation confirmed with 5-pair success message; instruction dialog opens and closes",
+    "390px iframe layout: inner client/scroll widths both 375px, no document overflow; TF-IDF and heatmap controls work",
+    "Hostile account IDs and closing-script text render literally; no injected image or script elements in evidence",
+    "Zero-score/90-day heatmap cell: 153 pairs retained, graph explicitly limited to top 150",
+    "No application-origin console errors observed"
   ],
-  "scorer_configurations": 24,
-  "viewports": [
-    [
-      1440,
-      1100
-    ],
-    [
-      390,
-      844
-    ]
-  ],
-  "javascript_errors": [],
-  "automatic_http_requests": []
+  "limits": [
+    "Managed browser suite was exercised through supported UI APIs; standalone Playwright script updated and syntax-checked but not launched in this host.",
+    "CSV action and parameters were checked; downloaded file bytes were not retrieved through the managed browser.",
+    "No mobile device hardware tested; 390px viewport exercised in an iframe.",
+    "Offline self-containment verified by source inspection and inline assets; no full network-interception test claimed."
+  ]
 }

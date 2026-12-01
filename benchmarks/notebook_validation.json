@@ -2,21 +2,21 @@
   {
     "mode": "project",
     "status": "passed",
-    "code_cells": 33,
-    "explanation_cells": 24,
-    "svg_outputs": 3,
+    "code_cells": 52,
+    "explanation_cells": 35,
+    "svg_outputs": 5,
     "schema_validation": "passed",
     "python_version": "3.12.14",
-    "execution": "Fresh IPython process; no Jupyter server or kernel-transport test"
+    "execution": "Fresh process with Jupyter InProcessKernelManager; execute_request/IOPub messages; no socket transport"
   },
   {
     "mode": "standalone",
     "status": "passed",
-    "code_cells": 33,
-    "explanation_cells": 24,
-    "svg_outputs": 3,
+    "code_cells": 52,
+    "explanation_cells": 35,
+    "svg_outputs": 5,
     "schema_validation": "passed",
     "python_version": "3.12.14",
-    "execution": "Fresh IPython process; no Jupyter server or kernel-transport test"
+    "execution": "Fresh process with Jupyter InProcessKernelManager; execute_request/IOPub messages; no socket transport"
   }
 ]

@@ -50,8 +50,7 @@ legitimate: community volunteers distributing notices.
 
 **How to use this notebook:** Python 3.10 or later; select **Restart Kernel and Run
 All**. The analysis uses only the standard library. Jupyter supplies the notebook
-interface; rich tables and charts use its optional IPython display support. There
-are no API keys, downloads, crawlers or paid services. This notebook runs alone,
+interface; rich tables and charts use its optional IPython display support. The default run uses no API keys, downloads, crawlers or paid services. Local sentence embeddings are an explicit optional extension in section 29. This notebook runs alone,
 without the companion package. It writes only into `notebook_output/`.
 
 You will implement the actual functions below, rather than merely call a hidden
@@ -598,6 +597,304 @@ record = {'dataset': 'synthetic seed 17', 'window_seconds':60, 'minimum_objects'
 print('Completed: data → normalization → evidence → graph → evaluation → interactive app.')
 print('Files:', ', '.join(p.name for p in sorted(OUTPUT.iterdir()) if p.is_file()))
 """)
+markdown(r"""
+## 21. Four different questions: content, time, unusualness and intent
+
+Version 0.3 extends the original lesson without replacing its link-sharing baseline.
+A similarity score describes **content resemblance**. A time gap describes **temporal
+proximity**. A randomization comparison describes a pattern relative to one chosen
+null mechanism. **Deliberate coordination requires additional evidence**; none of
+these quantities is a calibrated probability of intent.
+
+The next sections implement the actual v0.3 algorithms here. They do not import a
+finished detector. No network or model download is required by Run All.
+""")
+code("""
+import hashlib
+import importlib.metadata
+import sqlite3
+import time
+from dataclasses import asdict
+
+METHODS = ('url', 'text', 'exact', 'normalized', 'jaccard', 'tfidf', 'semantic')
+""")
+markdown(r"""
+## 22. Exact, normalized and lexical representations
+
+Exact matching compares the input strings as supplied. The CSV reader strips
+outer whitespace at ingestion; it does not alter interior whitespace. Normalized
+matching applies Unicode NFKC, case folding and whitespace collapse. Neither
+infers meaning. The original `text` mode retains its minimum-length rule; the new
+`normalized` mode accepts any nonblank text.
+
+Word tokens use Unicode letter/number runs. This is transparent but not a full
+multilingual tokenizer: compounds, morphology, CJK word segmentation and sarcasm
+need special care. There is no stemming or hidden stopword list.
+""")
+code(definitions('content', 'normalize_text', 'tokenize', 'tfidf_vectors', 'similarity_score'))
+code("""
+assert normalize_text('Ｆｏｏ  BAR') == 'foo bar'
+assert 'Ｆｏｏ  BAR' != 'foo bar'
+print(tokenize('Café, public transport and river monitoring!'))
+""")
+markdown(r"""
+## 23. Jaccard and TF–IDF, by hand
+
+For token sets $A,B$, $J(A,B)=|A\cap B|/|A\cup B|$. For example,
+$J(\{red,blue\},\{blue,green\})=1/3$. Repetition does not increase Jaccard.
+
+TF–IDF preserves token counts: $w_{d,t}=tf_{d,t}[1+\log((1+N)/(1+df_t))]$.
+Normalize each vector to unit L2 length, then take its dot product. This corpus
+uses raw term frequency, smoothed IDF, no stopword removal and no sublinear TF.
+A rare shared word can matter more than a ubiquitous one.
+
+All displayed scores multiply the similarity by 100. They are **not confidence
+percentages**. A threshold of zero admits even zero-overlap lexical pairs.
+Equality methods only generate equal pairs, so their threshold has no effect.
+Empty lexical representations are excluded. TF–IDF is fitted on the full supplied
+corpus and stays fixed while dates change, enabling exact precomputed filtering.
+""")
+code("""
+a, b = {'red', 'blue'}, {'blue', 'green'}
+assert math.isclose(similarity_score(a, b, 'jaccard'), 100/3)
+vectors = tfidf_vectors(['red red blue', 'blue green', 'green'])
+table([{'pair': '0–1', 'jaccard': similarity_score(a,b,'jaccard'),
+        'tfidf': similarity_score(vectors[0],vectors[1],'tfidf')},
+       {'pair': '0–0', 'jaccard':100, 'tfidf':similarity_score(vectors[0],vectors[0],'tfidf')}])
+""")
+markdown(r"""
+## 24. Generate temporal candidates without unnecessary comparisons
+
+Sort by time. Equality methods use content buckets. At a positive lexical
+threshold, two texts must share a token, so an inverted token index is a complete
+candidate generator. Evict old posts from each index as the inclusive time window
+advances. Deduplicate candidates sharing several tokens before scoring.
+
+A semantic paraphrase can have no shared tokens. Semantic and zero-threshold
+lexical search therefore scan all cross-account candidates within the time window;
+we do not apply a lossy lexical shortcut. Dense input still has a quadratic worst
+case. An explicit comparison guard raises an error rather than silently dropping
+matches. Exporting a higher lexical score floor or shorter period reduces work.
+
+Retain **all** qualifying witnesses, including repeated posts: a later date filter
+might exclude the globally closest pair. Counting distinct events is a separate step.
+Both posts must fall within the analysis period, inclusive of both endpoints.
+""")
+code(definitions('content', 'finite_number', 'period_bound', 'content_evidence'))
+code("""
+boundary = [Post('boundary-a','A',parse_timestamp('2026-01-01T00:00:00Z'),'same text'),
+            Post('boundary-b','B',parse_timestamp('2026-04-01T00:00:00Z'),'same text')]
+assert len(content_evidence(boundary,'normalized',100,90*86400)['evidence']) == 1
+assert not content_evidence(boundary,'normalized',100,90*86400-1)['evidence']
+sparse = [Post(str(i),str(i),boundary[0].timestamp,'unique'+str(i)) for i in range(100)]
+assert content_evidence(sparse,'jaccard',1)['comparisons'] == 0
+assert content_evidence(sparse,'jaccard',0)['comparisons'] == 4950
+print('Inclusive 90-day boundary checked; token indexing avoids 4,950 unnecessary comparisons.')
+""")
+markdown(r"""
+## 25. What is a distinct matching event?
+
+For each account pair, normalize and hash content on each side (canonical URLs in
+link mode). Construct a bipartite graph whose edges are qualifying post matches.
+Count the maximum number of edges that share no left or right content key. Identical
+reposts count once across the selected period; one post cannot manufacture ten events
+by matching ten variants on the other side. SHA-256 keys keep exported records compact.
+
+An augmenting path can replace a previous choice, avoiding greedy undercounting.
+If A1 matches B1 and B2, while A2 only matches B1, selecting A1–B2 and A2–B1 gives
+**two** events. This is maximum cardinality, not maximum total similarity. A deterministic
+quality ordering picks representative witnesses; multiple maximum matchings can exist.
+
+This is an operational definition, not a discovery of latent real-world events.
+Slightly rewritten reposts can inflate counts; identical announcements on separate
+dates are deliberately collapsed. Different methodological choices require reevaluation.
+""")
+code(definitions('content', 'event_rank', 'distinct_matches', 'relationship_pairs', 'sensitivity_grid'))
+code("""
+def toy_match(a,b,similarity):
+    return dict(a='A',b='B',event_a=a,event_b=b,post_a=a,post_b=b,
+                time_a=0,time_b=0,delta_seconds=0,similarity=similarity,method='jaccard')
+toy = [toy_match('A1','B1',100),toy_match('A1','B2',90),toy_match('A2','B1',80)]
+assert len(distinct_matches(toy)) == 2
+table(distinct_matches(toy))
+""")
+markdown(r"""
+## 26. A multi-month fixture with plausible counterexamples
+
+Keep the original 553-post baseline and add a compact 78-post, 22-account fixture
+spanning about 100 days. It contains eight named mechanisms: exact duplication,
+paraphrases, independent convergence, ordinary reposting, shared news, opposing
+viewpoints, recurring delayed matches and legitimate volunteers. A 100-day boundary
+pair illustrates the default 90-day export limit and custom wider exports.
+
+The detector sees only post IDs, account IDs, timestamps, text and URLs. Separate
+labels describe the generator's planted recurring relationships, including legitimate
+volunteers. Labels are not available to candidate generation or scoring. High similarity
+for unplanted news and opposing viewpoints is expected to create false positives
+relative to that target, not evidence that the people are malicious.
+""")
+code(definitions('demo', 'make_content_demo'))
+code("""
+content_posts, content_truth = make_content_demo(17)
+assert len(content_posts)==78 and len({p.account_id for p in content_posts})==22
+save_posts(content_posts, OUTPUT/'content_posts.csv')
+(OUTPUT/'content_truth.json').write_text(json.dumps(content_truth,indent=2))
+table([{'scenario':name, **info} for name,info in content_truth['scenarios'].items()])
+content_bundle = content_evidence(content_posts,'jaccard',0,90*86400)
+content_pairs = relationship_pairs(content_bundle['evidence'],3,70,14*86400)
+content_evaluation = evaluate_pairs(content_pairs,content_truth)
+assert content_evaluation['false_positive_pairs'] > 0
+print('At Jaccard 70 / 14 days / 3 events:',content_evaluation)
+""")
+markdown(r"""
+## 27. Precision, recall, false positives, runtime and sensitivity
+
+$precision=TP/(TP+FP)$ and $recall=TP/(TP+FN)$. Undefined denominators are reported
+as `None`, not perfect accuracy. The false-positive rate uses all unplanted unordered
+account pairs as negatives. Inspect explicit false-positive pairs and missed pairs,
+not only an aggregate score. Ground-truth membership is never an analytical feature.
+
+The same fixture is used for explanation and evaluation; it is **not a held-out
+real-world benchmark**. Seeds change jitter and background noise, not the generator's
+basic assumptions. Runtime varies by machine; candidate counts and results are the
+reproducible quantities. Collection time is measured once per method, and filtering
+is timed separately. High output density can dominate both Python and browser work.
+""")
+code(definitions('experiments', 'benchmark_content'))
+code("""
+content_results = benchmark_content(content_posts,content_truth)
+default_rows = [r for r in content_results if r['similarity']==70 and r['window_seconds']==14*86400]
+table([{k:r[k] for k in ['method','precision','recall','false_positive_pairs',
+      'candidate_comparisons','collection_seconds']} for r in default_rows])
+heat = sensitivity_grid(content_bundle['evidence'],[0,30,50,70,90,100],[60,86400,14*86400,90*86400],3)
+heat_html = '<table><tr><th>Similarity / gap</th>'+''.join('<th>'+str(w/86400)+' days</th>' for w in [60,86400,14*86400,90*86400])+'</tr>'
+for threshold in [0,30,50,70,90,100]:
+    heat_html += '<tr><th>'+str(threshold)+'</th>'+''.join(
+        '<td style="background:rgba(8,127,121,'+str(min(.5,.05+r['relationships']*.003))+');text-align:center">'+str(r['relationships'])+'</td>'
+        for r in heat if r['similarity']==threshold)+'</tr>'
+heat_html += '</table>'
+if display: display(HTML(heat_html))
+bars([r['method'] for r in default_rows],[r['false_positive_pairs'] for r in default_rows],
+     'False-positive pairs against planted synthetic relationships')
+(OUTPUT/'content_evaluation.json').write_text(json.dumps(content_results,indent=2))
+""")
+markdown(r"""
+## 28. A long-window randomization comparison
+
+The original hour shuffle remains available. A second, explicitly fixed reference
+shuffles authors within 28-day UTC blocks, preserving author counts per block and
+all post content/times. It breaks author/content assignments but can violate topic,
+language and schedule structure. Choice of block width changes the question.
+
+The plotted comparison is descriptive. It does not supply a coordination probability,
+a multiple-testing-corrected significance claim, or a causal explanation. Re-running
+many thresholds and choosing the most striking chart introduces selection effects.
+""")
+code(definitions('experiments','shuffle_in_blocks','content_null'))
+code("""
+content_comparison=content_null(content_posts,repeats=19,seed=100)
+bars(['observed','shuffle mean'],[content_comparison['observed_edges'],content_comparison['shuffled_mean']],
+     'Fixed Jaccard 70 / 14-day gap / 3-event reference')
+replicated_content=[]
+for seed in [17,43,91]:
+    ps, labels=make_content_demo(seed)
+    es=content_evidence(ps,'jaccard',70,14*86400)['evidence']
+    replicated_content.append({'seed':seed,**evaluate_pairs(relationship_pairs(es,3,70,14*86400),labels)})
+table(replicated_content)
+""")
+markdown(r"""
+## 29. Optional local sentence embeddings and durable caching
+
+A sentence encoder maps text to a dense vector. For unit vectors $u,v$, cosine
+similarity is $u\cdot v$. We display $100\max(0,u\cdot v)$, clipping negative cosines
+to zero. This is model-dependent resemblance, not a probability. Negation, quotation,
+shared topic and opposing positions can still have high scores. Long text may be
+truncated by the model, and language coverage must be checked for your dataset.
+
+The implementation below loads `sentence-transformers` only when requested. It uses
+CPU inference, rejects unpinned remote model names, disables remote model code, and
+does not download by default. Cached unit vectors are keyed by normalized text,
+model fingerprint and encoder-library version. Cache files contain derived representations
+of supplied content and should be handled with the dataset's privacy requirements.
+
+To run the optional cell, first install `sentence-transformers>=3,<6` and obtain a
+model directory; set `SEMANTIC_MODEL` to its path. The lightweight notebook runs
+unchanged when the extra and model are absent. A supplied model is optional validation,
+not an invented proxy for embeddings.
+""")
+code(definitions('semantic','SemanticUnavailable','unit_vector','cached_vectors','SentenceEncoder'))
+code("""
+# Explicitly opt in by changing this value. No automatic download occurs.
+SEMANTIC_MODEL = None  # e.g. '/absolute/path/to/all-MiniLM-L6-v2'
+semantic_encoder = None
+if SEMANTIC_MODEL is not None:
+    semantic_encoder=SentenceEncoder(SEMANTIC_MODEL,OUTPUT/'embeddings.sqlite3')
+    semantic_bundle=content_evidence(content_posts,'semantic',0,90*86400,encoder=semantic_encoder)
+    semantic_rows=benchmark_content(content_posts,content_truth,methods=('semantic',),encoder=semantic_encoder)
+    table([r for r in semantic_rows if r['similarity']==70 and r['window_seconds']==14*86400])
+    print(semantic_encoder.metadata())
+else:
+    print('Semantic model intentionally not loaded. Exact and lexical methods are fully available.')
+assert similarity_score(unit_vector([1,0]),unit_vector([.8,.6]),'semantic')==80
+print('The hand-built vectors above illustrate cosine arithmetic, not a language model.')
+""")
+markdown(r"""
+## 30. Export the full offline v0.3 explorer, independently
+
+The following cell embeds the same HTML template and browser scorer as the package.
+It contains every byte required to build the app without the repository. Python
+precomputes evidence; JavaScript filters it and performs the same maximum matching.
+The file makes no automatic external requests and ships no model weights.
+
+The sample exports the full score range 0–100 and a 90-day maximum gap. Imported
+larger datasets can choose a higher export floor or smaller maximum gap. Disabled
+heatmap cells and explanatory scope text expose those limits. Narrower date ranges
+filter both source posts without refitting TF–IDF. Model choice requires rebuilding.
+
+Controls select similarity, gap, dates and minimum events independently. Clicking
+a heatmap cell applies its settings. Select a graph edge or pair, then move through
+chronologically ordered evidence. CSV export records the active parameters and
+source post IDs. Graph drawing is limited to 150 pairs; counts, table and export
+retain all qualifying pairs. Search filters the table only.
+""")
+code(definitions('report','build_payload'))
+code('FULL_EXPLORER_TEMPLATE = '+repr((ROOT/'influence_observatory/explorer.html').read_text().replace('__OBSERVATORY_SCORER__',(ROOT/'influence_observatory/relationships.js').read_text())))
+code("""
+content_payload=build_payload(content_posts,'Fictional content and temporal study',content_truth,19,
+                              minimum_similarity=0,encoder=semantic_encoder)
+encoded=json.dumps(content_payload,ensure_ascii=True).replace('<','\\\\u003c').replace('>','\\\\u003e').replace('&','\\\\u0026')
+content_app=OUTPUT/'Notebook_Explorer_v03.html'
+content_app.write_text(FULL_EXPLORER_TEMPLATE.replace('__OBSERVATORY_PAYLOAD__',encoded),encoding='utf-8')
+assert '__OBSERVATORY_PAYLOAD__' not in content_app.read_text()
+if (Path.cwd()/'influence_observatory'/'content.py').exists():
+    from influence_observatory.content import content_evidence as package_content_evidence
+    from influence_observatory.content import relationship_pairs as package_relationship_pairs
+    assert package_content_evidence(content_posts,'jaccard',0)==content_evidence(content_posts,'jaccard',0)
+    assert package_relationship_pairs(content_bundle['evidence'],3,70,14*86400)==content_pairs
+    print('v0.3 package/notebook full-evidence parity passed.')
+else:
+    print('Standalone v0.3 implementations and full explorer completed without the package.')
+(OUTPUT/'content_experiment.json').write_text(json.dumps({'evaluation':content_results,
+    'randomization':content_comparison,'sensitivity':heat,'seeds':replicated_content},indent=2))
+print('Open the full offline v0.3 explorer:',content_app.resolve())
+""")
+markdown("""
+### Limits and research extensions
+
+Synthetic scores must not be promoted to real-world detection accuracy. Before a
+real study, document sampling and missingness, annotate independent events, split
+train/development/evaluation material by time or event, and inspect news, quotation,
+negation, multilingual and legitimate-organizer errors. Reassess candidate/runtime
+limits with realistic volume and inspect sensitivity before selecting a threshold.
+
+Advanced narrative extraction, stance detection, worldview mapping, Bayesian
+coordination inference, advanced causal inference and cross-platform collection
+remain future work. None is performed by v0.3.
+
+Implementation reference for the optional model adapter:
+[Sentence Transformers API](https://www.sbert.net/docs/package_reference/sentence_transformer/model.html).
+""")
+
 markdown("""
 ## Exercises and a useful next milestone
 
@@ -626,9 +923,7 @@ not claim to reproduce their full algorithms or validate their implementations.
 - [Pacheco et al., Uncovering Coordinated Networks on Social Media](https://arxiv.org/abs/2001.05658)
   — a network-based research framing.
 
-References reviewed 27 November 2026. This version implements link and exact-text
-baselines. Embeddings, LLM summaries, live connectors and campaign attribution are
-not implemented.
+The original link-sharing baseline is preserved. Version 0.3 adds lexical and optional local embedding similarity plus temporal analysis. LLM summaries, live connectors and campaign attribution remain outside scope.
 """)
 
 for index, cell in enumerate(cells):
