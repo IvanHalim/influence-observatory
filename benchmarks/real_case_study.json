@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "source": "https://zenodo.org/records/23318545",
+  "source_checksums": "verified",
+  "dataset_fingerprint": "4fe20501b8db347b39f8e1f4093542a1dcc8e61f8695ee36ff6736a092abfc68",
+  "counts": {
+    "scanned_rows": 2000,
+    "filtered_rows": 0,
+    "duplicate_rows": 0,
+    "quarantined_rows": 25,
+    "timezone_assumptions": 0,
+    "generated_ids": 0,
+    "retained_records": 1975,
+    "analysis_eligible": 1965,
+    "review_only": 10
+  },
+  "groups": 733,
+  "methods": {
+    "normalized": {
+      "comparisons": 24510,
+      "witnesses": 24510,
+      "pairs_3_events": 861
+    },
+    "jaccard": {
+      "comparisons": 133252,
+      "witnesses": 24609,
+      "pairs_3_events": 867
+    },
+    "tfidf": {
+      "comparisons": 133252,
+      "witnesses": 24602,
+      "pairs_3_events": 879
+    }
+  },
+  "seconds": {
+    "import": 0.06483500299964362,
+    "analysis": 0.7882790800003932
+  },
+  "interpretation": "Integration checks and relationship counts only; no detection accuracy claim."
+}

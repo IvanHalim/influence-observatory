@@ -122,11 +122,14 @@ def shared_evidence(posts, window_seconds=60, signal="url", comparison_limit=200
 
     The window is inclusive. Repeating one URL 100 times still contributes one
     object to a pair's score. Each witness retains both source post IDs.
+    The comparison limit counts cross-account candidates per collector call.
     """
     if not math.isfinite(window_seconds) or window_seconds < 0:
         raise ValueError("window_seconds must be finite and nonnegative")
     if signal not in {"url", "text"}:
         raise ValueError("signal must be 'url' or 'text'")
+    if not isinstance(comparison_limit, int) or isinstance(comparison_limit, bool) or comparison_limit < 0:
+        raise ValueError("comparison_limit must be a nonnegative integer")
     by_object = defaultdict(list)
     for post in posts:
         key = content_key(post, signal)
@@ -140,11 +143,11 @@ def shared_evidence(posts, window_seconds=60, signal="url", comparison_limit=200
             while recent and (post.timestamp - recent[0].timestamp).total_seconds() > window_seconds:
                 recent.popleft()
             for earlier in recent:
-                comparisons += 1
-                if comparisons > comparison_limit:
-                    raise ValueError("Too many within-window comparisons; use a smaller dataset or window.")
                 if post.account_id == earlier.account_id:
                     continue
+                comparisons += 1
+                if comparisons > comparison_limit:
+                    raise ValueError("Too many within-window comparisons; use a smaller dataset or window, or explicitly increase comparison_limit.")
                 left, right = sorted((post, earlier), key=lambda p: p.account_id)
                 delta = abs((left.timestamp - right.timestamp).total_seconds())
                 identity = (left.account_id, right.account_id, key)
@@ -216,15 +219,18 @@ def shuffle_authors(posts, seed):
     return shuffled
 
 
-def null_comparison(posts, window_seconds=60, min_objects=3, signal="url", repeats=31, seed=100):
+def null_comparison(posts, window_seconds=60, min_objects=3, signal="url", repeats=31, seed=100,
+                    *, comparison_limit=2000000):
     """A descriptive randomization comparison, not a probability of manipulation."""
     if repeats < 1:
         raise ValueError("repeats must be positive")
-    observed = len(score_pairs(shared_evidence(posts, window_seconds, signal), min_objects))
+    observed = len(score_pairs(shared_evidence(posts, window_seconds, signal,
+                                              comparison_limit=comparison_limit), min_objects))
     counts = []
     for index in range(repeats):
         shuffled = shuffle_authors(posts, seed + index)
-        counts.append(len(score_pairs(shared_evidence(shuffled, window_seconds, signal), min_objects)))
+        counts.append(len(score_pairs(shared_evidence(shuffled, window_seconds, signal,
+                                                     comparison_limit=comparison_limit), min_objects)))
     return {"observed_edges": observed, "shuffled_edge_counts": counts,
             "shuffled_mean": sum(counts) / len(counts), "repeats": repeats,
             "seed": seed, "window_seconds": window_seconds, "min_objects": min_objects,

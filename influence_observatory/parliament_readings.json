@@ -1,0 +1,157 @@
+{
+  "at://did:plc:wkyketljz75n3htmrf6czsmq/app.bsky.feed.post/3n3mcho57zs2y": {
+    "account": "hoccommittees.parliament.uk",
+    "sha256_utf8": "6588d994c3452c6d50a34114fea0dd87b7be630a455736dd9edcc2aa5de5f47f",
+    "passages": [
+      {
+        "span": [
+          0,
+          160
+        ],
+        "passage": "Tomorrow at 9.30am we're scrutinising the science behind AI and the potential risks posed by increasingly capable AI systems and how those risks can be managed.",
+        "target": "ai-risk-scrutiny",
+        "stance": "no_explicit_author_stance",
+        "frames": [
+          "problem"
+        ],
+        "speaker": "author",
+        "thread": "scrutiny-of-potential-risks"
+      }
+    ]
+  },
+  "at://did:plc:wkyketljz75n3htmrf6czsmq/app.bsky.feed.post/3n3ohkm3pw62l": {
+    "account": "hoccommittees.parliament.uk",
+    "sha256_utf8": "750a9cd8b43ca9b96add9d58b7253616f65dc4bb58530144cef6e6961e368572",
+    "passages": [
+      {
+        "span": [
+          0,
+          124
+        ],
+        "passage": "Our session scrutinising the science behind AI and the potential risks posed by increasingly capable AI systems has started.",
+        "target": "ai-risk-scrutiny",
+        "stance": "no_explicit_author_stance",
+        "frames": [
+          "problem"
+        ],
+        "speaker": "author",
+        "thread": "scrutiny-of-potential-risks"
+      }
+    ]
+  },
+  "at://did:plc:wkyketljz75n3htmrf6czsmq/app.bsky.feed.post/3n3p3gdea3k2f": {
+    "account": "hoccommittees.parliament.uk",
+    "sha256_utf8": "071fe6044c6e042fec8b3b43dc9b9936f0556b4b9ded4f0db07aa86fec7769ce",
+    "passages": [
+      {
+        "span": [
+          0,
+          81
+        ],
+        "passage": "Families and providers are navigating an increasingly complex early years system.",
+        "target": "early-years-provision",
+        "stance": "no_explicit_author_stance",
+        "frames": [
+          "problem"
+        ],
+        "speaker": "author"
+      },
+      {
+        "span": [
+          84,
+          204
+        ],
+        "passage": "The Education Committee found children's access to support can vary depending on where they live and their circumstances",
+        "target": "early-years-provision",
+        "stance": "no_explicit_author_stance",
+        "frames": [
+          "cause"
+        ],
+        "speaker": "Education Committee"
+      },
+      {
+        "span": [
+          206,
+          299
+        ],
+        "passage": "We're calling for a consistent, accessible early years provision offer to parents and carers.",
+        "target": "early-years-provision",
+        "stance": "support",
+        "frames": [
+          "remedy"
+        ],
+        "speaker": "author"
+      }
+    ]
+  },
+  "at://did:plc:us655ytwdg3kp5yg5b4cqfk4/app.bsky.feed.post/3n3u5ibvqgs2t": {
+    "account": "ukparliament.parliament.uk",
+    "sha256_utf8": "698f5b4d4bd5d2ae634eb59c040776fdbab24b47fec77f387ef58f052f2c70be",
+    "passages": [
+      {
+        "span": [
+          0,
+          158
+        ],
+        "passage": "We are hosting the Fifth Parliamentary Summit of the Crimea Platform to raise awareness of the ongoing illegal occupation of Crimea and other parts of Ukraine",
+        "target": "ukrainian-sovereignty",
+        "stance": "no_explicit_author_stance",
+        "frames": [
+          "evaluation"
+        ],
+        "speaker": "author"
+      }
+    ]
+  },
+  "at://did:plc:us655ytwdg3kp5yg5b4cqfk4/app.bsky.feed.post/3n3u5icpve22t": {
+    "account": "ukparliament.parliament.uk",
+    "sha256_utf8": "1b98661755bcbcc619f3d06994c91e0925006012b25d515729263535b8e4c905",
+    "passages": [
+      {
+        "span": [
+          0,
+          119
+        ],
+        "passage": "Parliamentarians from around the world will join us to reiterate our steadfast support for Ukraine and its sovereignty.",
+        "target": "ukrainian-sovereignty",
+        "stance": "support",
+        "frames": [],
+        "speaker": "author"
+      }
+    ]
+  },
+  "at://did:plc:us655ytwdg3kp5yg5b4cqfk4/app.bsky.feed.post/3n46da2sqm223": {
+    "account": "ukparliament.parliament.uk",
+    "sha256_utf8": "db770a9d21d7a67928760159ef327a626730a47c7aed5c8e7f5d3e6a6e80a093",
+    "passages": [
+      {
+        "span": [
+          235,
+          298
+        ],
+        "passage": "delegates reaffirmed their commitment to Ukrainian sovereignty.",
+        "target": "ukrainian-sovereignty",
+        "stance": "support",
+        "frames": [],
+        "speaker": "summit delegates"
+      }
+    ]
+  },
+  "at://did:plc:us655ytwdg3kp5yg5b4cqfk4/app.bsky.feed.post/3n46da3jeac23": {
+    "account": "ukparliament.parliament.uk",
+    "sha256_utf8": "ce0deb8acca67d6be8fc712f8e9c5981e299ba7282243813403c286655b9626a",
+    "passages": [
+      {
+        "span": [
+          0,
+          168
+        ],
+        "passage": "Representatives signed a Joint Declaration, demonstrating a shared commitment to Ukraine and continued international cooperation in support of its territorial integrity",
+        "target": "ukrainian-sovereignty",
+        "stance": "support",
+        "frames": [],
+        "speaker": "declaration signatories"
+      }
+    ]
+  }
+}

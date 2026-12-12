@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "engine": "JSDOM 26 (DOM behavior; not a visual browser)",
+  "checks": [
+    "Real-data report initializes; quality counts, disabled methods and skipped references visible",
+    "Notes, statuses and bookmarks persist; filtered queue and portable exports include provenance and full group evidence",
+    "Restore rejects wrong dataset; restored hostile notes stay plain text",
+    "Search, language, review-only filter, queue pagination and ordering operate on real records",
+    "Existing graph and invalid-settings recovery still work on real data",
+    "Review-only dataset renders without fake dates; hostile source text is escaped"
+  ]
+}

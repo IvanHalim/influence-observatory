@@ -648,9 +648,11 @@ Normalize each vector to unit L2 length, then take its dot product. This corpus
 uses raw term frequency, smoothed IDF, no stopword removal and no sublinear TF.
 A rare shared word can matter more than a ubiquitous one.
 
-All displayed scores multiply the similarity by 100. They are **not confidence
-percentages**. A threshold of zero admits even zero-overlap lexical pairs.
-Equality methods only generate equal pairs, so their threshold has no effect.
+Scores measure content resemblance on a 0–100 scale. They are not confidence
+percentages. A minimum of zero admits even zero-overlap lexical pairs. Both
+ends of the similarity range are inclusive by default. You can exclude the upper
+endpoint. Equality methods produce only 100-point matches, so excluding 100
+leaves those views empty.
 Empty lexical representations are excluded. TF–IDF is fitted on the full supplied
 corpus and stays fixed while dates change, enabling exact precomputed filtering.
 """)
@@ -674,7 +676,11 @@ A semantic paraphrase can have no shared tokens. Semantic and zero-threshold
 lexical search therefore scan all cross-account candidates within the time window;
 we do not apply a lossy lexical shortcut. Dense input still has a quadratic worst
 case. An explicit comparison guard raises an error rather than silently dropping
-matches. Exporting a higher lexical score floor or shorter period reduces work.
+matches. The limit counts cross-account candidates per collector call, including
+each observed or shuffled reference run. Same-account pairs do not consume it.
+The fixed references retain their own labeled windows, independently of the export
+window. Exporting a higher lexical score floor or shorter period reduces analytical
+work, but a reference may still require an explicitly larger comparison budget.
 
 Retain **all** qualifying witnesses, including repeated posts: a later date filter
 might exclude the globally closest pair. Counting distinct events is a separate step.
@@ -716,6 +722,9 @@ def toy_match(a,b,similarity):
                 time_a=0,time_b=0,delta_seconds=0,similarity=similarity,method='jaccard')
 toy = [toy_match('A1','B1',100),toy_match('A1','B2',90),toy_match('A2','B1',80)]
 assert len(distinct_matches(toy)) == 2
+band = relationship_pairs(toy, min_events=1, min_similarity=80, max_similarity=90)
+assert sorted(row['similarity'] for row in band[0]['evidence']) == [80, 90]
+assert relationship_pairs(toy[:1], min_events=1, max_similarity=100, include_maximum=False) == []
 table(distinct_matches(toy))
 """)
 markdown(r"""
@@ -851,14 +860,21 @@ larger datasets can choose a higher export floor or smaller maximum gap. Disable
 heatmap cells and explanatory scope text expose those limits. Narrower date ranges
 filter both source posts without refitting TF–IDF. Model choice requires rebuilding.
 
-Controls select similarity, gap, dates and minimum events independently. Clicking
+To remove just the 100-point matches, leave the maximum at 100 and clear
+**Include maximum score**. A pair scoring 99.99 still qualifies if it clears
+the minimum. The app filters individual post pairs before counting distinct
+matching events. Clicking
 a heatmap cell applies its settings. Select a graph edge or pair, then move through
 chronologically ordered evidence. CSV export records the active parameters and
 source post IDs. Graph drawing is limited to 150 pairs; counts, table and export
 retain all qualifying pairs. Search filters the table only.
 """)
-code(definitions('report','build_payload'))
-code('FULL_EXPLORER_TEMPLATE = '+repr((ROOT/'influence_observatory/explorer.html').read_text().replace('__OBSERVATORY_SCORER__',(ROOT/'influence_observatory/relationships.js').read_text())))
+import sys
+sys.path.insert(0, str(ROOT))
+from influence_observatory import __version__
+from influence_observatory.report import explorer_template
+code("__version__ = " + repr(__version__) + "\n" + definitions('report','build_payload'))
+code('FULL_EXPLORER_TEMPLATE = '+repr(explorer_template()))
 code("""
 content_payload=build_payload(content_posts,'Fictional content and temporal study',content_truth,19,
                               minimum_similarity=0,encoder=semantic_encoder)

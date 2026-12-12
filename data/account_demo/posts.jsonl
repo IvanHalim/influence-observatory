@@ -1,0 +1,73 @@
+{"post_id":"A01","account_id":"A","timestamp":"2026-05-01T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"A02","account_id":"A","timestamp":"2026-05-02T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"A03","account_id":"A","timestamp":"2026-05-03T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"A04","account_id":"A","timestamp":"2026-05-04T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"A05","account_id":"A","timestamp":"2026-05-05T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"A06","account_id":"A","timestamp":"2026-05-06T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"A07","account_id":"A","timestamp":"2026-05-07T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"A08","account_id":"A","timestamp":"2026-05-08T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"B01","account_id":"B","timestamp":"2026-05-01T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"B02","account_id":"B","timestamp":"2026-05-02T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"B03","account_id":"B","timestamp":"2026-05-03T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"B04","account_id":"B","timestamp":"2026-05-04T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"B05","account_id":"B","timestamp":"2026-05-05T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"B06","account_id":"B","timestamp":"2026-05-06T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"B07","account_id":"B","timestamp":"2026-05-07T12:00:00Z","language":"en","post_type":"original","text":"I support the park closure.","display_name":"Park journal"}
+{"post_id":"B08","account_id":"B","timestamp":"2026-05-08T12:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure.","display_name":"Park journal"}
+{"post_id":"P02","account_id":"P","timestamp":"2026-05-02T09:00:00Z","language":"en","post_type":"original","text":"I support the bus lane. The bulletin covers the library repair.","url":"https://news.example.org/notices/stacks"}
+{"post_id":"Q02","account_id":"Q","timestamp":"2026-05-02T09:02:00Z","language":"en","post_type":"original","text":"I oppose the park closure. The bulletin covers the library repair.","url":"https://news.example.org/notices/stacks"}
+{"post_id":"L02","account_id":"L","timestamp":"2026-05-02T21:30:00Z","language":"en","post_type":"original","text":"A community notice arrived. The bulletin covers the library repair.","url":"https://news.example.org/notices/stacks"}
+{"post_id":"H02","account_id":"H","timestamp":"2026-05-02T07:30:00Z","language":"en","post_type":"original","text":"Books are on the return shelf."}
+{"post_id":"I02","account_id":"I","timestamp":"2026-05-02T07:30:00Z","language":"en","post_type":"original","text":"A football pitch opened for practice."}
+{"post_id":"P03","account_id":"P","timestamp":"2026-05-03T09:00:00Z","language":"en","post_type":"original","text":"I support the bus lane. The bulletin covers the bus lane hearing.","url":"https://news.example.org/notices/hearing"}
+{"post_id":"Q03","account_id":"Q","timestamp":"2026-05-03T09:02:00Z","language":"en","post_type":"original","text":"I oppose the park closure. The bulletin covers the bus lane hearing.","url":"https://news.example.org/notices/hearing"}
+{"post_id":"L03","account_id":"L","timestamp":"2026-05-03T21:30:00Z","language":"en","post_type":"original","text":"A community notice arrived. The bulletin covers the bus lane hearing.","url":"https://news.example.org/notices/hearing"}
+{"post_id":"H03","account_id":"H","timestamp":"2026-05-03T07:30:00Z","language":"en","post_type":"original","text":"Books are on the return shelf."}
+{"post_id":"I03","account_id":"I","timestamp":"2026-05-03T07:30:00Z","language":"en","post_type":"original","text":"A football pitch opened for practice."}
+{"post_id":"P04","account_id":"P","timestamp":"2026-05-04T09:00:00Z","language":"en","post_type":"original","text":"I support the bus lane. The bulletin covers the ferry service map.","url":"https://news.example.org/notices/ferry"}
+{"post_id":"Q04","account_id":"Q","timestamp":"2026-05-04T09:02:00Z","language":"en","post_type":"original","text":"I oppose the park closure. The bulletin covers the ferry service map.","url":"https://news.example.org/notices/ferry"}
+{"post_id":"L04","account_id":"L","timestamp":"2026-05-04T21:30:00Z","language":"en","post_type":"original","text":"A community notice arrived. The bulletin covers the ferry service map.","url":"https://news.example.org/notices/ferry"}
+{"post_id":"H04","account_id":"H","timestamp":"2026-05-04T07:30:00Z","language":"en","post_type":"original","text":"Books are on the return shelf."}
+{"post_id":"I04","account_id":"I","timestamp":"2026-05-04T07:30:00Z","language":"en","post_type":"original","text":"A football pitch opened for practice."}
+{"post_id":"D02","account_id":"D","timestamp":"2026-05-02T14:00:00Z","language":"en","post_type":"original","text":"I support the bus lane.","url":"https://news.example.org/photos/2"}
+{"post_id":"D03","account_id":"D","timestamp":"2026-05-03T14:00:00Z","language":"en","post_type":"original","text":"I support the bus lane.","url":"https://news.example.org/photos/3"}
+{"post_id":"D04","account_id":"D","timestamp":"2026-05-04T14:00:00Z","language":"en","post_type":"original","text":"I support the bus lane.","url":"https://news.example.org/photos/4"}
+{"post_id":"N1-news","account_id":"N1","timestamp":"2026-05-05T10:00:00Z","language":"en","post_type":"original","text":"The ferry timetable is live.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"N2-news","account_id":"N2","timestamp":"2026-05-05T10:00:01Z","language":"en","post_type":"original","text":"The ferry timetable is live.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"N3-news","account_id":"N3","timestamp":"2026-05-05T10:00:02Z","language":"en","post_type":"original","text":"The ferry timetable is live.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"N4-news","account_id":"N4","timestamp":"2026-05-05T10:00:03Z","language":"en","post_type":"original","text":"The ferry timetable is live.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"N5-news","account_id":"N5","timestamp":"2026-05-05T10:00:04Z","language":"en","post_type":"original","text":"The ferry timetable is live.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W00","account_id":"W","timestamp":"2026-05-05T10:00:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W01","account_id":"W","timestamp":"2026-05-05T10:01:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W02","account_id":"W","timestamp":"2026-05-05T10:02:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W03","account_id":"W","timestamp":"2026-05-05T10:03:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W04","account_id":"W","timestamp":"2026-05-05T10:04:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W05","account_id":"W","timestamp":"2026-05-05T10:05:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W06","account_id":"W","timestamp":"2026-05-05T10:06:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W07","account_id":"W","timestamp":"2026-05-05T10:07:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W08","account_id":"W","timestamp":"2026-05-05T10:08:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W09","account_id":"W","timestamp":"2026-05-05T10:09:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W10","account_id":"W","timestamp":"2026-05-05T10:10:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"W11","account_id":"W","timestamp":"2026-05-05T10:11:00Z","language":"en","post_type":"original","text":"A copy of the ferry timetable.","url":"https://notice.example.org/new-timetable"}
+{"post_id":"S01","account_id":"S","timestamp":"2026-05-01T18:00:00Z","language":"en","post_type":"original","text":"I support the bus lane.","url":"https://streets.example.org/bus"}
+{"post_id":"S02","account_id":"S","timestamp":"2026-05-02T18:00:00Z","language":"en","post_type":"original","text":"I support the bus lane.","url":"https://streets.example.org/bus"}
+{"post_id":"S06","account_id":"S","timestamp":"2026-05-06T18:00:00Z","language":"en","post_type":"original","text":"I oppose the parking fee.","url":"https://budget.example.org/fee"}
+{"post_id":"S07","account_id":"S","timestamp":"2026-05-07T18:00:00Z","language":"en","post_type":"original","text":"I oppose the parking fee.","url":"https://budget.example.org/fee"}
+{"post_id":"C01","account_id":"C","timestamp":"2026-05-02T16:00:00Z","language":"en","post_type":"original","text":"I support the park closure for the May 9 hearing."}
+{"post_id":"C02","account_id":"C","timestamp":"2026-05-02T17:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure for the May 9 hearing."}
+{"post_id":"E01","account_id":"E","timestamp":"2026-05-01T17:00:00Z","language":"en","post_type":"original","text":"I support the park closure."}
+{"post_id":"E02","account_id":"E","timestamp":"2026-05-07T17:00:00Z","language":"en","post_type":"original","text":"Correction: I oppose the park closure. Flood waters receded."}
+{"post_id":"T01","account_id":"T","timestamp":"2026-05-02T16:00:00Z","language":"en","post_type":"original","text":"I support the park closure in winter."}
+{"post_id":"T02","account_id":"T","timestamp":"2026-05-02T17:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure in summer."}
+{"post_id":"K01","account_id":"K","timestamp":"2026-05-02T16:00:00Z","language":"en","post_type":"original","text":"I support the park closure only if the accessible trail remains open."}
+{"post_id":"K02","account_id":"K","timestamp":"2026-05-02T17:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure."}
+{"post_id":"F01","account_id":"F","timestamp":"2026-05-02T16:00:00Z","language":"en","post_type":"quote","text":"Mika said, “I support the park closure.”","quote_of":"A01"}
+{"post_id":"F02","account_id":"F","timestamp":"2026-05-03T16:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure."}
+{"post_id":"F03","account_id":"F","timestamp":"2026-05-04T16:00:00Z","language":"en","post_type":"original","text":"Oh great, another park closure. What could go wrong?"}
+{"post_id":"F04","account_id":"F","timestamp":"2026-05-06T13:00:00Z","language":"en","post_type":"repost","text":"I support the park closure.","repost_of":"A01"}
+{"post_id":"F05","account_id":"F","timestamp":"2026-05-07T23:59:59Z","language":"en","post_type":"reply","text":"🌳 The budget appendix is here.","reply_to":"OLD"}
+{"post_id":"OLD","account_id":"archive","timestamp":"2026-04-29T08:00:00Z","language":"en","post_type":"original","text":"The council discussed the budget last month."}
+{"post_id":"UNKNOWN","account_id":"unplaced","timestamp":"","language":"en","post_type":"unknown","text":"Can anyone confirm that?"}
+{"post_id":"ES01","account_id":"radio","timestamp":"2026-05-03T08:00:00Z","language":"es","post_type":"unknown","text":"El boletín informa sobre la sesión."}
+{"post_id":"U01","account_id":"solo","timestamp":"2026-05-08T23:59:59Z","language":"en","post_type":"original","text":"<img src=x onerror=alert(1)> Park notice & safety."}
+{"post_id":"otherA","account_id":"A","timestamp":"2026-05-02T12:00:00Z","language":"en","post_type":"original","text":"A notice from another platform.","platform_namespace":"other","display_name":"Park journal"}

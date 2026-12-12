@@ -1,0 +1,99 @@
+{
+  "kind": "real",
+  "title": "UK Parliament notices on Bluesky and Mastodon",
+  "citation": "Contains Parliamentary information licensed under the Open Parliament Licence v3.0.",
+  "coverage": "Six platform accounts, 1–11 December 2026 UTC. Four Parliament accounts and two unofficial Commons Library publication bots. Fixed selections for central Parliament and Commons committees. Social counts are later observations. Follow coverage is limited to five Bluesky accounts.",
+  "limits": [
+    "The two Library feeds announce the same publications. Shared wording, URLs and timing can reflect ordinary automated distribution.",
+    "Measured likes and reposts are platform totals at capture. Individual incoming engagers were not collected. No retrieved in-period outgoing like record targeted a selected post.",
+    "One follow snapshot and one metric snapshot per entity are available. Change over time and full-network reach cannot be measured."
+  ],
+  "license_url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+  "source_url": "https://ukparliament.github.io/ontologies/meta/bots/",
+  "period_utc": {
+    "from": "2026-12-01T00:00:00Z",
+    "before": "2026-12-12T00:00:00Z"
+  },
+  "response_dates_utc": {
+    "first": "2026-12-12T02:07:42Z",
+    "last": "2026-12-12T02:08:37Z"
+  },
+  "actors": [
+    {
+      "platform": "bluesky",
+      "account_id": "commonslibrary.bsky.social",
+      "did": "did:plc:e2smljamzhi57im7pnrf6hmi",
+      "profile_url": "https://bsky.app/profile/commonslibrary.bsky.social",
+      "role": "Unofficial Commons Library publication bot"
+    },
+    {
+      "platform": "bluesky",
+      "account_id": "hoccommittees.parliament.uk",
+      "did": "did:plc:wkyketljz75n3htmrf6czsmq",
+      "profile_url": "https://bsky.app/profile/hoccommittees.parliament.uk",
+      "role": "Parliamentary account"
+    },
+    {
+      "platform": "bluesky",
+      "account_id": "houseofcommons.parliament.uk",
+      "did": "did:plc:drahi7mf5vqxcmuablg6azub",
+      "profile_url": "https://bsky.app/profile/houseofcommons.parliament.uk",
+      "role": "Parliamentary account"
+    },
+    {
+      "platform": "bluesky",
+      "account_id": "houseoflords.parliament.uk",
+      "did": "did:plc:iczpn46pirnk47dplurl6tza",
+      "profile_url": "https://bsky.app/profile/houseoflords.parliament.uk",
+      "role": "Parliamentary account"
+    },
+    {
+      "platform": "bluesky",
+      "account_id": "ukparliament.parliament.uk",
+      "did": "did:plc:us655ytwdg3kp5yg5b4cqfk4",
+      "profile_url": "https://bsky.app/profile/ukparliament.parliament.uk",
+      "role": "Parliamentary account"
+    },
+    {
+      "platform": "mastodon",
+      "account_id": "commonslibrary@mastodon.me.uk",
+      "numeric_id": "113584242658136066",
+      "profile_url": "https://mastodon.me.uk/@commonslibrary",
+      "role": "Unofficial Commons Library publication bot"
+    }
+  ],
+  "counts": {
+    "publications_including_reposts": 249,
+    "by_account": {
+      "houseoflords.parliament.uk": 13,
+      "commonslibrary@mastodon.me.uk": 77,
+      "commonslibrary.bsky.social": 77,
+      "hoccommittees.parliament.uk": 13,
+      "houseofcommons.parliament.uk": 63,
+      "ukparliament.parliament.uk": 6
+    },
+    "mirror_shared_distinct_article_urls": 77,
+    "observations": 526,
+    "by_observation_kind": {
+      "account_metric": 12,
+      "follow": 9,
+      "interaction": 3,
+      "list": 10,
+      "post_metric": 492
+    },
+    "performed_actions": {
+      "repost": 3
+    }
+  },
+  "files": {
+    "posts.jsonl": {
+      "sha256": "509d07c6f94202e2abc95262fb9a3cf5ed6d470910be6c97b881ae4049aa0922"
+    },
+    "observations.jsonl": {
+      "sha256": "8a79b3082d932c1847ca1a7b6a0cccc99abb72dd8b118b9ca040d2f912fd7ffe"
+    },
+    "provenance.json": {
+      "sha256": "99c89008f99665e37cbb215e490b1e53357b649d90a1a3c5226b60c90e232308"
+    }
+  }
+}

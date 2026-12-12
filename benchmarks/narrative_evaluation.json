@@ -1,0 +1,467 @@
+{
+  "protocol": "NARRATIVE_EVALUATION.md",
+  "fixture_sha256": "1f64b2649ac50954e00dcfc8b8f9c9e737bca111b033830b61cea7059ad06ddc",
+  "backend": {
+    "name": "civic-patterns",
+    "revision": "0.5.0-r3",
+    "kind": "local deterministic heuristic",
+    "score_semantics": "categorical pattern match; no probability or numeric confidence"
+  },
+  "codebook": "civic-en/1",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit"
+  },
+  "fictional_functional": {
+    "scope": "visible development fixture, intended readings only",
+    "records": 12,
+    "intended_speaker_targets": 15,
+    "exact_stance_speaker_target_matches": 15,
+    "verified_evidence_locations": 37,
+    "stance_confusion": {
+      "support": {
+        "support": 7
+      },
+      "opposition": {
+        "opposition": 3
+      },
+      "no_explicit_author_stance": {
+        "no_explicit_author_stance": 2
+      },
+      "unclear": {
+        "unclear": 1
+      },
+      "mixed_conditional": {
+        "mixed_conditional": 1
+      },
+      "explicit_neutrality": {
+        "explicit_neutrality": 1
+      }
+    },
+    "per_class": {
+      "support": {
+        "intended": 7,
+        "predicted": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "opposition": {
+        "intended": 3,
+        "predicted": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "mixed_conditional": {
+        "intended": 1,
+        "predicted": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "explicit_neutrality": {
+        "intended": 1,
+        "predicted": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "no_explicit_author_stance": {
+        "intended": 2,
+        "predicted": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "unclear": {
+        "intended": 1,
+        "predicted": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "macro_f1": 1.0,
+    "retained_speaker_targets": 14,
+    "retained_fraction": 0.9333333333333333,
+    "retained_correct_fraction": 1.0,
+    "retained_definition": "Expected speaker-target pairs with a located stance other than unclear",
+    "missing_or_wrong": [],
+    "unexpected_occurrences": [],
+    "grouping_checks": {
+      "paraphrase_p01_p06_joined": true,
+      "condition_p08_kept_separate": true,
+      "p02_author_opposition_outside_habitat_group": true
+    },
+    "bare_share_emitted_direction": false,
+    "status_counts": {
+      "abstained": 2,
+      "analyzed": 10
+    }
+  },
+  "fictional_frame_examples": [
+    {
+      "id": "cost",
+      "intended": [
+        [
+          "problem",
+          "author"
+        ]
+      ],
+      "observed": [
+        [
+          "problem",
+          "author"
+        ]
+      ],
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "cause",
+      "intended": [
+        [
+          "cause",
+          "author"
+        ]
+      ],
+      "observed": [
+        [
+          "cause",
+          "author"
+        ]
+      ],
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "judgment",
+      "intended": [
+        [
+          "evaluation",
+          "author"
+        ]
+      ],
+      "observed": [
+        [
+          "evaluation",
+          "author"
+        ]
+      ],
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "quoted_response",
+      "intended": [
+        [
+          "cause",
+          "Rae"
+        ],
+        [
+          "remedy",
+          "Rae"
+        ]
+      ],
+      "observed": [
+        [
+          "cause",
+          "Rae"
+        ],
+        [
+          "remedy",
+          "Rae"
+        ]
+      ],
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "synthetic_review_task": {
+    "weights": {
+      "ambiguity": 2,
+      "attribution": 1,
+      "coverage": 1
+    },
+    "sensitivity_weights": {
+      "ambiguity": 4,
+      "attribution": 1,
+      "coverage": 1
+    },
+    "seed": 17,
+    "scenario_families_in_dataset": 9,
+    "context_sensitive_in_dataset": 6,
+    "at_budget": {
+      "priority": {
+        "3": {
+          "posts": [
+            "p05",
+            "p07",
+            "p03"
+          ],
+          "scenario_families": 3,
+          "context_sensitive": 3
+        },
+        "6": {
+          "posts": [
+            "p05",
+            "p07",
+            "p03",
+            "p02",
+            "p04",
+            "p08"
+          ],
+          "scenario_families": 6,
+          "context_sensitive": 5
+        }
+      },
+      "coverage": {
+        "3": {
+          "posts": [
+            "p03",
+            "p04",
+            "p08"
+          ],
+          "scenario_families": 3,
+          "context_sensitive": 2
+        },
+        "6": {
+          "posts": [
+            "p03",
+            "p04",
+            "p08",
+            "p09",
+            "p10",
+            "p01"
+          ],
+          "scenario_families": 6,
+          "context_sensitive": 3
+        }
+      },
+      "chronological": {
+        "3": {
+          "posts": [
+            "p01",
+            "p11",
+            "p12"
+          ],
+          "scenario_families": 1,
+          "context_sensitive": 0
+        },
+        "6": {
+          "posts": [
+            "p01",
+            "p11",
+            "p12",
+            "p02",
+            "p03",
+            "p04"
+          ],
+          "scenario_families": 4,
+          "context_sensitive": 2
+        }
+      },
+      "random": {
+        "3": {
+          "posts": [
+            "p06",
+            "p05",
+            "p03"
+          ],
+          "scenario_families": 3,
+          "context_sensitive": 2
+        },
+        "6": {
+          "posts": [
+            "p06",
+            "p05",
+            "p03",
+            "p08",
+            "p10",
+            "p11"
+          ],
+          "scenario_families": 5,
+          "context_sensitive": 4
+        }
+      },
+      "legacy": {
+        "3": {
+          "posts": [
+            "p01",
+            "p11",
+            "p12"
+          ],
+          "scenario_families": 1,
+          "context_sensitive": 0
+        },
+        "6": {
+          "posts": [
+            "p01",
+            "p11",
+            "p12",
+            "p04",
+            "p03",
+            "p02"
+          ],
+          "scenario_families": 4,
+          "context_sensitive": 2
+        }
+      },
+      "priority_ambiguity4": {
+        "3": {
+          "posts": [
+            "p05",
+            "p07",
+            "p03"
+          ],
+          "scenario_families": 3,
+          "context_sensitive": 3
+        },
+        "6": {
+          "posts": [
+            "p05",
+            "p07",
+            "p03",
+            "p02",
+            "p04",
+            "p08"
+          ],
+          "scenario_families": 6,
+          "context_sensitive": 5
+        }
+      }
+    }
+  },
+  "external_target_probe": {
+    "source": "data/target_probe/SOURCE.md",
+    "sha256": "5b4281563376ab0fff552b56d3693a32dc7004f77cb7649009471935fffb21a4",
+    "summary": {
+      "rows": 119,
+      "gold_targets": 116,
+      "emitted": 0,
+      "exact": 0,
+      "no_gold_span": 3
+    },
+    "by_topic": {
+      "This house believes that wind power should be a primary focus of future energy supply": {
+        "rows": 72,
+        "gold_targets": 72,
+        "emitted": 0,
+        "exact": 0
+      },
+      "This house believes that endangered species should be protected": {
+        "rows": 47,
+        "gold_targets": 44,
+        "emitted": 0,
+        "exact": 0,
+        "no_gold_span": 3
+      }
+    },
+    "emission_coverage": 0.0,
+    "exact_recovery": 0.0,
+    "accuracy_among_emitted": null,
+    "analysis_status": {
+      "abstained": 119
+    }
+  },
+  "unlabeled_honduras_case": {
+    "dataset_fingerprint": "4fe20501b8db347b39f8e1f4093542a1dcc8e61f8695ee36ff6736a092abfc68",
+    "source_counts": {
+      "scanned_rows": 2000,
+      "filtered_rows": 0,
+      "duplicate_rows": 0,
+      "quarantined_rows": 25,
+      "timezone_assumptions": 0,
+      "generated_ids": 0,
+      "retained_records": 1975,
+      "analysis_eligible": 1965,
+      "review_only": 10
+    },
+    "source_languages": {
+      "es": 1821,
+      "und": 119,
+      "in": 5,
+      "eu": 1,
+      "en": 13,
+      "ca": 4,
+      "pt": 8,
+      "fr": 1,
+      "tr": 1,
+      "it": 1,
+      "cy": 1
+    },
+    "status_counts": {
+      "abstained": 13,
+      "conflicting_id": 10,
+      "unsupported_language": 1952
+    },
+    "group_count": 0,
+    "gold_labels": null
+  },
+  "synthetic_cost": [
+    {
+      "records": 32,
+      "cold": {
+        "seconds": 0.02425,
+        "peak_traced_bytes": 301276,
+        "cache": {
+          "enabled": true,
+          "hits": 0,
+          "misses": 32
+        }
+      },
+      "warm": {
+        "seconds": 0.01256,
+        "peak_traced_bytes": 176346,
+        "cache": {
+          "enabled": true,
+          "hits": 32,
+          "misses": 0
+        }
+      }
+    },
+    {
+      "records": 128,
+      "cold": {
+        "seconds": 0.09187,
+        "peak_traced_bytes": 1146505,
+        "cache": {
+          "enabled": true,
+          "hits": 0,
+          "misses": 128
+        }
+      },
+      "warm": {
+        "seconds": 0.04706,
+        "peak_traced_bytes": 652675,
+        "cache": {
+          "enabled": true,
+          "hits": 128,
+          "misses": 0
+        }
+      }
+    },
+    {
+      "records": 512,
+      "cold": {
+        "seconds": 0.36898,
+        "peak_traced_bytes": 4575737,
+        "cache": {
+          "enabled": true,
+          "hits": 0,
+          "misses": 512
+        }
+      },
+      "warm": {
+        "seconds": 0.19592,
+        "peak_traced_bytes": 2761390,
+        "cache": {
+          "enabled": true,
+          "hits": 512,
+          "misses": 0
+        }
+      }
+    }
+  ]
+}

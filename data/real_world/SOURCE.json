@@ -1,0 +1,35 @@
+{
+  "dataset": "Honduras information operations: bounded integration extract",
+  "record": "https://zenodo.org/records/23318545",
+  "version": "v4",
+  "doi": "10.5281/zenodo.23318545",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Cima, L., Mannocci, L., Avvenuti, M., Tesconi, M., & Cresci, S. (2024). Coordinated behavior in information operations on Twitter. IEEE Access. https://doi.org/10.1109/ACCESS.2024.3393482",
+  "retrieved_utc": "2026-12-02",
+  "files": [
+    {
+      "file": "honduras-bad-anonymized.jsonl",
+      "url": "https://zenodo.org/records/23318545/files/honduras-bad-anonymized?download=1",
+      "sha256": "9f26b6495d3bfc941223c7429c1a6dfff4d0fb652437e9774a36924f6cd8a812",
+      "bytes": 645284,
+      "records": 1000,
+      "selection": "First 1000 JSONL records, in upstream file order; bounded convenience extract, NOT a complete time window or representative sample."
+    },
+    {
+      "file": "honduras-good-anonymized.jsonl",
+      "url": "https://zenodo.org/records/23318545/files/honduras-good-anonymized?download=1",
+      "sha256": "92eba8af5167c02ec457c9f9d93044d141526360b186df501b7dfb25a64da1ee",
+      "bytes": 676747,
+      "records": 1000,
+      "selection": "First 1000 JSONL records, in upstream file order; bounded convenience extract, NOT a complete time window or representative sample."
+    }
+  ],
+  "limits": [
+    "Upstream order and prefix selection bias account, topic and time coverage.",
+    "Upstream good=1 means outside the identified operation set; it is not verified absence of coordination.",
+    "Source labels describe dataset membership, not ground-truth matching events or intent.",
+    "No completeness, population prevalence, precision or recall can be inferred from this extract.",
+    "Upstream raw timestamps have minute granularity in the observed extract despite millisecond encoding."
+  ]
+}

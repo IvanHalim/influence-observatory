@@ -1,0 +1,12 @@
+{"post_id":"p01","account_id":"resident-a","timestamp":"2026-04-01T09:00:00Z","language":"en","post_type":"original","text":"I support the park closure to protect wildlife habitat."}
+{"post_id":"p02","account_id":"resident-b","timestamp":"2026-04-01T10:00:00Z","language":"en","post_type":"quote","quote_of":"p01","text":"Mira said, “I support the park closure to protect wildlife habitat.” I oppose the park closure."}
+{"post_id":"p03","account_id":"bulletin","timestamp":"2026-04-02T09:00:00Z","language":"en","post_type":"original","text":"Mira supports the park closure. Jules opposes the park closure."}
+{"post_id":"p04","account_id":"budget-desk","timestamp":"2026-04-02T10:00:00Z","language":"en","post_type":"original","text":"The park closure would cost the city $45,000 for fencing."}
+{"post_id":"p05","account_id":"resident-c","timestamp":"2026-04-03T09:00:00Z","language":"en","post_type":"reply","reply_to":"p04","text":"Oh great, another park closure. What could possibly go wrong?"}
+{"post_id":"p06","account_id":"resident-d","timestamp":"2026-04-03T11:00:00Z","language":"en","post_type":"original","text":"I favor closing the park to safeguard wildlife habitat."}
+{"post_id":"p07","account_id":"reader","timestamp":"2026-04-04T09:00:00Z","language":"en","post_type":"repost","url":"https://example.org/park-notice","text":"https://example.org/park-notice"}
+{"post_id":"p08","account_id":"resident-e","timestamp":"2026-04-04T14:00:00Z","language":"en","post_type":"original","text":"I support the park closure only if accessible paths stay open."}
+{"post_id":"p09","account_id":"resident-f","timestamp":"2026-04-05T09:00:00Z","language":"en","post_type":"original","text":"I am undecided about the park closure."}
+{"post_id":"p10","account_id":"resident-g","timestamp":"2026-04-05T11:00:00Z","language":"en","post_type":"original","text":"I oppose the park closure, but I support the bus lane."}
+{"post_id":"p11","account_id":"resident-h","timestamp":"2026-04-01T09:01:00Z","language":"en","post_type":"original","text":"I support the park closure to protect wildlife habitat."}
+{"post_id":"p12","account_id":"resident-i","timestamp":"2026-04-01T09:02:00Z","language":"en","post_type":"original","text":"I support the park closure to protect wildlife habitat."}

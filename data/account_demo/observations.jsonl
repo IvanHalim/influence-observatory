@@ -1,0 +1,47 @@
+{"id":"count-a1","kind":"post_metric","observed_at":"2026-05-02T20:00:00Z","post_id":"A01","metric":"likes","definition":"civic-public-total-v1","value":10}
+{"id":"count-a2","kind":"post_metric","observed_at":"2026-05-06T20:00:00Z","post_id":"A01","metric":"likes","definition":"civic-public-total-v1","value":15}
+{"id":"count-a3","kind":"post_metric","observed_at":"2026-05-09T20:00:00Z","post_id":"A01","metric":"likes","definition":"civic-public-total-v1","value":12}
+{"id":"zero-a","kind":"post_metric","observed_at":"2026-05-02T20:00:00Z","post_id":"B01","metric":"likes","definition":"civic-public-total-v1","value":0}
+{"id":"acct-2","kind":"account_metric","observed_at":"2026-05-02T20:00:00Z","account_id":"A","metric":"followers","definition":"visible-followers-v1","value":50}
+{"id":"acct-6","kind":"account_metric","observed_at":"2026-05-06T20:00:00Z","account_id":"A","metric":"followers","definition":"visible-followers-v1","value":47}
+{"id":"like-P","kind":"interaction","observed_at":"2026-05-06T13:00:00Z","actor_id":"P","action":"like","object_id":"A01","target_author_id":"A","occurred_at":"2026-05-06T12:30:00Z"}
+{"id":"like-Q","kind":"interaction","observed_at":"2026-05-06T13:00:00Z","actor_id":"Q","action":"like","object_id":"A01","target_author_id":"A"}
+{"id":"like-b-P","kind":"interaction","observed_at":"2026-05-08T12:00:00Z","actor_id":"P","action":"like","object_id":"B01","target_author_id":"B","occurred_at":"2026-05-07T12:00:00Z"}
+{"id":"like-b-Q","kind":"interaction","observed_at":"2026-05-08T12:00:00Z","actor_id":"Q","action":"like","object_id":"B01","target_author_id":"B","occurred_at":"2026-05-07T12:00:00Z"}
+{"id":"repost-f","kind":"interaction","observed_at":"2026-05-06T14:00:00Z","actor_id":"F","action":"repost","object_id":"A01","target_author_id":"A","source_post_id":"F04","occurred_at":"2026-05-06T13:00:00Z"}
+{"id":"may04-A-X","kind":"follow","observed_at":"2026-05-04T21:00:00Z","source_account_id":"A","target_account_id":"X","snapshot_id":"may04"}
+{"id":"may04-A-Y","kind":"follow","observed_at":"2026-05-04T21:00:00Z","source_account_id":"A","target_account_id":"Y","snapshot_id":"may04"}
+{"id":"may04-B-Z","kind":"follow","observed_at":"2026-05-04T21:00:00Z","source_account_id":"B","target_account_id":"Z","snapshot_id":"may04"}
+{"id":"may04-list-A-following","kind":"list","observed_at":"2026-05-04T21:00:00Z","account_id":"A","direction":"following","snapshot_id":"may04","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may04-list-B-following","kind":"list","observed_at":"2026-05-04T21:00:00Z","account_id":"B","direction":"following","snapshot_id":"may04","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-A-X","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"A","target_account_id":"X","snapshot_id":"may08"}
+{"id":"may08-A-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"A","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-B-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"B","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-B-Z","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"B","target_account_id":"Z","snapshot_id":"may08"}
+{"id":"may08-M-A","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"M","target_account_id":"A","snapshot_id":"may08"}
+{"id":"may08-M-B","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"M","target_account_id":"B","snapshot_id":"may08"}
+{"id":"may08-V-B","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"V","target_account_id":"B","snapshot_id":"may08"}
+{"id":"may08-N-A","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N","target_account_id":"A","snapshot_id":"may08"}
+{"id":"may08-N-B","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N","target_account_id":"B","snapshot_id":"may08"}
+{"id":"may08-U-V","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"U","target_account_id":"V","snapshot_id":"may08"}
+{"id":"may08-V-U","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"V","target_account_id":"U","snapshot_id":"may08"}
+{"id":"may08-U-X","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"U","target_account_id":"X","snapshot_id":"may08"}
+{"id":"may08-X-U","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"X","target_account_id":"U","snapshot_id":"may08"}
+{"id":"may08-X-V","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"X","target_account_id":"V","snapshot_id":"may08"}
+{"id":"may08-V-X","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"V","target_account_id":"X","snapshot_id":"may08"}
+{"id":"may08-P-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"P","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-N1-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N1","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-N2-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N2","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-N3-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N3","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-N4-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N4","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-N5-Y","kind":"follow","observed_at":"2026-05-08T21:00:00Z","source_account_id":"N5","target_account_id":"Y","snapshot_id":"may08"}
+{"id":"may08-list-A-following","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"A","direction":"following","snapshot_id":"may08","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-B-following","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"B","direction":"following","snapshot_id":"may08","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-A-followers","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"A","direction":"followers","snapshot_id":"may08","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-B-followers","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"B","direction":"followers","snapshot_id":"may08","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-P-following","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"P","direction":"following","snapshot_id":"may08","coverage":"partial","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-Q-following","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"Q","direction":"following","snapshot_id":"may08","coverage":"unknown","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-L-following","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"L","direction":"following","snapshot_id":"may08","coverage":"unavailable","scope":"public accounts visible to the fictional archive"}
+{"id":"may08-list-solo-following","kind":"list","observed_at":"2026-05-08T21:00:00Z","account_id":"solo","direction":"following","snapshot_id":"may08","coverage":"complete","scope":"public accounts visible to the fictional archive"}
+{"id":"may10-B-X","kind":"follow","observed_at":"2026-05-10T21:00:00Z","source_account_id":"B","target_account_id":"X","snapshot_id":"may10"}
+{"id":"may10-list-B-following","kind":"list","observed_at":"2026-05-10T21:00:00Z","account_id":"B","direction":"following","snapshot_id":"may10","coverage":"partial","scope":"public accounts visible to the fictional archive"}

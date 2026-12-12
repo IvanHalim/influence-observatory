@@ -211,17 +211,28 @@ def distinct_matches(evidence):
 
 
 def relationship_pairs(evidence, min_events=3, min_similarity=70, window_seconds=86400,
-                       start=None, end=None):
+                       start=None, end=None, max_similarity=100, include_maximum=True):
+    """Match distinct events after filtering post scores to the requested interval.
+
+    Both endpoints are inclusive by default. Use include_maximum=False with
+    max_similarity=100 to keep near matches and remove only perfect scores.
+    """
     if not isinstance(min_events, int) or isinstance(min_events, bool) or min_events < 1:
         raise ValueError("min_events must be a positive integer")
     finite_number(min_similarity, "min_similarity", maximum=100)
+    finite_number(max_similarity, "max_similarity", minimum=min_similarity, maximum=100)
+    if not isinstance(include_maximum, bool):
+        raise ValueError("include_maximum must be a boolean")
     finite_number(window_seconds, "window_seconds")
     lo, hi = period_bound(start), period_bound(end)
     if lo is not None and hi is not None and lo > hi:
         raise ValueError("Analysis start must not follow end")
     groups = defaultdict(list)
     for e in evidence:
-        if e["similarity"] < min_similarity or e["delta_seconds"] > window_seconds:
+        score = e["similarity"]
+        if score < min_similarity or score > max_similarity or (score == max_similarity and not include_maximum):
+            continue
+        if e["delta_seconds"] > window_seconds:
             continue
         if lo is not None and min(e["time_a"], e["time_b"]) < lo:
             continue
@@ -237,7 +248,9 @@ def relationship_pairs(evidence, min_events=3, min_similarity=70, window_seconds
     return sorted(result, key=lambda row: (-row["matching_events"], row["a"], row["b"]))
 
 
-def sensitivity_grid(evidence, thresholds, windows, min_events=3, start=None, end=None):
+def sensitivity_grid(evidence, thresholds, windows, min_events=3, start=None, end=None,
+                     max_similarity=100, include_maximum=True):
     return [{"similarity": threshold, "window_seconds": window,
-             "relationships": len(relationship_pairs(evidence, min_events, threshold, window, start, end))}
+             "relationships": len(relationship_pairs(evidence, min_events, threshold, window, start, end,
+                                                     max_similarity, include_maximum))}
             for threshold in thresholds for window in windows]

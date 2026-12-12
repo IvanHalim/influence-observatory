@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "b2eb14812efd3f6e2427ec15be8a1f2a264a1a1d",
+  "fixed_findings": [
+    "M1: explicit source-release file selection",
+    "M2: comparison budget propagation and same-account exclusion"
+  ],
+  "unit_tests": {
+    "passed": 64,
+    "failed": 0,
+    "new_regressions": 14,
+    "extracted_source_zip_passed": 64
+  },
+  "notebook": {
+    "project_code_cells_passed": 52,
+    "standalone_code_cells_passed": 52,
+    "matching_shared_definitions": 34,
+    "schema_validation": "passed",
+    "execution": "Fresh Jupyter in-process kernels; standalone environment has no installed project"
+  },
+  "reproducibility": {
+    "lightweight_configurations_unchanged": 240,
+    "reference_randomizations_unchanged": true,
+    "fixture_data_unchanged": true
+  },
+  "packaging": {
+    "wheel_build": "passed",
+    "source_distribution_build": "passed",
+    "source_distribution_required_files_present": 45,
+    "source_zip_files": 46,
+    "source_zip_crc_and_manifest_hashes": "passed",
+    "installed_wheel_demo": "passed: 78 posts",
+    "installed_wheel_audited_cli_case": "passed: 2001 posts, comparison limit 3000000, zero-day export window",
+    "installed_wheel_isolation": "Dedicated virtual environment, no runtime dependencies, Python -I"
+  },
+  "release_regressions": [
+    "Caches, model files, alternate environments and arbitrary unlisted files excluded",
+    "Git-tracked model file excluded",
+    "Missing approved source fails before writing outputs",
+    "Symlinked source file and parent directory rejected",
+    "Archive hashes match LF-normalized content",
+    "Extracted source archive repackages byte-for-byte without Git"
+  ],
+  "limitations": [
+    "External Jupyter socket transport and browser interaction were not revalidated",
+    "CSV minimum-event metadata minor finding is unchanged"
+  ],
+  "github_push_performed": false,
+  "pull_request_created": false
+}

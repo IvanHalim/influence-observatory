@@ -1,16 +1,182 @@
-# Influence Observatory v0.3
+# Influence Observatory v0.6
 
-An offline, notebook-first lab for **content similarity and temporal relationships**
-between social-media accounts. Discover patterns, inspect source posts, and communicate
-uncertainty without prematurely attributing malicious intent.
+Open [UK_Parliament_Observatory.html](UK_Parliament_Observatory.html) for a real, offline example of the **Account**, **Narrative** and **Influence** workspaces together. The tour uses 249 public posts from six Bluesky and Mastodon accounts over 1–11 December 2026. Compare the two chambers, inspect which words support an education committee’s proposed remedy, and see two feeds announce the same research briefing 6.951 seconds apart. [Case walkthrough and rebuild command](UK_PARLIAMENT_CASE_STUDY.md) · [Dataset and collection limits](data/parliament_bluesky/SOURCE.md)
 
-Open **`Influence_Observatory.html`** for the ready-to-use sample. It includes locally
-precomputed sentence embeddings; viewing it needs no Python, internet connection, API
-key or model download. Start with **`Build_Influence_Observatory_Step_by_Step.ipynb`**
-for the educational implementation: 52 executable cells and 35 explanation cells,
-including the original baseline and the new algorithms. It runs without the package.
+The [offline workspace guide](Workspace_Guide.html) walks through the fictional demo, including account histories, post similarity filters, engagement, network evidence and portable reviews.
 
-## What v0.3 includes
+Open [Account_Observatory.html](Account_Observatory.html) to explore a fictional civic archive offline. Select account **civic / A**, set May 1–8, 2026, and compare it with **civic / B**. Each published four supporting and four opposing statements about the park closure. Their dated evidence shows one and seven changes respectively.
+
+Use **Explore** in the top navigation, then choose **Jaccard · word overlap** or **TF–IDF · weighted word overlap** for graded post comparisons. To hide only perfect scores, leave **Maximum similarity** at **100** and clear **Include maximum score**. Set **Minimum matching events** to **1** to see account pairs supported by a single post match. Both score bounds apply before the explorer chooses distinct events.
+
+### Build an account workspace
+
+```sh
+python -m influence_observatory --accounts --input data/account_demo/posts.jsonl --observations data/account_demo/observations.jsonl --namespace civic --source-card data/account_demo/source.json --methods normalized jaccard tfidf --min-similarity 0 --title "Civic notice archive · fictional account histories" --out outputs/accounts.html
+python -m pip install ".[notebook]"
+jupyter lab Account_Histories_Communities_and_Review.ipynb
+```
+
+Open the HTML directly. The adjacent JSON contains the normalized observations, source provenance and analysis inputs. Browser viewing and Python report construction work locally. Running the account notebook or computing account-view JSON from Python also requires Node.js 18 or later on PATH. `--observations` is optional. A posts-only import still supports history, summary, comparison and behavioral analysis where source evidence exists. A canonical `platform_namespace` identifies a row's platform, and the CLI namespace supplies the default. `display_name` is presentation metadata. The platform and original account ID form the key.
+
+Date controls select inclusive UTC publication boundaries. A calendar end date includes its last microsecond. The directory distinguishes all supplied posts, dated posts in the selection and undated inventory. Completeness of the underlying collection is unknown. Follow edges use dated snapshots. Likes with unknown event time stay in an observation-time listing. Cumulative post metrics use one compatible measurement per post and metric definition at the selected cutoff. A decline between two readings remains a negative net change. Liked, quoted and reposted material retain their source attribution.
+
+The workspace can use original predictions or the current v0.5 reviewer corrections. Search and pagination select displayed rows. Changing period, cutoff, annotation basis, network projection or analytical parameters recomputes the relevant view. A restored review must match its source and schema. Historical reports retain their own review histories.
+
+### Export a reproducible account view
+
+Save this query as `query.json`. Use `--account-query query.json` with the report command above, or run the included Node script on an existing JSON report.
+
+```json
+{
+  "account": ["civic", "A"],
+  "period": {"start": "2026-05-01", "end": "2026-05-08"},
+  "basis": "predicted",
+  "compare": {"account": ["civic", "B"], "layers": true},
+  "layer": {"layer": "shared_following", "threshold": 0.2},
+  "experimental": true
+}
+```
+
+```sh
+node influence_observatory/account_export.js outputs/accounts.json query.json > outputs/account-view.json
+```
+
+The Python equivalent is `influence_observatory.accounts.analyze_account_view(report["accounts"], query)`. For reviewed values, set `basis` to `reviewed` and supply the compatible v0.5 session envelope under `review`. Use `--no-contradictions` to disable the experimental statement-pair workflow for a report.
+
+The [observation contract](OBSERVATION_SCHEMA.md) specifies inputs, coverage and conflict handling. The [executed account notebook](Account_Histories_Communities_and_Review.ipynb), [evaluation](ACCOUNT_EVALUATION.md) and [release validation](V06_VALIDATION_REPORT.md) contain worked examples, comparison limits and measured results.
+
+## Narrative review introduced in v0.5
+
+Open [Narrative_Observatory.html](Narrative_Observatory.html) for an offline review of a fictional park closure. Select **Claims and narratives** to read the recurring proposal, then **Compare framing** to see the source passages side by side. In **Review queue**, open the quotation to see Mira's support and the author's objection to the same closure. Save a correction, reload the report and use **Export review history** to take it to another browser.
+
+The local Python baseline recognizes explicit English statements about park closure, bus lanes, transit fare increases, longer library hours and parking fees. Each stance belongs to a speaker and target. Each frame cites the wording that presents a problem, cause, evaluation or remedy. Out-of-scope text, unresolved quotations and uncertain positions carry a status and reason. No keys, downloads or network calls are needed for this path.
+
+### Run the v0.5 workflow
+
+From an extracted source release or checkout, with Python 3.10+:
+
+```sh
+python -m influence_observatory --input data/park_policy.jsonl --namespace park --source-card data/park_policy_source.json --methods normalized jaccard --title "A proposed park closure · fictional policy debate" --out outputs/park.html
+python -m pip install ".[notebook]"
+jupyter lab Narrative_Intelligence_and_Review.ipynb
+```
+
+Open `outputs/park.html`. Its sibling `park.json` contains the complete imported sources, predictions, run identity and queue. The directory `park_data/` holds the import, quality summary and normalized detector CSV. Browser edits live in local storage and portable review exports. The executed [notebook](Narrative_Intelligence_and_Review.ipynb) walks through the analysis and its failure cases.
+
+For your own CSV or JSONL, supply `--input` and a source `language` column. Optional context fields include `post_type`, `reply_to`, `repost_of`, `quote_of`, `quoted_text`, `quoted_speaker`, `parent_text`, `parent_speaker` and `source_url`. The canonical preset reads these names directly. Other presets support explicit `--mapping`. Links to retained, conflict-free records in the same namespace are available as context. Unknown timestamps stay outside chronological statistics. To limit the actual analysis scope, rebuild with `--start` and `--end`. To build only the earlier import and relationship views, use `--skip-narrative`.
+
+### How to read the results
+
+- A topic collects discussion of an issue. Within it, the baseline compares full propositions and a small grammar of explicitly supported proposals and their stated goals. Two different wordings of a recurring proposal and goal can become a candidate narrative. The representative label quotes one occurrence. Other repeated propositions can become claim groups. Singletons remain inspectable.
+- Stance and frame spans use Unicode code points, starting at zero and excluding the end. Open a record to inspect the source field, speaker, target, post type and source location. Comparison and timeline counts describe this import. First observed means the earliest dated evidence supplied.
+- One queue entry represents one retained post. Priority is a weighted mean of ambiguity, attribution complexity and coverage, with default weights 2, 1 and 1. Coverage gives less common target/label/role combinations more weight. The queue considers one post per wording family per round. Punctuation/case variants and up to one word substitution in 6–48-word posts with matching stance readings can share a family. Ranking families have no effect on narrative groups or evidence counts.
+- A reviewer can change weights in the report or pass a JSON object such as `{"ambiguity":2,"attribution":1,"coverage":1}` via `--review-weights FILE`. Chronological, coverage, seeded random (`--seed`) and legacy breadth orders are available. Filters select from a fixed analysis run. Each post keeps its own review history, including repeated posts.
+- Counts, analysis filters and priority components use original predictions. Reviewer decisions are displayed alongside those predictions. A portable history binds corrections to the dataset fingerprint, analysis schema and run ID. A change to source content, context, extraction revision, codebook, grouping rules or scope requires a fresh review on the new run. Keep the original report with its portable history. The legacy normalized-text review desk retains its separate session format.
+- The external target probe checked 116 independently annotated targets outside this five-proposal catalog. The baseline recovered zero. Speaker stance, narrative grouping, frame functions and queue usefulness have fictional functional checks and still lack independent in-domain validation. See the [codebook](NARRATIVE_CODEBOOK.md), [evaluation protocol and results](NARRATIVE_EVALUATION.md) and [release validation](V05_VALIDATION_REPORT.md).
+
+Earlier studies remain available in [the synthetic explorer](Influence_Observatory.html), [the Honduras review desk](Real_World_Observatory.html) and their respective notebooks.
+
+## The v0.4 real-data study and review workflow
+
+Start with **`Real_World_Observatory.html`** for a ready-to-open real-data report,
+and **`Real_World_Integration_and_Review.ipynb`** for the 14-cell executable case study.
+Both use the bundled 2,000-row, attributed Honduras research-data extract. The
+original synthetic explorer and build-from-scratch notebook remain available.
+
+- CSV/JSONL adapters: canonical fields, FiveThirtyEight, and Zenodo Honduras/UAE.
+- Custom field mapping, explicit timestamp formats/timezones, inclusive date and
+  language filters, streaming source reads and explicit size guards.
+- Original records, row locations, file hashes, import configuration and source card.
+- Quality reports; incomplete records remain review-only, conflicting IDs exclude
+  all versions, and duplicate ingestion is distinct from repeated posting.
+- A paginated review queue grouped by normalized identical text, with search,
+  language/eligibility/status filters and transparent account-count/recent ordering.
+- Human review notes, bookmarks, statuses, local persistence, portable restore,
+  and full-group evidence export with source records and analysis settings.
+- Paginated account-pair tables; optional method selection and reference experiments.
+
+**The historical Honduras report contains source and similarity evidence.**
+A review ranking is not a suspicion score. The case study is a biased convenience
+extract, not a validated detection benchmark. See [REAL_WORLD_DATA.md](REAL_WORLD_DATA.md)
+for source attribution, schema, observed conflicts, selection bias and reproducibility.
+The historical checks and environment limits for v0.4 are in [V04_VALIDATION_REPORT.md](V04_VALIDATION_REPORT.md);
+earlier validation records remain historical v0.3 evidence.
+
+### Run the real-data case study
+
+```bash
+python -m pip install -e ".[notebook]"
+jupyter lab Real_World_Integration_and_Review.ipynb
+```
+
+Or build a report with Python 3.10+:
+
+```bash
+python -m influence_observatory --input data/real_world/honduras-bad-anonymized.jsonl data/real_world/honduras-good-anonymized.jsonl --preset zenodo --namespace honduras --source-card data/real_world/SOURCE.json --methods normalized jaccard tfidf --out outputs/real.html
+```
+
+The flexible `--input` route defaults to scores ≥70, gaps ≤1 day, and skips fixed
+reference shuffles. `--references` opts into them. `--methods` selects which evidence
+to precompute. The original `--csv` route and demos retain their previous defaults.
+The case study skips the expensive interactive heatmap above 500 eligible posts;
+the notebook still runs an explicit sensitivity table. The table shows 100 pairs per
+page, the graph 150 pairs, and CSV exports **all** qualifying pairs including the
+minimum-event setting. The review queue shows 25 groups per page and 20 source records
+per evidence page. Singleton groups remain accessible.
+
+### Import your own data
+
+```bash
+# Validate first. Writes my_study_data/import.json, quality.json and posts.csv.
+python -m influence_observatory --input my_posts.jsonl --validate-only --out outputs/my_study.html
+# Explicitly map other column names with a JSON file, e.g. {"text":"body"}.
+python -m influence_observatory --input my_posts.csv --mapping mapping.json --out outputs/my_study.html
+# Naive FiveThirtyEight dates require an explicit, documented assumption:
+python -m influence_observatory --input IRAhandle_tweets_1.csv --preset fivethirtyeight --assume-timezone UTC --start 2016-11-01T00:00:00Z --end 2016-11-02T00:00:00Z --out outputs/ira.html
+```
+
+Missing timestamps/accounts are not fabricated. Review-only records are retained even
+when an unknown timestamp prevents resolving a requested date filter. Their flags
+explain this. Source labels remain raw metadata and never enter detector `Post` objects.
+The Zenodo adapter preserves URL-list metadata but does not automatically perform
+multi-link extraction. Use text methods for the bundled sample. A tweet permalink is
+kept as provenance rather than misclassified as a shared article URL.
+
+Limits: 1,000,000 scanned rows and 10,000 retained records by default; exceeding a limit
+fails explicitly. Narrow filters or explicitly raise `--max-scan-rows` / `--max-records`.
+The supported retained cap is 100,000 for ingestion, **not** a browser or dense-analysis
+performance promise. Source hashing reads the entire file for provenance. Files must
+fit the machine's disk/storage constraints; selected records and issues use memory.
+On Windows, the small `tzdata` dependency supplies IANA timezone definitions.
+
+The browser review filters are separate from graph analysis filters. Notes are keyed
+by dataset fingerprint and normalized-text group ID; they are not labels applied by
+the detector. Newly generated reports merge restored entries with existing groups. Replacing a differing entry in the legacy desk requires confirmation. Save a portable review JSON before
+moving reports or browsers. HTML/JSON/evidence exports contain original source data.
+
+### Validate v0.4
+
+```bash
+python -m pip install -e ".[dev]"
+python -m unittest discover -s tests -v
+python tools/validate_notebook.py --kernel --write-outputs
+python tools/validate_real_notebook.py --write-outputs
+python tools/reproduce_real_case.py
+# Optional DOM interaction tests (Node.js 18+; no browser needed):
+npm ci
+npm run test:review
+# Optional real Chromium suite for the legacy explorer:
+python -m playwright install chromium
+python tools/validate_explorer.py
+python tools/package_release.py
+```
+
+The notebook validation helpers use Jupyter's in-process kernel protocol, appropriate
+when local sockets are unavailable. Normal JupyterLab Run All works on an unrestricted
+local machine. Core runtime analysis has no ML dependency; sentence embeddings remain
+an optional extra. The release includes the two earlier major audit fixes.
+
+## Preserved v0.3 analysis capabilities
 
 - Preserved link-sharing and normalized-text baseline APIs and original fixture.
 - Exact text, normalized text, Jaccard, TF–IDF and optional local sentence embeddings.
@@ -29,7 +195,7 @@ The app does not infer intent, deception, sponsors, truth or causal influence.
 
 ## Quick start
 
-Python **3.10+**; core analysis has **zero third-party runtime dependencies**.
+Python **3.10+**; core analysis uses the standard library; Windows timezone support uses `tzdata`.
 From the project folder, installation is optional:
 
 ```bash
@@ -95,8 +261,12 @@ Equality buckets and time-evicted inverted token indexes avoid unnecessary compa
 Positive lexical thresholds require shared tokens. Semantic candidates cannot safely
 use that shortcut, so all cross-account pairs within the gap are scored. Zero-threshold
 lexical search also needs all temporal candidates. Dense cases remain quadratic.
-`--comparison-limit` defaults to 2,000,000 candidates per method and raises an explicit
-error when exceeded. Exported evidence can be large; start with narrow dates/gaps and a
+`--comparison-limit` defaults to 2,000,000 cross-account candidates per collector call
+and raises an explicit error when exceeded. The same limit applies to new analyses,
+legacy evidence, and every observed/shuffled reference run; it is not a combined total
+across the report. Same-account pairs do not consume the budget. The fixed references
+retain their labeled windows even when the export window is narrower, so a reference
+may still require a larger explicit budget. Exported evidence can be large; start with narrow dates/gaps and a
 positive lexical floor. The graph displays at most 150 pairs; counts, table and CSV
 include all qualifying pairs. Table search does not alter the analysis or export.
 
@@ -189,6 +359,15 @@ Release validation details and environment limitations are recorded in
 `VALIDATION_REPORT.md` and `benchmarks/`, including the distinction between Jupyter
 kernel-protocol execution and external socket transport.
 
+To build a source ZIP, run `python tools/package_release.py`. Its explicit
+`RELEASE_FILES` list includes only approved project files; new source files must be
+added there deliberately. Unlisted files, including caches, local model weights and
+virtual environments, are excluded regardless of Git tracking or ignore settings.
+Missing required files or symlinked source paths stop packaging. Manifest hashes
+cover the LF-normalized UTF-8 bytes inside the archive. The command also works from
+an extracted source ZIP without Git metadata. See `FIX_NOTES.md` for the two major
+audit fixes and their validation results.
+
 ## Synthetic evaluation, not demonstrated real-world accuracy
 
 Default seed 17, score ≥70, gap ≤14 days, ≥3 events; target: four generator-planted
@@ -217,6 +396,8 @@ schedules and shared news. No p-value, intent probability or causal inference is
 
 | Path | Purpose |
 | --- | --- |
+| `influence_observatory/narrative.py`, `priority.py` | Source-grounded predictions, grouping, run identity and post ranking |
+| `influence_observatory/narrative_desk.html`, `narrative_desk.js` | Narrative overview, comparison, reviewer decisions and restoration |
 | `influence_observatory/core.py` | Preserved original importer and link-sharing APIs |
 | `influence_observatory/content.py` | Content scores, temporal candidates and distinct events |
 | `influence_observatory/semantic.py` | Optional local encoder and SQLite cache |

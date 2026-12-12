@@ -1,0 +1,35 @@
+{
+  "release": "0.4.0",
+  "date": "2026-12-02",
+  "status": "passed with documented environment limits",
+  "python": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0
+  },
+  "original_notebook": {
+    "code_cells": 52,
+    "project": "passed",
+    "standalone": "passed",
+    "transport": "in-process Jupyter"
+  },
+  "real_notebook": {
+    "code_cells": 14,
+    "status": "passed",
+    "transport": "in-process Jupyter"
+  },
+  "real_case": "checksums, quality counts and three-method relationship counts reproduced",
+  "ui": "JSDOM interactions passed; legacy and notebook explorers initialize without JS errors",
+  "wheel": "built and installed in clean virtual environment; real-data CLI executed outside repository",
+  "sdist": "built successfully",
+  "full_browser": "unavailable: binary absent and browser downloads blocked",
+  "external_kernel_transport": "unavailable: local sockets restricted",
+  "semantic_model": "not rerun; precomputed synthetic example preserved",
+  "archive": {
+    "manifest_files_verified": 69,
+    "extracted_tests": 90,
+    "extracted_real_notebook_cells": 14,
+    "git_metadata_included": false,
+    "private_runtime_files_included": false
+  }
+}

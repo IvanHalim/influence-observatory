@@ -1,4 +1,4 @@
-"""Browser regression checks for v0.3; optional Playwright + Chromium development tools.
+"""Browser regression checks for the offline relationship explorer.
 
 Run: python tools/validate_explorer.py
 Requires: pip install playwright && playwright install chromium
@@ -25,6 +25,7 @@ def main():
     from playwright.sync_api import sync_playwright
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--screenshots',type=Path)
+    parser.add_argument('--results',type=Path,default=ROOT/'benchmarks/browser_validation.json')
     args=parser.parse_args()
     options={'headless':True}
     if os.environ.get('OBSERVATORY_BROWSER_CONFIG'):
@@ -46,17 +47,21 @@ def main():
         assert page.locator('#signal option[value=semantic]').is_disabled()
         configurations=0
         for method in payload['analyses']:
-            for similarity in (0,50,70,100):
+            for lower,upper,include_upper in ((0,0,True),(0,100,True),(50,99.99,True),(50,100,False),
+                                               (70,75,True),(70,100,True),(100,100,False),(100,100,True)):
                 for window in (0,60,14*86400,90*86400):
-                    page.evaluate('''([m,s,w])=>{
+                    page.evaluate('''([m,lower,upper,includeUpper,w])=>{
                       document.getElementById('signal').value=m;
-                      document.getElementById('similarity').value=s;
+                      document.getElementById('similarity').value=lower;
+                      document.getElementById('maximumSimilarity').value=upper;
+                      document.getElementById('includeMaximum').checked=includeUpper;
                       document.getElementById('window').value=w;
                       document.getElementById('window').dispatchEvent(new Event('input'));
-                    }''',[method,similarity,window])
+                    }''',[method,lower,upper,include_upper,window])
                     actual=page.evaluate('currentEdges.map(({shared_objects,...rest})=>rest)')
-                    expected=relationship_pairs(payload['analyses'][method]['evidence'],3,similarity,window)
-                    assert actual==expected,(method,similarity,window)
+                    expected=relationship_pairs(payload['analyses'][method]['evidence'],3,lower,window,
+                                                max_similarity=upper,include_maximum=include_upper)
+                    assert actual==expected,(method,lower,upper,include_upper,window)
                     assert page.locator('#observedBaseline').inner_text()=='5'
                     configurations+=1
         checks.append(f'Full Python/browser witness parity for {configurations} settings; fixed reference unchanged')
@@ -111,6 +116,73 @@ def main():
                 args.screenshots.mkdir(parents=True,exist_ok=True)
                 page.screenshot(path=str(args.screenshots/f'{width}.png'),full_page=True)
         checks.append('Desktop and mobile layouts and controls')
+        # A single source event has two possible counterparts. Capping its score
+        # must let the partial match take the place previously occupied by the copy.
+        stamp=parse_timestamp('2026-01-01T00:00:00Z')
+        # Repeated tokens keep the Jaccard score at 75 but push TF–IDF just
+        # below 100, where a two-decimal display would otherwise show 100.00.
+        partial_topic='library '*256+'opens after'
+        topic=partial_topic+' lunch'
+        choices=[Post('original','A',stamp,topic),Post('copy','B',stamp,topic),
+                 Post('partial','B',stamp,partial_topic)]
+        fixture=save_report(build_payload(choices,methods=['jaccard','exact','tfidf'],minimum_similarity=0,
+                                          run_references=False),temp/'range.html')
+        page.goto(fixture.as_uri())
+        page.locator('#threshold').fill('1')
+        maximum=page.get_by_label('Maximum similarity',exact=True)
+        include=page.get_by_label('Include maximum score',exact=True)
+        assert maximum.input_value()=='100'
+        assert include.is_checked()
+        assert 'SOURCE ID · copy' in page.locator('#evidence').inner_text()
+        include.uncheck()
+        assert 'SOURCE ID · partial' in page.locator('#evidence').inner_text()
+        include.check()
+        maximum.fill('99.99')
+        assert 'SOURCE ID · partial' in page.locator('#evidence').inner_text()
+        assert 'SOURCE ID · copy' not in page.locator('#evidence').inner_text()
+        assert page.locator('#pairCount').inner_text()=='1'
+        assert page.locator('#heatmap button[data-sim="100"]').first.is_disabled()
+        page.locator('#heatmap button[data-sim="50"]').first.click()
+        assert maximum.input_value()=='99.99'
+        maximum.fill('75')
+        page.locator('#similarity').evaluate("el=>{el.value='75';el.dispatchEvent(new Event('input'));}")
+        assert 'SOURCE ID · partial' in page.locator('#evidence').inner_text()
+        with page.expect_download() as download:
+            page.locator('#download').click()
+        download.value.save_as(destination)
+        with destination.open(newline='') as stream:
+            row,=csv.DictReader(stream)
+        assert (row['minimum_similarity'],row['maximum_similarity'])==('75','75')
+        assert row['include_maximum']=='true'
+        assert set(row['source_post_ids'].split(';'))=={'original','partial'}
+        include.uncheck()
+        assert page.locator('#pairCount').inner_text()=='0'
+        assert not page.locator('#parameterError').inner_text()
+        include.check()
+        maximum.fill('74.99')
+        assert page.locator('#parameterError').inner_text()
+        assert page.locator('#download').is_disabled()
+        maximum.fill('99.99')
+        page.select_option('#signal','exact')
+        assert page.locator('#pairCount').inner_text()=='0'
+        assert not page.locator('#parameterError').inner_text()
+        maximum.fill('100')
+        assert 'SOURCE ID · copy' in page.locator('#evidence').inner_text()
+        include.uncheck()
+        assert page.locator('#pairCount').inner_text()=='0'
+        page.select_option('#signal','tfidf')
+        score=float(page.locator('#evidence .metric-row strong').inner_text().split(' / ')[0])
+        assert 99.995<score<100 and 'SOURCE ID · partial' in page.locator('#evidence').inner_text()
+        with page.expect_download() as download:
+            page.locator('#download').click()
+        download.value.save_as(destination)
+        with destination.open(newline='') as stream:
+            row,=csv.DictReader(stream)
+        assert row['include_maximum']=='false' and row['maximum_similarity']=='100'
+        assert set(row['source_post_ids'].split(';'))=={'original','partial'}
+        page.locator('#reset').click()
+        assert maximum.input_value()=='100' and include.is_checked()
+        checks.append('Maximum post similarity changes witnesses before event matching; inclusive bounds, equality modes, heatmap, reset and CSV agree')
         malicious=[]
         for i in range(3):
             for a in ['<img src=x onerror="window.__xss__=1">','B']:
@@ -133,7 +205,7 @@ def main():
         browser.close()
     result={'status':'passed','engine':'Chromium via Playwright','checks':checks,
             'scorer_configurations':configurations,'javascript_errors':errors,'automatic_http_requests':requests}
-    (ROOT/'benchmarks/browser_validation.json').write_text(json.dumps(result,indent=2)+'\n')
+    args.results.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 
 if __name__=='__main__':main()

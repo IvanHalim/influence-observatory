@@ -11,17 +11,25 @@
 
 input[type=number],input[type=datetime-local]{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--ink);background:#fff}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px 24px}.control{min-width:0}#reset{justify-self:start}.control small{font-size:11px;color:var(--muted)}.scope-note{font-size:12px;color:var(--muted);margin:0 0 20px;overflow-wrap:anywhere}#parameterError{color:#9d302c;font-size:13px;font-weight:600;margin-bottom:8px}.heatmap-card{margin:0 0 22px}.heatmap{overflow:auto;padding:8px 22px 15px}.heatmap table{border-collapse:separate;border-spacing:4px;width:100%;font-size:11px}.heatmap th{font-weight:500;text-align:center;color:var(--muted);white-space:nowrap}.heatmap button{padding:8px;min-width:54px;width:100%;font-family:var(--mono)}.heatmap button[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:1px}.heatmap button:disabled{opacity:.5}.side-posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.side-posts .post{min-width:0;padding-top:0}.evidence-nav{display:flex;justify-content:space-between;gap:10px;padding:0 22px 20px}.delta{gap:12px;flex-wrap:wrap}.delta strong{font-size:19px}.metric-row{display:flex;justify-content:space-between;gap:12px;font-size:12px}.metric-row strong{font-family:var(--mono);color:var(--teal)}.post-top strong,.pair-title{overflow-wrap:anywhere}.pairs td{overflow-wrap:anywhere}.pair-title{display:block}.heatmap-card .subtitle:last-child{padding-bottom:10px}
 @media(max-width:760px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.control{min-width:0}.control:first-child{grid-column:1/-1}.side-posts{grid-template-columns:1fr}.heatmap{padding:8px}.heatmap button{min-width:42px;padding:7px 3px}.heatmap table{border-spacing:2px;font-size:10px}.heatmap th:first-child{white-space:normal}.pair-title{font-size:12px}}
+
+.review-tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px}.review-tools input,.review-tools select{max-width:100%;min-width:150px}.review-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:18px;padding:18px}.review-item{display:block;text-align:left;width:100%;margin:0 0 8px;padding:12px;white-space:normal;height:auto}.review-item span,.review-item small{display:block;margin-top:6px;overflow-wrap:anywhere}.review-item.chosen{border-color:#087f79;background:#e5f2ed}.review-detail{min-width:0}.review-detail pre,#qualityDetails,#qualityIssues{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:12px}.review-detail textarea{width:100%;min-height:100px;padding:10px;box-sizing:border-box}.review-detail .post{margin:12px 0}.quality-flag{font-size:12px!important;color:#607175}.review-meta{padding:0 18px 16px}.review-meta details{margin-top:10px}.review-detail label{display:block;margin:8px 0}.review-detail [type=checkbox]{width:auto}#reviewMessage{padding:12px 18px}#reviewDesk{margin:20px 0} [hidden]{display:none!important}@media(max-width:760px){.review-layout{grid-template-columns:1fr}.review-tools>*{flex:1;min-width:120px}}
+.post .id{overflow-wrap:anywhere;color:var(--muted)}
+.post-links{display:flex;gap:6px 14px;flex-wrap:wrap}
+.post .post-links a{display:inline-block;padding:5px 0;font-size:12px;color:var(--teal);text-underline-offset:3px}
 </style>
 </head>
 <body>
-<header class="top"><div class="shell"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9dd8bd" stroke-width="1.3" fill="none"><path d="M16 3 28 10 28 23 16 30 4 23 4 10Z M4 10 16 17 28 10 M16 17V30 M16 3V17 M4 23 16 17 28 23"/></g><circle cx="16" cy="17" r="3" fill="#a9dec6"/></svg>INFLUENCE / OBSERVATORY</div><nav class="nav"><a href="#analysis">Explore</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav><span class="version">CONTENT + TIME · v0.3</span></div></header>
+<header class="top"><div class="shell"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9dd8bd" stroke-width="1.3" fill="none"><path d="M16 3 28 10 28 23 16 30 4 23 4 10Z M4 10 16 17 28 10 M16 17V30 M16 3V17 M4 23 16 17 28 23"/></g><circle cx="16" cy="17" r="3" fill="#a9dec6"/></svg>INFLUENCE / OBSERVATORY</div><nav class="nav"><a href="#analysis">Explore</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav><span class="version">INFLUENCE OBSERVATORY · v0.6</span></div></header>
 <main class="shell">
-<section class="intro"><div><div class="eyebrow">Content and temporal intelligence</div><h1>Follow the pattern.<br>Inspect the evidence.</h1><p>Discover similar content across minutes or months. Inspect source posts, recurring patterns and alternative explanations.</p></div><div class="intro-actions"><button id="csvHelp">Use your own CSV</button><button class="primary" id="download">Export selected pairs ↓</button></div></section>
+<section class="intro"><div><div class="eyebrow">Content and temporal intelligence</div><h1>Follow the pattern.<br>Inspect the evidence.</h1><p>Discover similar content across minutes or months. Inspect source posts, recurring patterns and alternative explanations.</p></div><div class="intro-actions"><a id="accountLink" href="#accountDesk" hidden>Account workspace ↓</a><a id="narrativeLink" href="#narrativeDesk" hidden>Review claims ↓</a><a id="reviewLink" href="#reviewDesk" hidden>Review imported data ↓</a><button id="csvHelp">Use your own CSV</button><button class="primary" id="download">Export selected pairs ↓</button></div></section>
 <div class="dataset"><span class="badge" id="dataBadge"><i class="dot"></i>SYNTHETIC DATA</span><span id="datasetTitle"></span><span id="dates"></span></div>
-<section class="stats" aria-label="Dataset and selected network"><div class="stat"><div class="label">Posts observed</div><strong id="postCount">—</strong><small>Within this dataset</small></div><div class="stat"><div class="label">Accounts observed</div><strong id="accountCount">—</strong><small>Unique account IDs</small></div><div class="stat"><div class="label">Pairs above threshold</div><strong id="pairCount">—</strong><small id="pairCaption">At the selected settings</small></div><div class="stat"><div class="label">Connected components</div><strong id="groupCount">—</strong><small>Graph structure; not organizations</small></div></section>
+__OBSERVATORY_ACCOUNT_PANEL__
+__OBSERVATORY_NARRATIVE_PANEL__
+<section class="stats" aria-label="Dataset and selected network"><div class="stat"><div class="label">Posts observed</div><strong id="postCount">—</strong><small>Within this dataset</small></div><div class="stat"><div class="label">Accounts observed</div><strong id="accountCount">—</strong><small>Unique account IDs</small></div><div class="stat"><div class="label">Qualifying account pairs</div><strong id="pairCount">—</strong><small id="pairCaption">At the selected settings</small></div><div class="stat"><div class="label">Connected components</div><strong id="groupCount">—</strong><small>Graph structure; not organizations</small></div></section>
 <section class="controls" id="analysis" aria-label="Analysis settings">
 <div class="control"><label for="signal">Similarity method</label><select id="signal"><option value="url">Shared links · legacy</option><option value="text">Normalized text · legacy length rule</option><option value="exact">Exact text</option><option value="normalized">Normalized text</option><option value="jaccard">Jaccard · word overlap</option><option value="tfidf">TF–IDF · weighted word overlap</option><option value="semantic">Semantic · local embeddings</option></select></div>
 <div class="control"><div class="range-label"><label for="similarity">Minimum similarity</label><output id="similarityLabel"></output></div><input id="similarity" type="range" min="0" max="100" value="70" step="any"><small>0–100 score, not certainty</small></div>
+<div class="control"><label for="maximumSimilarity">Maximum similarity</label><input id="maximumSimilarity" type="number" min="0" max="100" step="any" value="100" required><label><input id="includeMaximum" type="checkbox" checked> Include maximum score</label><small>At 100, uncheck to hide only perfect matches.</small></div>
 <div class="control"><label for="windowPreset">Maximum post-to-post gap</label><select id="windowPreset"><option value="60">1 minute</option><option value="3600">1 hour</option><option value="86400">1 day</option><option value="604800">7 days</option><option value="1209600">14 days</option><option value="2592000">30 days</option><option value="7776000">90 days</option><option value="custom">Custom seconds</option></select><label for="window" class="sr-only">Custom time gap in seconds</label><input id="window" type="number" min="0" step="any"><output id="windowLabel"></output></div>
 <div class="control"><label for="threshold">Minimum matching events</label><input id="threshold" type="number" min="1" step="1" value="3"><small>Distinct content on both sides</small></div>
 <div class="control"><label for="periodStart">Analysis start · UTC, inclusive</label><input id="periodStart" type="datetime-local" step="1"><small>Blank = first available post</small></div>
@@ -29,14 +37,22 @@ input[type=number],input[type=datetime-local]{width:100%;min-width:0;border:1px 
 <button id="reset">Reset analysis</button>
 </section>
 <div id="parameterError" role="alert"></div><p id="scopeNote" class="scope-note"></p>
-<section class="card heatmap-card"><div class="card-head"><h2>Parameter sensitivity</h2><span class="badge">RELATIONSHIP COUNTS</span></div><p class="subtitle">Each cell counts account pairs at that similarity and time gap, using the current dates and minimum event count. Select a cell to apply its settings.</p><div id="heatmap" class="heatmap" aria-label="Similarity versus time-gap sensitivity"></div><p id="heatmapNote" class="subtitle"></p></section>
-<div class="columns"><section class="card"><div class="card-head"><h2><span class="number">01</span>Account relationships</h2><span class="badge" id="networkBadge">10 ACCOUNTS</span></div><div class="subtitle">Select a connection or account to inspect its evidence.</div><div class="network-wrap"><svg id="network" viewBox="0 0 620 340" role="group" aria-label="Interactive undirected account relationship graph"></svg></div><div class="legend"><span><i></i>Accounts · color by component</span><span>Line width = matching events</span></div><div class="split-note" id="networkNote">Connections show co-sharing, not who influenced whom.</div><div class="pair-tools"><label class="sr-only" for="pairSearch">Filter pair list by account ID</label><input id="pairSearch" type="search" placeholder="Filter pair list by account ID…"><span id="pairListCount"></span></div><div class="table-wrap"><table class="pairs"><thead><tr><th>Account pair</th><th class="count">Events</th></tr></thead><tbody id="pairs"></tbody></table></div></section>
+<section class="card heatmap-card"><div class="card-head"><h2>Parameter sensitivity</h2><span class="badge">RELATIONSHIP COUNTS</span></div><p class="subtitle">Each cell varies the minimum similarity and time gap, keeping your maximum score, dates and minimum event count. Select a cell to apply its settings.</p><div id="heatmap" class="heatmap" aria-label="Similarity versus time-gap sensitivity"></div><p id="heatmapNote" class="subtitle"></p></section>
+<div class="columns"><section class="card"><div class="card-head"><h2><span class="number">01</span>Account relationships</h2><span class="badge" id="networkBadge">10 ACCOUNTS</span></div><div class="subtitle">Select a connection or account to inspect its evidence.</div><div class="network-wrap"><svg id="network" viewBox="0 0 620 340" role="group" aria-label="Interactive undirected account relationship graph"></svg></div><div class="legend"><span><i></i>Accounts · color by component</span><span>Line width = matching events</span></div><div class="split-note" id="networkNote">Connections show co-sharing, not who influenced whom.</div><div class="pair-tools"><label class="sr-only" for="pairSearch">Filter pair list by account ID</label><input id="pairSearch" type="search" placeholder="Filter pair list by account ID…"><span id="pairListCount"></span></div><div class="review-tools"><button id="pairsPrev">← Previous pairs</button><button id="pairsNext">Next pairs →</button></div><div class="table-wrap"><table class="pairs"><thead><tr><th>Account pair</th><th class="count">Events</th></tr></thead><tbody id="pairs"></tbody></table></div></section>
 <section class="card" id="evidencePanel"><div class="card-head"><h2><span class="number">02</span>Evidence desk</h2><span class="badge">SOURCE POSTS</span></div><div class="evidence-head"><div class="pair-title" id="pairTitle">Select a pair</div><div class="subtitle" id="pairDescription" style="padding:0"></div><div class="witness-selector"><label for="witness">Chronological event</label><select id="witness"></select></div></div><div class="evidence-body" id="evidence"></div><div class="evidence-nav"><button id="previousEvent">← Earlier</button><button id="nextEvent">Later →</button></div></section></div>
-<section class="lower" id="experiment"><div class="card"><div class="card-head"><h2><span class="number">03</span>Activity over time</h2></div><div class="subtitle">All dataset posts · adaptive UTC time bins</div><div class="chart"><svg id="timeline" viewBox="0 0 600 150" role="img" aria-label="Number of posts per UTC hour"></svg></div><div class="split-note" id="timelineNote"></div></div><div class="card"><div class="card-head"><h2><span class="number">04</span>Randomization check</h2><span class="badge">REFERENCE RUN</span></div><div class="subtitle"><label for="referenceType">Fixed comparison</label><select id="referenceType"><option value="content">Content · 28-day author shuffle</option><option value="legacy">Original shared links · hourly author shuffle</option></select></div><div class="subtitle" id="referenceLabel"></div><div class="baseline-summary"><div><div class="big" id="observedBaseline"></div><small>Observed pairs</small></div><div><div class="big" id="shuffledBaseline"></div><small>Mean after shuffling authors</small></div></div><div class="chart"><svg id="baseline" viewBox="0 0 550 150" role="img" aria-label="Number of selected pairs in each randomized repetition"></svg></div><div class="split-note" id="baselineNote"></div></div></section>
+<section class="lower" id="experiment"><div class="card"><div class="card-head"><h2><span class="number">03</span>Activity over time</h2></div><div class="subtitle">Analysis-eligible posts · adaptive UTC time bins</div><div class="chart"><svg id="timeline" viewBox="0 0 600 150" role="img" aria-label="Number of posts per UTC hour"></svg></div><div class="split-note" id="timelineNote"></div></div><div class="card"><div class="card-head"><h2><span class="number">04</span>Randomization check</h2><span class="badge">REFERENCE RUN</span></div><div class="subtitle"><label for="referenceType">Fixed comparison</label><select id="referenceType"><option value="content">Content · 28-day author shuffle</option><option value="legacy">Original shared links · hourly author shuffle</option></select></div><div class="subtitle" id="referenceLabel"></div><div class="baseline-summary"><div><div class="big" id="observedBaseline"></div><small>Observed pairs</small></div><div><div class="big" id="shuffledBaseline"></div><small>Mean after shuffling authors</small></div></div><div class="chart"><svg id="baseline" viewBox="0 0 550 150" role="img" aria-label="Number of selected pairs in each randomized repetition"></svg></div><div class="split-note" id="baselineNote"></div></div></section>
+
+<section class="card" id="reviewDesk" hidden aria-label="Real-data validation and review">
+<div class="card-head"><h2>Dataset review desk</h2><span class="badge">HUMAN REVIEW</span></div>
+<div class="review-meta"><p id="qualitySummary"></p><p id="sourceAttribution"></p><p id="samplingLimits"></p><details><summary>Import provenance, filters and data quality</summary><pre id="qualityDetails"></pre></details><details><summary>Validation issues and quarantined records</summary><pre id="qualityIssues"></pre></details><p id="groupingNote"></p></div>
+<div class="review-tools"><input id="reviewSearch" type="search" aria-label="Search review posts" placeholder="Search text or account…"><select id="reviewLanguage" aria-label="Review language"></select><select id="reviewEligibility" aria-label="Analysis eligibility"><option value="">All retained posts</option><option value="ready">Analysis eligible</option><option value="review">Review only</option></select><select id="reviewSort" aria-label="Review order"><option value="accounts">Most accounts first</option><option value="recent">Most recent first</option><option value="unreviewed">Unreviewed first</option></select><select id="reviewFilter" aria-label="Review status filter"><option value="">All review statuses</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="follow_up">Follow up</option><option value="dismissed">Dismissed</option><option value="bookmarked">Bookmarked</option></select></div>
+<div class="review-layout"><div><p id="reviewCount"></p><div id="reviewQueue"></div><button id="reviewPrev">← Previous groups</button> <button id="reviewNext">Next groups →</button></div><div class="review-detail"><h3 id="groupTitle"></h3><p id="groupContext"></p><div id="reviewEditor"><label for="reviewState">Review status</label><select id="reviewState"><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="follow_up">Follow up</option><option value="dismissed">Dismissed</option></select><label><input type="checkbox" id="reviewBookmark"> Bookmark this group</label><label for="reviewNote">Research notes and alternative explanations</label><textarea id="reviewNote" maxlength="10000" placeholder="Record observations, supporting evidence and uncertainty…"></textarea><button id="exportEvidence">Export this group's evidence</button></div><div id="groupEvidence"></div><span id="evidencePaging"></span><button id="groupPrev">← Earlier records</button> <button id="groupNext">Later records →</button></div></div>
+<div class="review-tools"><button id="exportReview">Export review annotations</button><label>Restore review annotations <input id="restoreReview" type="file" accept=".json,application/json"></label><button id="exportImport">Download full import and issues</button></div><p id="reviewMessage" role="status" aria-live="polite">Review notes stay in this browser when storage is available. Export to keep a portable copy. Exports contain source data.</p>
+</section>
 <section class="method" id="method"><div><div class="eyebrow">What the measurement means</div><h3>Repeated co-sharing is a lead to investigate.</h3><p>Similarity measures content resemblance. Time gaps measure temporal proximity. Event counts summarize repeated matches. None is a probability of manipulation, and even identical content does not establish deliberate coordination. Legitimate organizers, syndication and a common news event can produce shared activity.</p><p>Component colors describe graph structure. They do not identify affiliations, controllers, sponsors or political beliefs. This report does not measure persuasion or causal influence.</p><p id="truthNote"></p><p id="eventNote"></p></div><div><div class="eyebrow">A reproducible starting point</div><h3>Small assumptions, visible consequences.</h3><p>Links retain their paths and content parameters; fragments and common tracking parameters are removed. Normalized matching folds Unicode, case and whitespace. Jaccard compares word sets; TF–IDF weights words using the full exported corpus. Optional embeddings can link paraphrases but also quotations, negations and opposing viewpoints. No method detects stance or factual accuracy.</p><p>The content reference shuffles authors within fixed 28-day UTC blocks, retaining block-level author counts and the overall timed content stream. It tests one limited comparison, not intent. Adjusting the controls updates the network; the reference experiment stays at its labeled settings.</p><p>Dataset processing happens in Python. This exported explorer makes no network requests. Open the build-along notebook to reproduce the analysis or import a CSV.</p></div></section>
 <div class="status" id="status" role="status" aria-live="polite"></div><footer class="footer"><span>INFLUENCE OBSERVATORY · EDUCATIONAL RESEARCH PROTOTYPE</span><span>OBSERVATION ≠ ATTRIBUTION</span></footer>
 </main>
-<dialog class="csv-dialog" id="csvDialog"><h2>Explore your own dataset</h2><p>The project includes a CSV importer and a command that builds this explorer from your data. Run it from the extracted project folder:</p><pre>python -m influence_observatory --csv posts.csv --out outputs/report.html</pre><p>Required headers:</p><pre>post_id,account_id,timestamp,text,url</pre><p>Use ISO timestamps with a timezone, such as <code>2026-01-12T09:00:00+07:00</code>. The URL can be empty for text-only analysis. The importer checks malformed rows and conflicting IDs. This teaching version accepts up to 10,000 rows.</p><button id="closeDialog">Got it</button></dialog>
+<dialog class="csv-dialog" id="csvDialog"><h2>Explore your own dataset</h2><p>The project includes a CSV importer and a command that builds this explorer from your data. For flexible CSV/JSONL imports use <code>--input</code> with a preset (canonical, zenodo, fivethirtyeight), optional field mapping and explicit timezone assumptions. The original strict CSV command also remains available:</p><pre>python -m influence_observatory --csv posts.csv --out outputs/report.html</pre><p>Required headers:</p><pre>post_id,account_id,timestamp,text,url</pre><p>Use ISO timestamps with a timezone, such as <code>2026-01-12T09:00:00+07:00</code>. The URL can be empty for text-only analysis. The importer checks malformed rows and conflicting IDs. This teaching version accepts up to 10,000 rows.</p><button id="closeDialog">Got it</button></dialog>
 <script id="observatory-data" type="application/json">__OBSERVATORY_PAYLOAD__</script>
 <script>
 "use strict";
@@ -44,39 +60,65 @@ __OBSERVATORY_SCORER__
 const data = JSON.parse(document.getElementById('observatory-data').textContent);
 const $ = id => document.getElementById(id);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(data.narrative){
+ document.querySelector('.intro .eyebrow').textContent='Narrative intelligence';
+ document.querySelector('.intro h1').textContent='Claims and their evidence';
+ document.querySelector('.intro p').textContent='Inspect who said what, compare how a proposal is framed and record your review.';
+ $('narrativeLink').hidden=false;
+}
+if(data.accounts){
+ document.querySelector('.intro .eyebrow').textContent='Account histories';
+ document.querySelector('.intro h1').textContent='Accounts in the observed record';
+ document.querySelector('.intro p').textContent='Choose a period, compare source histories and inspect the evidence behind each relationship.';
+ $('accountLink').hidden=false;
+}
 const postMap = new Map(data.posts.map(p => [p.post_id,p]));
+const citationRecords = new Map((data.ingestion?.records ?? data.accounts?.records ?? data.narrative?.records ?? [])
+  .map(record => [record.post_id,record]));
 const colors = ['#12877f','#b97b34','#4e78a3','#9274a9','#849443'];
-let selectedKey = '', currentEdges = [], currentComponents = [];
+let selectedKey = '', currentEdges = [], currentComponents = [], pairsPage = 0;
 const pairKey = e => JSON.stringify([e.a,e.b]);
 
 const humanDuration = seconds => seconds>=86400 ? `${+(seconds/86400).toFixed(3)} days` : seconds>=3600 ? `${+(seconds/3600).toFixed(3)} hours` : seconds>=60 ? `${+(seconds/60).toFixed(3)} min` : `${+seconds.toFixed(3)} sec`;
 let activeParams = null;
 function readParameters(){
  const signal=$('signal').value, win=Number($('window').value),minimum=Number($('threshold').value),sim=Number($('similarity').value);
+ const maxSim=$('maximumSimilarity').valueAsNumber,includeMaximum=$('includeMaximum').checked;
  const start=$('periodStart').value?Date.parse($('periodStart').value+'Z')/1000:data.scope.start;
  const end=$('periodEnd').value?Date.parse($('periodEnd').value+'Z')/1000:data.scope.end;
  if(!data.analyses[signal])throw new Error(data.semantic.unavailable||'This method was not exported.');
  if(!$('window').value||!Number.isFinite(win)||win<0||win>data.scope.max_window_seconds)throw new Error(`Time gap must be between 0 and ${data.scope.max_window_seconds} seconds for this export.`);
  if(!Number.isInteger(minimum)||minimum<1)throw new Error('Minimum matching events must be a positive integer.');
  if(!Number.isFinite(sim)||sim<data.scope.minimum_similarity||sim>100)throw new Error(`This export supports similarity ${data.scope.minimum_similarity}–100. Rebuild with --min-similarity 0 to explore lower scores.`);
+ if(!Number.isFinite(maxSim)||maxSim<0||maxSim>100)throw new Error('Enter a maximum similarity from 0 to 100.');
+ if(maxSim<sim)throw new Error('Maximum similarity must be at least the minimum similarity.');
  if(!Number.isFinite(start)||!Number.isFinite(end)||start>end)throw new Error('Enter a valid analysis period with start before end.');
  if(start<data.scope.start||end>data.scope.end)throw new Error('Analysis dates must stay within the available dataset shown above. Blank dates use its full scope.');
- return {signal,win,minimum,sim,start,end};
+ return {signal,win,minimum,sim,maxSim,includeMaximum,start,end};
 }
-function selectedEdges(p){return Observatory.relationships(data.analyses[p.signal].evidence,p.minimum,p.sim,p.win,p.start,p.end).map(e=>({...e,shared_objects:e.matching_events}));}
+function selectedEdges(p){return Observatory.relationships(data.analyses[p.signal].evidence,p.minimum,p.sim,p.win,p.start,p.end,p.maxSim,p.includeMaximum).map(e=>({...e,shared_objects:e.matching_events}));}
+function scoreRange(p){return `${p.sim} ≤ score ${p.includeMaximum?'≤':'<'} ${p.maxSim}`;}
 function drawHeatmap(){
+ $('heatmapNote').textContent='';
  if(!activeParams){$('heatmap').textContent='Correct the settings to show sensitivity.';return;}
- const p=activeParams,thresholds=[...new Set([0,30,50,70,90,100,p.sim])].sort((a,b)=>a-b);
+ const p=activeParams;
+ if(['url','text','exact','normalized'].includes(p.signal)){
+  $('heatmapNote').textContent=p.maxSim===100 && p.includeMaximum?'This method returns only scores of 100.':'This method returns only scores of 100. The selected upper bound excludes all of them.';
+ }else{
+  $('heatmapNote').textContent='Higher counts can include unrelated content, common news and opposing viewpoints. A minimum of 0 admits zero similarity when the selected range includes it.';
+ }
+ if(data.posts.length>500){$('heatmap').textContent='For larger imports, change the analysis controls to inspect one setting at a time. The full sensitivity grid is skipped to keep the report responsive.';return;}
+ const thresholds=[...new Set([0,30,50,70,90,100,p.sim])].sort((a,b)=>a-b);
  const windows=[...new Set([60,3600,86400,7*86400,14*86400,30*86400,90*86400,data.scope.max_window_seconds,p.win].filter(w=>w<=data.scope.max_window_seconds))].sort((a,b)=>a-b);
- let html='<table><thead><tr><th scope="col">Similarity ↓ / Gap →</th>'+windows.map(w=>`<th scope="col">${humanDuration(w)}</th>`).join('')+'</tr></thead><tbody>';
+ let html='<table><thead><tr><th scope="col">Minimum score ↓ / Gap →</th>'+windows.map(w=>`<th scope="col">${humanDuration(w)}</th>`).join('')+'</tr></thead><tbody>';
  for(const sim of thresholds){html+=`<tr><th scope="row">${sim}</th>`;for(const win of windows){
-  const supported=sim>=data.scope.minimum_similarity,count=supported?selectedEdges({...p,sim,win}).length:null;
+  const unsupported=sim<data.scope.minimum_similarity?'below the exported minimum':sim>p.maxSim?'above the selected maximum':'';
+  const count=unsupported?null:selectedEdges({...p,sim,win}).length;
   const alpha=count===null?0:Math.min(.35,.045+Math.log1p(count)*.05);
-  html+=`<td><button type="button" data-sim="${sim}" data-win="${win}" ${supported?'':'disabled'} aria-pressed="${sim===p.sim&&win===p.win}" aria-label="Similarity ${sim}, gap ${humanDuration(win)}: ${count===null?'not exported':count+' relationships'}" style="background:rgba(8,127,121,${alpha})">${count===null?'—':count}</button></td>`;
+  html+=`<td><button type="button" data-sim="${sim}" data-win="${win}" ${unsupported?'disabled':''} aria-pressed="${sim===p.sim&&win===p.win}" aria-label="${scoreRange({...p,sim})}, gap ${humanDuration(win)}: ${unsupported || count+' relationships'}" style="background:rgba(8,127,121,${alpha})">${count===null?'—':count}</button></td>`;
  }html+='</tr>';}
  $('heatmap').innerHTML=html+'</tbody></table>';
  $('heatmap').querySelectorAll('button:not(:disabled)').forEach(button=>button.addEventListener('click',()=>{$('similarity').value=button.dataset.sim;$('window').value=button.dataset.win;update();}));
- $('heatmapNote').textContent=['url','text','exact','normalized'].includes(p.signal)?'Equality methods only retain matches scoring 100; their threshold rows are identical.':'Higher counts can include unrelated content, common news and opposing viewpoints. A 0 threshold admits zero similarity.';
 }
 function components(edges) {
   const adjacent = new Map();
@@ -98,7 +140,7 @@ function drawNetwork() {
     members.forEach((name,i)=>{const angle=-Math.PI/2+i*2*Math.PI/members.length;positions.set(name,{x:cx+radius*Math.cos(angle),y:cy+radius*Math.sin(angle),color:colors[index%colors.length]});});
   });
   let html='';
-  if(!shown.length) html=`<text x="${W/2}" y="${H/2-10}" text-anchor="middle" fill="#607175" font-size="14">No pairs meet these settings.</text><text x="${W/2}" y="${H/2+16}" text-anchor="middle" fill="#607175" font-size="11">Try fewer matching events or a wider time gap.</text>`;
+  if(!shown.length) html=`<text x="${W/2}" y="${H/2-10}" text-anchor="middle" fill="#607175" font-size="14">No pairs meet these settings.</text><text x="${W/2}" y="${H/2+16}" text-anchor="middle" fill="#607175" font-size="11">Try a wider score range, a wider time gap or fewer matching events.</text>`;
   shown.forEach((e,i)=>{const a=positions.get(e.a),b=positions.get(e.b),active=pairKey(e)===selectedKey;html+=`<g role="button" tabindex="0" data-edge="${i}" aria-label="Inspect ${esc(e.a)} and ${esc(e.b)}"><rect x="${Math.min(a.x,b.x)-7}" y="${Math.min(a.y,b.y)-7}" width="${Math.abs(a.x-b.x)+14}" height="${Math.abs(a.y-b.y)+14}" fill="transparent" pointer-events="none"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${active?'#133b38':a.color}" stroke-opacity="${active?1:.23}" stroke-width="${active?4:Math.min(1+e.shared_objects*.3,5)}"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="13"/><title>${esc(e.a)} ↔ ${esc(e.b)} · ${e.shared_objects} matching events</title></g>`;});
   [...positions].forEach(([name,p],i)=>{const active=currentEdges.find(e=>pairKey(e)===selectedKey);const selected=active&&(active.a===name||active.b===name);html+=`<g role="button" tabindex="0" data-node="${i}" aria-label="Show pairs for ${esc(name)}"><circle cx="${p.x}" cy="${p.y}" r="${selected?11:8}" fill="${p.color}" stroke="white" stroke-width="3"/><text x="${p.x}" y="${p.y+23}" text-anchor="middle" fill="#526960" font-size="10" font-family="monospace">${esc(name)}</text><title>${esc(name)}</title></g>`;});
   $('network').innerHTML=html;
@@ -108,14 +150,24 @@ function drawNetwork() {
   $('network').querySelectorAll('[data-node]').forEach(el=>activate(el,()=>{$('pairSearch').value=names[Number(el.dataset.node)];drawPairs();}));
   const networkAccounts=new Set(currentEdges.flatMap(e=>[e.a,e.b])).size;
   $('networkBadge').textContent=`${networkAccounts} ACCOUNTS`;
-  $('networkNote').textContent=(currentEdges.length>150?'Graph shows the top 150 pairs. The table and export include all selected pairs. ':'')+'Connections show co-sharing, not who influenced whom.';
+  $('networkNote').textContent=(currentEdges.length>150?'Graph shows the top 150 pairs. The table pages through all selected pairs; CSV exports all of them. ':'')+'Connections show co-sharing, not who influenced whom.';
 }
 function drawPairs() {
   const query=$('pairSearch').value.trim().toLowerCase();
   const visible=currentEdges.filter(e=>e.a.toLowerCase().includes(query)||e.b.toLowerCase().includes(query));
-  $('pairListCount').textContent=`${visible.length} pairs`;
-  $('pairs').innerHTML=visible.map((e,i)=>`<tr class="${pairKey(e)===selectedKey?'active':''}"><td><button data-pair="${i}">${esc(e.a)} ↔ ${esc(e.b)}</button></td><td class="count">${e.shared_objects}</td></tr>`).join('')||'<tr><td colspan="2">No matching pairs.</td></tr>';
-  $('pairs').querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>selectPair(pairKey(visible[Number(el.dataset.pair)]))));
+  pairsPage=Math.min(pairsPage,Math.max(0,Math.ceil(visible.length/100)-1));
+  const shown=visible.slice(pairsPage*100,(pairsPage+1)*100);
+  $('pairListCount').textContent=`${visible.length} pairs · page ${pairsPage+1} of ${Math.max(1,Math.ceil(visible.length/100))}`;
+  $('pairsPrev').disabled=pairsPage===0;$('pairsNext').disabled=(pairsPage+1)*100>=visible.length;
+  $('pairs').innerHTML=shown.map((e,i)=>`<tr class="${pairKey(e)===selectedKey?'active':''}"><td><button data-pair="${i}">${esc(e.a)} ↔ ${esc(e.b)}</button></td><td class="count">${e.shared_objects}</td></tr>`).join('')||'<tr><td colspan="2">No matching pairs.</td></tr>';
+  $('pairs').querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>selectPair(pairKey(shown[Number(el.dataset.pair)]))));
+}
+function scoreText(score,digits){
+ const display=score.toFixed(digits), rounded=Number(display);
+ // Keep a near-boundary source score distinguishable from a rounded perfect match.
+ if((rounded===100 && score<100) || rounded<activeParams.sim || rounded>activeParams.maxSim ||
+    (!activeParams.includeMaximum && rounded===activeParams.maxSim))return String(score);
+ return display;
 }
 function drawEvidence(){
  const edge=currentEdges.find(e=>pairKey(e)===selectedKey);
@@ -123,13 +175,27 @@ function drawEvidence(){
  $('pairTitle').textContent=`${edge.a} ↔ ${edge.b}`;
  $('pairDescription').textContent=`${edge.matching_events} distinct matching events from ${edge.candidate_witnesses} eligible post-pair witnesses. Showing one maximum matching in chronological order.`;
  $('witness').disabled=false;
- $('witness').innerHTML=edge.evidence.map((e,i)=>`<option value="${i}">${i+1} of ${edge.evidence.length} · ${new Date(Math.max(e.time_a,e.time_b)*1000).toISOString().slice(0,10)} · ${e.similarity.toFixed(1)} similarity</option>`).join('');drawWitness();
+ $('witness').innerHTML=edge.evidence.map((e,i)=>`<option value="${i}">${i+1} of ${edge.evidence.length} · ${new Date(Math.max(e.time_a,e.time_b)*1000).toISOString().slice(0,10)} · ${scoreText(e.similarity,1)} similarity</option>`).join('');drawWitness();
+}
+function evidenceLink(value, label){
+ if(typeof value!=='string' || !value.trim())return '';
+ let url;
+ try {url=new URL(value);} catch {return '';}
+ if(!['http:','https:'].includes(url.protocol) || url.username || url.password)return '';
+ return `<a class="id" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+}
+function witnessPost(p){
+ const record=citationRecords.get(p.post_id);
+ const source=record?.metadata?.source_url ?? record?.source_url;
+ const type=record?.metadata?.post_type ?? record?.post_type;
+ const label=type==='repost'?'Repost source':type==='original'?'Original post':'Source citation';
+ const links=[evidenceLink(source,label),evidenceLink(p.url,'Linked destination')].filter(Boolean);
+ return `<article class="post"><div class="post-top"><strong>${esc(p.account_id)}</strong><span>${esc(p.timestamp.replace('T',' '))}</span></div><p>${esc(p.text||'(No text supplied)')}</p><div class="id">SOURCE ID · ${esc(p.post_id)}</div><div class="post-links">${links.join(' ')}</div></article>`;
 }
 function drawWitness(){
  const edge=currentEdges.find(e=>pairKey(e)===selectedKey);if(!edge)return;
  const i=Number($('witness').value)||0,item=edge.evidence[i],a=postMap.get(item.post_a),b=postMap.get(item.post_b);
- const post=p=>`<article class="post"><div class="post-top"><strong>${esc(p.account_id)}</strong><span>${esc(p.timestamp.replace('T',' '))}</span></div><p>${esc(p.text||'(No text supplied)')}</p><div class="id">SOURCE ID · ${esc(p.post_id)}</div>${p.url?`<a class="id" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Source URL ↗</a>`:''}</article>`;
- $('evidence').innerHTML=`<div class="metric-row"><span>${esc(item.method)} similarity</span><strong>${item.similarity.toFixed(2)} / 100</strong></div><div class="side-posts">${post(a)}${post(b)}</div><div class="delta"><span>Posting time difference</span><strong>${humanDuration(item.delta_seconds)}</strong></div><div class="interpretation">Similarity, time proximity and repeated activity are observations. They do not establish agreement, motive, sponsorship or deliberate coordination. Review ordinary reposting and shared news as alternative explanations.</div>`;
+ $('evidence').innerHTML=`<div class="metric-row"><span>${esc(item.method)} similarity</span><strong>${scoreText(item.similarity,2)} / 100</strong></div><div class="side-posts">${witnessPost(a)}${witnessPost(b)}</div><div class="delta"><span>Posting time difference</span><strong>${humanDuration(item.delta_seconds)}</strong></div><div class="interpretation">Similarity, time proximity and repeated activity are observations. They do not establish agreement, motive, sponsorship or deliberate coordination. Review ordinary reposting and shared news as alternative explanations.</div>`;
  $('previousEvent').disabled=i===0;$('nextEvent').disabled=i===edge.evidence.length-1;
 }
 function selectPair(key){selectedKey=key;drawNetwork();drawPairs();drawEvidence();}
@@ -137,21 +203,22 @@ function update(){
  $('parameterError').textContent='';
  try{activeParams=readParameters();currentEdges=selectedEdges(activeParams);}
  catch(error){activeParams=null;currentEdges=[];$('parameterError').textContent=error.message;}
- const equality=['url','text','exact','normalized'].includes($('signal').value);
- $('similarity').disabled=equality;$('similarityLabel').textContent=equality?'100 · equality only':`${$('similarity').value} / 100`;
+ $('similarityLabel').textContent=`${$('similarity').value} / 100`;
  const win=Number($('window').value);$('windowLabel').textContent=Number.isFinite(win)?humanDuration(win):'';
  $('windowPreset').value=[...$('windowPreset').options].some(o=>o.value===String(win))?String(win):'custom';
  currentComponents=components(currentEdges);
  if(!currentEdges.some(e=>pairKey(e)===selectedKey))selectedKey=currentEdges.length?pairKey(currentEdges[0]):'';
  $('pairCount').textContent=currentEdges.length.toLocaleString();$('groupCount').textContent=currentComponents.length;
- $('pairCaption').textContent=activeParams?`${humanDuration(win)} gap · ${activeParams.minimum}+ events`:'Invalid settings';
+ $('pairCaption').textContent=activeParams?`${scoreRange(activeParams)} · ${humanDuration(win)} gap · ${activeParams.minimum}+ events`:'Invalid settings';
  $('download').disabled=!currentEdges.length;
  const legacy=$('referenceType').value==='legacy',r=legacy?data.reference:data.content_reference;
+ if(!r){$('referenceLabel').textContent='Reference experiments were not run for this export.';drawNetwork();drawPairs();drawEvidence();drawHeatmap();return;}
  $('referenceLabel').textContent=legacy?`Fixed original reference: 60 seconds · 3 shared links · ${r.repeats} hourly shuffles · full period`:`Fixed reference: ${r.method} ≥ ${r.min_similarity} · ${humanDuration(r.window_seconds)} · ${r.min_events}+ events · ${r.repeats} shuffles · full period`;
- $('referenceLabel').classList.toggle('ref-difference',!activeParams||activeParams.signal!==(legacy?'url':r.method)||(!legacy&&activeParams.sim!==r.min_similarity)||activeParams.win!==r.window_seconds||activeParams.minimum!==(legacy?3:r.min_events)||activeParams.start!==data.scope.start||activeParams.end!==data.scope.end);
+ $('referenceLabel').classList.toggle('ref-difference',!activeParams||activeParams.signal!==(legacy?'url':r.method)||(!legacy&&activeParams.sim!==r.min_similarity)||activeParams.maxSim!==100||!activeParams.includeMaximum||activeParams.win!==r.window_seconds||activeParams.minimum!==(legacy?3:r.min_events)||activeParams.start!==data.scope.start||activeParams.end!==data.scope.end);
  drawNetwork();drawPairs();drawEvidence();drawHeatmap();
 }
 function charts(){
+  if(!data.posts.length){$('timeline').innerHTML='';$('timelineNote').textContent='No valid timestamps available for analysis.';$('observedBaseline').textContent=$('shuffledBaseline').textContent='Not run';return;}
   const stamps=data.posts.map(p=>Date.parse(p.timestamp)),lo=Math.floor(Math.min(...stamps)/3600000),hi=Math.floor(Math.max(...stamps)/3600000);
   const bucketCount=hi-lo+1;
   // Long imported date ranges are grouped into at most 120 bins to bound rendering.
@@ -161,7 +228,7 @@ function charts(){
   $('timeline').innerHTML=`<line x1="30" y1="115" x2="580" y2="115" stroke="#dce2da"/>`+counts.map((c,i)=>`<rect x="${30+i*bar}" y="${115-c/max*85}" width="${Math.max(1,bar-2)}" height="${c/max*85}" fill="#459c87" rx="2"><title>${new Date((lo+i*binHours)*3600000).toISOString()} · ${c} posts / ${binHours}h</title></rect>`).join('')+`<text x="30" y="139" font-size="10" fill="#607175">${new Date(lo*3600000).toISOString().slice(5,16).replace('T',' ')}</text><text x="580" y="139" text-anchor="end" font-size="10" fill="#607175">${new Date((hi+1)*3600000).toISOString().slice(5,16).replace('T',' ')} UTC</text><text x="30" y="17" font-size="10" fill="#607175">Peak bin: ${max} posts</text>`;
   $('timelineNote').textContent=`${binHours===1?'Hourly':binHours+'-hour'} volume includes all posts, including those without qualifying connections.`;
   $('timeline').setAttribute('aria-label',`Post volume in ${binHours}-hour UTC bins`);
-  const ref=$('referenceType').value==='legacy'?data.reference:data.content_reference;const values=ref.shuffled_edge_counts,m=Math.max(ref.observed_edges,...values,1),step=470/values.length;
+  const ref=$('referenceType').value==='legacy'?data.reference:data.content_reference;if(!ref){$('observedBaseline').textContent=$('shuffledBaseline').textContent='Not run';$('baseline').innerHTML='';$('baselineNote').textContent='Optional reference experiments were skipped. No statistical inference is available.';return;}const values=ref.shuffled_edge_counts,m=Math.max(ref.observed_edges,...values,1),step=470/values.length;
   const y=114-ref.observed_edges/m*85;
   $('baseline').innerHTML=values.map((v,i)=>`<rect x="${25+i*step}" y="${114-v/m*85}" width="${Math.max(1,step-3)}" height="${v/m*85}" fill="#a7bcb0"><title>Shuffle ${i+1}: ${v} pairs</title></rect>`).join('')+`<line x1="25" y1="${y}" x2="505" y2="${y}" stroke="#16867a" stroke-dasharray="5 4"/><text x="505" y="${Math.max(12,y-6)}" text-anchor="end" fill="#087f79" font-size="10">Observed: ${ref.observed_edges}</text><line x1="25" y1="114" x2="505" y2="114" stroke="#dce2da"/><text x="25" y="138" fill="#607175" font-size="10">Each bar is one author-label shuffle</text>`;
   $('observedBaseline').textContent=ref.observed_edges;$('shuffledBaseline').textContent=ref.shuffled_mean.toFixed(1);
@@ -170,21 +237,22 @@ function charts(){
 function csvCell(value){let text=String(value);if(/^[=+@\-\t\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
 function downloadPairs(){
  const p=activeParams;if(!p)return;
- const header=['account_a','account_b','distinct_events','window_seconds','method','minimum_similarity','analysis_start_utc','analysis_end_utc','source_post_ids'];
- const rows=currentEdges.map(e=>[e.a,e.b,e.matching_events,p.win,p.signal,p.sim,new Date(p.start*1000).toISOString(),new Date(p.end*1000).toISOString(),[...new Set(e.evidence.flatMap(v=>[v.post_a,v.post_b]))].join(';')]);
+ const header=['account_a','account_b','distinct_events','window_seconds','method','minimum_similarity','minimum_events','analysis_start_utc','analysis_end_utc','source_post_ids','maximum_similarity','include_maximum'];
+ const rows=currentEdges.map(e=>[e.a,e.b,e.matching_events,p.win,p.signal,p.sim,p.minimum,new Date(p.start*1000).toISOString(),new Date(p.end*1000).toISOString(),[...new Set(e.evidence.flatMap(v=>[v.post_a,v.post_b]))].join(';'),p.maxSim,p.includeMaximum]);
  const csv=[header,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='observatory_pairs.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent=`Exported ${currentEdges.length} pairs at the selected settings.`;
 }
-function resetAnalysis(){const d=data.defaults;$('signal').value=d.method;$('similarity').value=d.similarity;$('window').value=d.window_seconds;$('threshold').value=d.min_events;$('periodStart').value=$('periodEnd').value=$('pairSearch').value='';update();}
-$('datasetTitle').textContent=data.title;$('dataBadge').innerHTML='<i class="dot"></i>'+(data.synthetic?'SYNTHETIC DATA':'IMPORTED DATA');
+function resetAnalysis(){const d=data.defaults;$('signal').value=d.method;$('similarity').value=d.similarity;$('maximumSimilarity').value=d.maximum_similarity??100;$('includeMaximum').checked=d.include_maximum??true;$('window').value=d.window_seconds;$('threshold').value=d.min_events;$('periodStart').value=$('periodEnd').value=$('pairSearch').value='';update();}
+$('datasetTitle').textContent=data.title;$('dataBadge').innerHTML='<i class="dot"></i>'+(data.synthetic || data.ingestion?.manifest.source_card?.kind==='fictional'?'FICTIONAL DATA':'IMPORTED DATA');
 $('postCount').textContent=data.posts.length.toLocaleString();$('accountCount').textContent=new Set(data.posts.map(p=>p.account_id)).size.toLocaleString();
-$('dates').textContent=new Date(data.scope.start*1000).toISOString()+' → '+new Date(data.scope.end*1000).toISOString();
+$('dates').textContent=!data.posts.length?'No analysis-eligible timestamps':new Date(data.scope.start*1000).toISOString()+' → '+new Date(data.scope.end*1000).toISOString();
 $('truthNote').textContent=data.synthetic?'Fictional examples include exact copies, paraphrases, independent convergence, ordinary reposting, shared news, opposing viewpoints and recurring relationships. Evaluation labels are separate from detector inputs. Synthetic performance is not demonstrated real-world accuracy.':'Imported data has no generator labels. Precision and recall cannot be inferred from the graph or randomization check.';
-['signal','window','threshold','similarity','periodStart','periodEnd'].forEach(id=>$(id).addEventListener('input',update));$('pairSearch').addEventListener('input',drawPairs);$('witness').addEventListener('change',drawWitness);$('download').addEventListener('click',downloadPairs);
+['signal','window','threshold','similarity','maximumSimilarity','includeMaximum','periodStart','periodEnd'].forEach(id=>$(id).addEventListener('input',update));$('pairSearch').addEventListener('input',()=>{pairsPage=0;drawPairs();});$('witness').addEventListener('change',drawWitness);$('download').addEventListener('click',downloadPairs);
 $('csvHelp').addEventListener('click',()=>$('csvDialog').showModal());$('closeDialog').addEventListener('click',()=>$('csvDialog').close());
 window.addEventListener('resize',drawNetwork);
 $('window').max=data.scope.max_window_seconds;
 for(const option of $('windowPreset').options)if(option.value!=='custom')option.disabled=Number(option.value)>data.scope.max_window_seconds;
 $('windowPreset').addEventListener('change',()=>{if($('windowPreset').value!=='custom'){$('window').value=$('windowPreset').value;update();}else $('window').focus();});
+$('pairsPrev').onclick=()=>{pairsPage--;drawPairs();};$('pairsNext').onclick=()=>{pairsPage++;drawPairs();};
 $('reset').addEventListener('click',resetAnalysis);
 $('referenceType').addEventListener('change',()=>{charts();update();});
 $('previousEvent').addEventListener('click',()=>{$('witness').selectedIndex--;drawWitness();});
@@ -192,6 +260,11 @@ $('nextEvent').addEventListener('click',()=>{$('witness').selectedIndex++;drawWi
 $('eventNote').textContent=data.event_definition+' This is an operational count: differently worded reposts can still inflate it, and repeated identical announcements on different dates are intentionally collapsed.';
 $('scopeNote').textContent=`Complete precomputed evidence within this export: scores ≥ ${data.scope.minimum_similarity}, gaps ≤ ${humanDuration(data.scope.max_window_seconds)}. Both posts must lie in the selected period. TF–IDF weights stay fixed to the full dataset. Rebuild in Python for wider bounds or a different model. `+(data.semantic.unavailable||`Semantic model: ${data.semantic.model}; ${data.semantic.score}.`);
 if(!data.analyses.semantic){$('signal').querySelector('[value="semantic"]').disabled=true;}
+for(const option of $('signal').options)option.disabled=!data.analyses[option.value];
 charts();resetAnalysis();
+__OBSERVATORY_REVIEW__
+startReviewDesk();
+__OBSERVATORY_NARRATIVE_SCRIPT__
+__OBSERVATORY_ACCOUNT_SCRIPT__
 </script>
 </body></html>

@@ -25,11 +25,13 @@ def shuffle_in_blocks(posts, seed, block_seconds=7*86400):
 
 
 def content_null(posts, method="jaccard", min_similarity=70, window_seconds=14*86400,
-                 min_events=3, repeats=19, seed=100, block_seconds=28*86400, encoder=None):
+                 min_events=3, repeats=19, seed=100, block_seconds=28*86400, encoder=None,
+                 *, comparison_limit=2000000):
     if not isinstance(repeats, int) or isinstance(repeats, bool) or repeats < 1:
         raise ValueError("repeats must be a positive integer")
     def count(rows):
-        ev = content_evidence(rows, method, min_similarity, window_seconds, encoder=encoder)
+        ev = content_evidence(rows, method, min_similarity, window_seconds, encoder=encoder,
+                              comparison_limit=comparison_limit)
         return len(relationship_pairs(ev["evidence"], min_events, min_similarity, window_seconds))
     observed = count(posts)
     counts = [count(shuffle_in_blocks(posts, seed+i, block_seconds)) for i in range(repeats)]

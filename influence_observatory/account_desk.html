@@ -1,0 +1,89 @@
+<style>
+#accountDesk{margin:20px 0;scroll-margin-top:10px;overflow-wrap:anywhere}
+#accountDesk .ac-head,#accountDesk .ac-section{padding:18px 22px}
+#accountDesk .ac-head{border-bottom:1px solid var(--line)}
+#accountDesk h2{font-size:23px}
+#accountDesk h3{margin:0 0 8px;font-size:17px}
+#accountDesk h4{margin:14px 0 5px;font-size:14px}
+#accountDesk .ac-sub,#accountDesk .ac-message{color:var(--muted);font-size:12px;margin:6px 0 10px}
+#accountDesk .ac-message[data-error=true]{color:#942f2e}
+#accountDesk .ac-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px;margin:10px 0}
+#accountDesk label{display:block;font-size:12px;font-weight:600}
+#accountDesk select,#accountDesk input:not([type=checkbox]),#accountDesk textarea{display:block;width:100%;max-width:100%;margin:3px 0 0;padding:7px 9px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:5px;background:#fff}
+#accountDesk textarea{min-height:62px}
+#accountDesk .ac-grid{display:grid;grid-template-columns:minmax(195px,.6fr) minmax(0,2fr);gap:22px}
+#accountDesk .ac-side{border-right:1px solid var(--line);padding-right:16px}
+#accountDesk .ac-row{display:block;text-align:left;width:100%;margin:6px 0}
+#accountDesk .ac-row small{display:block;font-size:11px;font-weight:400}
+#accountDesk button[aria-pressed=true]{background:var(--ink);color:white}
+#accountDesk .ac-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:9px 0;border-block:1px solid var(--line)}
+#accountDesk .ac-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px}
+#accountDesk .ac-card{padding:12px;border:1px solid var(--line);border-radius:7px;min-width:0}
+#accountDesk .ac-stat{font-size:22px;display:block}
+#accountDesk .ac-list{overflow:auto;max-height:450px}
+#accountDesk .ac-table{overflow:auto;max-height:480px;margin:6px 0 12px}
+#accountDesk table{border-collapse:collapse;width:100%;font-size:13px}
+#accountDesk th,#accountDesk td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+#accountDesk th{position:sticky;top:0;background:#f2f6f1}
+#accountDesk table button{padding:4px 8px;font-size:12px;max-width:100%}
+#accountDesk blockquote{border-left:3px solid var(--teal);margin:7px 0;padding:8px 12px;background:#f1f6f1;white-space:pre-wrap}
+#accountDesk summary{cursor:pointer;color:var(--teal);font-weight:600}
+#accountDesk pre{white-space:pre-wrap;max-height:320px;overflow:auto;font:12px/1.5 var(--mono)}
+#accountDesk .ac-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#accountDesk dialog{width:min(780px,94vw);max-height:85vh;border:1px solid var(--line);border-radius:12px;color:var(--ink);overflow:auto}
+#accountDesk dialog::backdrop{background:#172e3370}
+#accountDesk .ac-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#accountDesk .ac-graph{width:100%;height:auto;max-height:380px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:760px){#accountDesk table.ac-wide{min-width:630px}#accountDesk .ac-graph text{font-size:23px;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}}
+#accountDesk .ac-footer{border-top:1px solid var(--line)}
+@media(max-width:760px){#accountDesk .ac-head,#accountDesk .ac-section{padding:14px}#accountDesk .ac-grid,#accountDesk .ac-pair{grid-template-columns:minmax(0,1fr)}#accountDesk .ac-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}#accountDesk .ac-list{max-height:230px}}
+</style>
+<section id="accountDesk" class="card" aria-label="Account workspace" hidden>
+  <div class="ac-head">
+    <h2>Account workspace</h2>
+    <p id="acScope"></p>
+    <div class="ac-controls">
+      <label>From date (UTC)<input id="acFrom" type="date"></label>
+      <label>Through date (UTC)<input id="acThrough" type="date"></label>
+      <label>Measurements as of (UTC)<input id="acCutoff" type="date"></label>
+      <label>Content annotations<select id="acBasis"><option value="predicted">Original predictions</option><option value="reviewed">Apply reviewer decisions</option></select></label>
+      <button id="acApply">Apply period</button>
+      <button id="acReset">Full history</button>
+    </div>
+    <p class="ac-sub" id="acPeriodScope"></p>
+  </div>
+  <div id="acWorkspace" class="ac-section ac-grid">
+    <aside class="ac-side" aria-label="Account directory">
+      <h3>Account directory</h3>
+      <label>Search accounts<input id="acSearch" type="search"></label>
+      <label>Review status<select id="acReviewFilter">
+        <option value="">All accounts</option><option value="unreviewed">Unreviewed</option>
+        <option value="reviewed">Reviewed</option><option value="deferred">Deferred</option><option value="bookmarked">Bookmarked</option>
+      </select></label>
+      <p id="acDirCount" class="ac-sub"></p>
+      <div id="acDirectory" class="ac-list"></div>
+      <div class="ac-actions"><button id="acPrev">Previous</button><button id="acNext">Next</button></div>
+    </aside>
+    <div>
+      <h3 id="acAccountTitle"></h3>
+      <p id="acAccountCoverage" class="ac-sub"></p>
+      <nav id="acTabs" class="ac-nav" aria-label="Account views"></nav>
+      <div id="acMain"></div>
+      <details id="acReviewEditor"><summary>Account notes and bookmark</summary>
+        <div class="ac-controls">
+          <label>Status<select id="acPostStatus"><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="deferred">Deferred</option></select></label>
+          <label><input type="checkbox" id="acBookmark"> Bookmark account</label>
+          <label>Reviewer<input id="acReviewer" maxlength="120" placeholder="local reviewer"></label>
+        </div>
+        <label>Notes for this selection<textarea id="acNote" maxlength="10000"></textarea></label>
+        <button id="acSave">Save account review</button>
+      </details>
+    </div>
+  </div>
+  <div class="ac-section ac-footer">
+    <div class="ac-actions"><button id="acExport">Export selected evidence</button><button id="acExportReview">Export account reviews</button>
+      <label>Restore account reviews<input id="acRestore" type="file" accept=".json,application/json"></label></div>
+    <p id="acMessage" class="ac-message" role="status" aria-live="polite"></p>
+  </div>
+  <dialog id="acEvidence"><button id="acClose">Close evidence</button><article id="acEvidenceBody"></article></dialog>
+</section>
