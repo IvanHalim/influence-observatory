@@ -1,0 +1,205 @@
+{
+  "status": "passed",
+  "file": "UK_Parliament_Observatory.html",
+  "source_fingerprint": "1a93a4dbc01877895a66ca863e14c6f2285c52d75fee40a11f2739e97d81c4ce",
+  "browser": "158.0.8127.109",
+  "supplied_posts": 249,
+  "dated_accounts": 6,
+  "observations": 526,
+  "measurement": {
+    "post": "bluesky:at://did:plc:drahi7mf5vqxcmuablg6azub/app.bsky.feed.post/3n3m4jdd6uk2d",
+    "publication_day": "2026-12-01",
+    "observation_day": "2026-12-12",
+    "metric": "likes",
+    "source_url": "https://bsky.app/profile/houseofcommons.parliament.uk/post/3n3m4jdd6uk2d",
+    "value": 1
+  },
+  "tested_received_measurement": true,
+  "performed_action": {
+    "actor": "houseoflords.parliament.uk",
+    "action": "repost",
+    "observation_id": "at://did:plc:iczpn46pirnk47dplurl6tza/app.bsky.feed.repost/3n3u62l5pnh2d",
+    "observed_at": "2026-12-12T02:07:45+00:00",
+    "occurred_at": "2026-12-04T16:02:34.214000+00:00",
+    "by_action": {
+      "repost": 1
+    }
+  },
+  "layers": {
+    "content": {
+      "status": "ready",
+      "edges": 0,
+      "threshold": 0.25,
+      "lower_threshold": {
+        "threshold": 0.05,
+        "edges": 5
+      }
+    },
+    "sharing": {
+      "status": "ready",
+      "edges": 1,
+      "threshold": 0.25
+    },
+    "timing": {
+      "status": "ready",
+      "edges": 1,
+      "threshold": 0.25
+    },
+    "direct": {
+      "status": "ready",
+      "edges": 9,
+      "threshold": 0.25
+    },
+    "shared_following": {
+      "status": "ready",
+      "edges": 6,
+      "threshold": 0.25,
+      "example": {
+        "source": "hoccommittees.parliament.uk",
+        "target": "houseofcommons.parliament.uk",
+        "shared": 2,
+        "left_size": 3,
+        "right_size": 2,
+        "score": 0.6666666666666666,
+        "snapshot": "bsky-cohort-20261212"
+      }
+    },
+    "shared_followers": {
+      "status": "ready",
+      "edges": 3,
+      "threshold": 0.25,
+      "example": {
+        "source": "houseofcommons.parliament.uk",
+        "target": "houseoflords.parliament.uk",
+        "shared": 2,
+        "left_size": 3,
+        "right_size": 3,
+        "score": 0.5,
+        "snapshot": "bsky-cohort-20261212"
+      }
+    }
+  },
+  "experimental_pairs": 0,
+  "representative_group": {
+    "kind": "claim_group",
+    "label": "Courts and Tribunals Bill · House of Lords · scheduled · agenda listing",
+    "posts": 2,
+    "representative": "bluesky:at://did:plc:iczpn46pirnk47dplurl6tza/app.bsky.feed.post/3n3lw3cpi4m2a",
+    "source_url": "https://bsky.app/profile/houseoflords.parliament.uk/post/3n3lw3cpi4m2a"
+  },
+  "narrative": {
+    "groups": 6,
+    "predicted_claims": 36,
+    "review_mode": "stance"
+  },
+  "nonperfect_post_pairs": {
+    "method": "jaccard",
+    "floor": 70,
+    "window_seconds": 604800,
+    "account_pairs": 2,
+    "witness": [
+      "bluesky:at://did:plc:e2smljamzhi57im7pnrf6hmi/app.bsky.feed.post/3n3matbajpf2m",
+      "mastodon:https://mastodon.me.uk/users/commonslibrary/statuses/117711061796332048"
+    ],
+    "source_urls": [
+      "https://bsky.app/profile/commonslibrary.bsky.social/post/3n3matbajpf2m",
+      "https://mastodon.me.uk/@commonslibrary/117711061796332048"
+    ],
+    "score": 71.42857142857143
+  },
+  "semantic": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "minimum": 80,
+    "score": 98.2756180454765,
+    "witnesses": [
+      "bluesky:at://did:plc:e2smljamzhi57im7pnrf6hmi/app.bsky.feed.post/3n3lyytmflr2j",
+      "mastodon:https://mastodon.me.uk/users/commonslibrary/statuses/117710473859348310"
+    ]
+  },
+  "fixed_comparisons": {
+    "content": {
+      "observed": 1,
+      "shuffles": 19
+    },
+    "legacy": {
+      "observed": 1,
+      "shuffles": 19
+    }
+  },
+  "guided_tour": {
+    "chambers": [
+      "houseofcommons.parliament.uk",
+      "houseoflords.parliament.uk"
+    ],
+    "chamber_posts": [
+      63,
+      13
+    ],
+    "performed_reposts": 2,
+    "experimental_relations": {
+      "insufficient_context": 6
+    },
+    "agenda": [
+      {
+        "id": "bluesky:at://did:plc:iczpn46pirnk47dplurl6tza/app.bsky.feed.post/3n3lw3cpi4m2a",
+        "source_url": "https://bsky.app/profile/houseoflords.parliament.uk/post/3n3lw3cpi4m2a"
+      },
+      {
+        "id": "bluesky:at://did:plc:iczpn46pirnk47dplurl6tza/app.bsky.feed.post/3n433gkjodw2h",
+        "source_url": "https://bsky.app/profile/houseoflords.parliament.uk/post/3n433gkjodw2h"
+      }
+    ],
+    "frames": {
+      "post": {
+        "id": "bluesky:at://did:plc:wkyketljz75n3htmrf6czsmq/app.bsky.feed.post/3n3p3gdea3k2f",
+        "source_url": "https://bsky.app/profile/hoccommittees.parliament.uk/post/3n3p3gdea3k2f"
+      },
+      "labels": [
+        "problem",
+        "cause",
+        "remedy"
+      ]
+    },
+    "candidate_narrative": [
+      {
+        "id": "bluesky:at://did:plc:wkyketljz75n3htmrf6czsmq/app.bsky.feed.post/3n3mcho57zs2y",
+        "source_url": "https://bsky.app/profile/hoccommittees.parliament.uk/post/3n3mcho57zs2y"
+      },
+      {
+        "id": "bluesky:at://did:plc:wkyketljz75n3htmrf6czsmq/app.bsky.feed.post/3n3ohkm3pw62l",
+        "source_url": "https://bsky.app/profile/hoccommittees.parliament.uk/post/3n3ohkm3pw62l"
+      }
+    ],
+    "shared_briefing": [
+      {
+        "id": "bluesky:at://did:plc:e2smljamzhi57im7pnrf6hmi/app.bsky.feed.post/3n3mja2mx4d2k",
+        "source_url": "https://bsky.app/profile/commonslibrary.bsky.social/post/3n3mja2mx4d2k"
+      },
+      {
+        "id": "mastodon:https://mastodon.me.uk/users/commonslibrary/statuses/117711652647698722",
+        "source_url": "https://mastodon.me.uk/@commonslibrary/117711652647698722"
+      }
+    ],
+    "shared_destination": "https://commonslibrary.parliament.uk/research-briefings/cbp-12329/",
+    "linked_repost_source": {
+      "id": "bluesky:at://did:plc:us655ytwdg3kp5yg5b4cqfk4/app.bsky.feed.repost/3n3oog32ho22y",
+      "source_url": "https://scalycap.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Aus655ytwdg3kp5yg5b4cqfk4&collection=app.bsky.feed.repost&rkey=3n3oog32ho22y"
+    },
+    "gap_seconds": 6.951,
+    "graded_matches": 49,
+    "mobile_viewport": 390,
+    "source_id_widths": [
+      [
+        322,
+        322
+      ],
+      [
+        322,
+        322
+      ]
+    ]
+  },
+  "errors": [],
+  "automatic_http_requests": []
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "browser": "Chromium 158.0.8127.109",
+  "checks": [
+    "Civic post explorer retains eight Jaccard account pairs at 70 ≤ score < 100 with one matching event.",
+    "History selection, namespace separation, pagination, UTC day boundaries, chronology, out-of-period context, boundary nodes, raw observation sources and measurement cutoff.",
+    "Account review, bookmark, local reload, period binding, idempotent restore, conflict and stale-run refusal.",
+    "Shared profile/comparison evidence, 1 versus 7 transitions with equal counts, unequal period comparison, cutoff accounting and reconciled repost evidence.",
+    "Source navigation to v0.5 review, corrected stance propagation and reversible predicted-versus-reviewed basis.",
+    "All behavioral and relationship layers, like-object overlap, P/Q timing boundary at 120 seconds, scope-preserving search, graph navigation and A/B directional overlap witnesses.",
+    "Pair comparison memberships and snapshot overlap, measured counts, and raw source records for both compared accounts and every layer witness.",
+    "Experimental assessed pairs, quoted-source abstention, changed position, differing conditions/times, full evidence, portable decisions, corrected-label recomputation, archived decisions and disabled state.",
+    "Desktop and mobile layout, posts-only account comparison and sharing, absent relationship snapshots and export-disabled experimental mode."
+  ],
+  "errors": [],
+  "automatic_http_requests": []
+}

@@ -104,6 +104,26 @@ class TemporalAndEventTests(unittest.TestCase):
         self.assertEqual(narrower[0]['evidence'][0]['post_b'],'b2')
         self.assertEqual(narrower,relationship_pairs(content_evidence(rows,'normalized',100,20,start=BASE+timedelta(seconds=99))['evidence'],1,100,20))
 
+    def test_similarity_range_selects_eligible_witnesses_before_matching(self):
+        perfect=event('source','copy',100)
+        near=event('source','variant',99.99999)
+        boundary=event('other','summary',75)
+        source=[perfect,near,boundary]
+        def witnesses(upper, include_upper=True):
+            result=relationship_pairs(source,1,75,max_similarity=upper,include_maximum=include_upper)
+            return set(e['post_b'] for edge in result for e in edge['evidence'])
+        self.assertEqual(witnesses(100),{'copy','summary'})
+        self.assertEqual(witnesses(100,False),{'variant','summary'})
+        self.assertEqual(witnesses(99.99999),{'variant','summary'})
+        self.assertEqual(witnesses(99.99999,False),{'summary'})
+        self.assertEqual(witnesses(75),{'summary'})
+        self.assertEqual(witnesses(75,False),set())
+        for invalid in (74,101,float('nan'),True):
+            with self.subTest(upper=invalid), self.assertRaises(ValueError):
+                witnesses(invalid)
+        with self.assertRaises(ValueError):
+            witnesses(100,'false')
+
     def test_reposts_and_one_to_many_do_not_inflate(self):
         rows=[post(f'a{i}','A',i,'The same announcement') for i in range(10)]+[post(f'b{i}','B',i,'The same announcement') for i in range(10)]
         ev=content_evidence(rows,'jaccard',70)['evidence']
@@ -209,7 +229,7 @@ class EvaluationAndExportTests(unittest.TestCase):
     def test_export_scope_and_safety(self):
         posts,_=make_content_demo()
         payload=build_payload(posts,repeats=1,minimum_similarity=0)
-        self.assertEqual(payload['schema_version'],3)
+        self.assertEqual(payload['schema_version'],4)
         self.assertEqual(payload['scope']['minimum_similarity'],0)
         self.assertEqual(payload['scope']['max_window_seconds'],90*86400)
         self.assertNotIn('ground_truth',payload)
@@ -233,6 +253,12 @@ class EvaluationAndExportTests(unittest.TestCase):
             start=BASE+timedelta(days=50)
             cases.append([ev,1,70,14*86400,start.timestamp(),None])
             expected.append(relationship_pairs(ev,1,70,14*86400,start=start))
+        # A near-perfect raw score may round to 100 in the readout. The upper
+        # bound should select by the original score in both implementations.
+        ev=[event('source','copy',100),event('source','variant',99.99999)]
+        for upper,inclusive in ((100,True),(100,False),(99.99999,True),(99.99999,False)):
+            cases.append([ev,1,70,60,None,None,upper,inclusive])
+            expected.append(relationship_pairs(ev,1,70,60,max_similarity=upper,include_maximum=inclusive))
         script="const fs=require('fs'),o=require('./influence_observatory/relationships.js'); process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(c=>o.relationships(...c))));"
         proc=subprocess.run(['node','-e',script],input=json.dumps(cases),capture_output=True,text=True,cwd=ROOT,check=True)
         self.assertEqual(json.loads(proc.stdout),expected)

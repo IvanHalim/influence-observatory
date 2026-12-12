@@ -6,7 +6,7 @@
     "explanation_cells": 35,
     "svg_outputs": 5,
     "schema_validation": "passed",
-    "python_version": "3.12.14",
+    "python_version": "3.12.16",
     "execution": "Fresh process with Jupyter InProcessKernelManager; execute_request/IOPub messages; no socket transport"
   },
   {
@@ -16,7 +16,7 @@
     "explanation_cells": 35,
     "svg_outputs": 5,
     "schema_validation": "passed",
-    "python_version": "3.12.14",
+    "python_version": "3.12.16",
     "execution": "Fresh process with Jupyter InProcessKernelManager; execute_request/IOPub messages; no socket transport"
   }
 ]

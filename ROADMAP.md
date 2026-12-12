@@ -1,36 +1,28 @@
-# Roadmap after v0.3
+# Roadmap after v0.6
 
-Version 0.3 delivers content similarity and temporal evidence investigation. Similarity,
-time proximity and descriptive unusualness remain separate from attribution.
+## Delivered in v0.4
+Real-world CSV/JSONL integration, provenance and quality reporting, an offline
+attributed case study, a reproducible notebook, and a paginated review workflow.
+Original algorithms and the two major audit fixes are preserved.
 
-## 1. Real-data validation
+## Delivered in v0.5
 
-Choose one documented, consent-compatible research export and one falsifiable question.
-Record collection coverage, missingness, language, timezone and sampling. Have reviewers
-annotate relatedness and independent events separately from any intent hypothesis.
-Include shared-news, syndication, quotations, opposing views, high-volume publishers
-and legitimate organizers. Split evaluation by event/time and report disagreement.
+A local English civic-proposal baseline with explicit speaker, target, stance and frame evidence, recurring claim and narrative groups, fixed-scope prioritization, reviewer history and offline comparison. The external probe and blind annotation instructions document where independent assessment is still needed.
 
-## 2. Better event definitions and scale
+## Delivered in v0.6
 
-Compare the current distinct-content maximum matching with documented time-bounded
-event definitions. Measure repost inflation and collapsed recurring announcements.
-Profile dense corpora before adding incremental processing or approximate retrieval.
-Any approximate semantic candidate index must report measured recall and missingness;
-never quietly describe approximate results as complete evidence.
+Imported account histories, sequence-preserving profiles and comparisons, engagement measurement accounting, independent behavioral groupings, dated follow and overlap exploration, and experimental contextual review of statement pairs.
 
-## 3. Future research modules — explicitly outside v0.3
+## Planned research boundaries
 
-| Area | Evidence needed before implementation |
-| --- | --- |
-| Advanced narrative extraction | Annotated narratives and evidence-linked evaluation |
-| Stance detection | Negation, quotation, irony and multilingual challenge sets |
-| Worldview mapping | Validated constructs, uncertainty and ethical review |
-| Bayesian coordination inference | Defensible priors, likelihoods and calibration data |
-| Advanced causal inference | Identifiable estimands and appropriate research designs |
-| Cross-platform collection | Documented access, coverage, consent and identity uncertainty |
+- **v0.7** will study narrative flow between communities, community lineage across dated snapshots, longitudinal network dynamics and stronger statistical reference models.
+- **v0.8 or later** may study expressed worldview mapping and independently evaluated Bayesian behavioral models.
 
-Optional summaries should cite source post IDs and be evaluated for unsupported claims.
-Deployment, live connectors and a larger software stack should follow a demonstrated
-research workflow, not precede it. No graph score automatically establishes motive,
-affiliation, factual truth or effects on beliefs.
+## Later research and scaling
+- Complete temporal samples and matched ordinary-news comparison data.
+- Human review utility evaluation with prespecified controls.
+- Multi-link extraction with explicit array parsing and provenance.
+- Optional multilingual semantics, validated in the intended domain.
+- Indexed storage and server-side queries for corpora too large for offline HTML.
+- Deployment, live collection, cross-platform identity resolution and causal influence
+  measurement require separate scope; none is silently implied by the current graphs.

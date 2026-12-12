@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "engine": "Chromium 158.0.8127.109 via Playwright",
+  "checks": [
+    "Fictional scope, full predicted group timeline, chronological evidence links and separate reviewer label.",
+    "Original support, counter-quotation, opposing reported speakers, budget, sarcasm, paraphrase, bare share and multiple targets remain inspectable.",
+    "Two different posts in one topic show frame functions alongside supporting passages.",
+    "Default order, four baseline orders, date/stance/search projections, weight validation and custom coverage-only parity.",
+    "Accept/reject/correct, target and speaker-role edits, post assignment, deferred status, bookmark, inert notes and full-run export across filters.",
+    "Reload persistence, portable disjoint merge, idempotent retry, schema/run/dataset/format/subject checks and atomic conflict refusal.",
+    "Legacy schema-v1 export and restore: a declined conflict preserves all entries, an accepted conflict preserves unrelated notes, and narrative history stays separate.",
+    "Desktop and mobile Chromium layout and responsive comparison controls.",
+    "Production import, pagination, unsupported language, missing-date exclusion and manual Unicode/CRLF evidence with hostile source text.",
+    "Malformed prediction spans surface an explicit error; zero JavaScript exceptions or automatic HTTP requests."
+  ],
+  "javascript_errors": [],
+  "automatic_http_requests": []
+}

@@ -1,0 +1,91 @@
+<style>
+#narrativeDesk{margin:20px 0;scroll-margin-top:12px;overflow-wrap:anywhere}
+#narrativeDesk .nd-wrap{padding:18px 22px}
+#narrativeDesk h2{font-size:23px}
+#narrativeDesk h3{margin:0 0 8px;font-size:17px}
+#narrativeDesk h4{margin:12px 0 5px;font-size:14px}
+#narrativeDesk summary{cursor:pointer;color:var(--teal);font-weight:600}
+#narrativeDesk pre{white-space:pre-wrap;max-height:280px;overflow:auto;font:12px/1.5 var(--mono)}
+#narrativeDesk .nd-meta{font-size:12px;color:var(--muted);margin:5px 0 12px}
+#narrativeDesk .nd-tabs,#narrativeDesk .nd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#narrativeDesk .nd-tabs{background:#f4f7f1;padding:12px 22px;border-block:1px solid var(--line)}
+#narrativeDesk button[aria-pressed=true]{background:var(--ink);color:white}
+#narrativeDesk label{display:block;font-size:12px;font-weight:600}
+#narrativeDesk select,#narrativeDesk input:not([type=checkbox]),#narrativeDesk textarea{display:block;width:100%;font-family:inherit;font-size:14px;line-height:1.4;color:var(--ink);margin:4px 0 8px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:white}
+#narrativeDesk textarea{font:inherit;min-height:64px}
+#narrativeDesk .nd-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:5px 12px;margin-top:9px}
+#narrativeDesk .nd-grid{display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.65fr);gap:24px}
+#narrativeDesk .nd-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#narrativeDesk .nd-block{border:1px solid var(--line);border-radius:8px;padding:13px;margin:10px 0;min-width:0}
+#narrativeDesk .nd-evidence{border-left:3px solid var(--teal);padding:7px 12px;background:#f1f6f1;white-space:pre-wrap;margin:7px 0}
+#narrativeDesk .nd-chips{display:flex;gap:7px;flex-wrap:wrap}
+#narrativeDesk .nd-chips span{border:1px solid var(--line);border-radius:5px;padding:4px 7px;font:11px/1.5 var(--mono)}
+#narrativeDesk .nd-row{display:block;width:100%;text-align:left;margin:6px 0;font-size:13px}
+#narrativeDesk .nd-row span{display:block;font-size:11px;font-weight:500;margin-top:3px}
+#narrativeDesk .nd-overrides{color:#764914;border-left:3px solid #bc9046;padding-left:9px}
+#narrativeDesk .nd-list{max-height:480px;overflow:auto}
+#narrativeDesk .nd-panel{border-top:1px solid var(--line)}
+#narrativeDesk #ndMessage{color:var(--teal);margin:8px 0;min-height:1.5em}
+#narrativeDesk #ndMessage[data-error=true]{color:#9d302c}
+@media(max-width:760px){#narrativeDesk .nd-wrap,#narrativeDesk .nd-tabs{padding:14px}#narrativeDesk .nd-grid,#narrativeDesk .nd-pair{grid-template-columns:minmax(0,1fr)}#narrativeDesk .nd-list{max-height:265px}}
+</style>
+<section id="narrativeDesk" class="card" hidden aria-label="Narrative intelligence and review">
+  <div class="nd-wrap">
+    <h2>Narrative intelligence</h2>
+    <p id="ndScope"></p>
+    <details><summary>Analysis scope and provenance</summary><pre id="ndProvenance"></pre></details>
+  </div>
+  <div id="ndContent">
+    <div class="nd-tabs" aria-label="Narrative workspace views">
+      <button id="ndOverviewTab" aria-pressed="true">Claims and narratives</button>
+      <button id="ndReviewTab" aria-pressed="false">Review queue</button>
+      <button id="ndCompareTab" aria-pressed="false">Compare framing</button>
+    </div>
+    <div class="nd-wrap">
+      <details id="ndFilters"><summary>Filter evidence</summary>
+        <div class="nd-controls" id="ndFilterFields"></div>
+        <button id="ndClear">Clear filters</button>
+      </details>
+      <p id="ndCount" class="nd-meta"></p>
+      <div id="ndOverview">
+        <div id="ndGroupList" class="nd-list"></div>
+        <article id="ndGroupDetail"></article>
+      </div>
+      <div id="ndReview" hidden>
+        <div class="nd-controls">
+          <label>Queue order<select id="ndOrder">
+            <option value="priority">Review priority</option><option value="chronological">Chronological, dated posts</option>
+            <option value="coverage">Coverage-oriented</option><option value="random">Seeded random</option><option value="legacy">Legacy breadth</option>
+          </select></label>
+          <label>Review status<select id="ndReviewFilter"><option value="">All statuses</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="deferred">Deferred</option><option value="bookmarked">Bookmarked</option></select></label>
+        </div>
+        <details><summary>Review priority weights and normalization</summary>
+          <p class="nd-meta">Priority is the weighted mean of components on a 0–1 scale. The queue takes one post per content family before its next member. Weights apply to the entire run. Filters select from that ordering.</p>
+          <div class="nd-controls" id="ndWeights"></div>
+          <button id="ndApplyWeights">Apply weights</button>
+        </details>
+        <p id="ndQueueCount" class="nd-meta"></p>
+        <div class="nd-grid">
+          <div><div id="ndQueueList"></div><div class="nd-actions"><button id="ndPrev">Previous page</button><button id="ndNext">Next page</button></div></div>
+          <article id="ndPostDetail"></article>
+        </div>
+      </div>
+      <div id="ndCompare" hidden>
+        <h3>Compare framing within a topic</h3>
+        <label>Shared topic<select id="ndCompareTopic"></select></label>
+        <p id="ndCompareCount" class="nd-meta"></p>
+        <div class="nd-pair">
+          <div><label>First post<select id="ndLeft"></select></label><article id="ndLeftEvidence"></article></div>
+          <div><label>Second post<select id="ndRight"></select></label><article id="ndRightEvidence"></article></div>
+        </div>
+      </div>
+    </div>
+    <div class="nd-wrap nd-panel">
+      <h3>Review files</h3>
+      <p id="ndProgress" class="nd-meta"></p>
+      <div class="nd-actions"><button id="ndExportReview">Export review history</button><button id="ndExportEvidence">Export full analysis and review</button><label>Restore review history<input id="ndRestore" type="file" accept=".json,application/json"></label></div>
+      <p class="nd-meta">Portable files contain source or reviewer data. Restoring merges compatible histories from this dataset and analysis run. Both exports cover the full run across filters and pages.</p>
+    </div>
+  </div>
+  <div class="nd-wrap" role="status" aria-live="polite" id="ndMessage"></div>
+</section>

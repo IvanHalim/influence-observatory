@@ -1,0 +1,268 @@
+{
+  "capture": "Public HTTP responses. Network calls were read-only. SHA-256 values refer to the exact returned response bodies; full responses were discarded from this release to omit unrelated accounts and media.",
+  "receipts": [
+    {
+      "key": "did_commonslibrary.bsky.social",
+      "source_url": "https://plc.directory/did:plc:e2smljamzhi57im7pnrf6hmi",
+      "http_date_utc": "2026-12-12T02:07:47Z",
+      "response_body_sha256": "343051146cf0d43fec9535885358c1cfe57dc52c2614e6a06d142c05159ecfda"
+    },
+    {
+      "key": "did_hoccommittees.parliament.uk",
+      "source_url": "https://plc.directory/did:plc:wkyketljz75n3htmrf6czsmq",
+      "http_date_utc": "2026-12-12T02:07:43Z",
+      "response_body_sha256": "56fb869792981b674a346c86df21e0085b934619a615e61ba9516da0b925d24f"
+    },
+    {
+      "key": "did_houseofcommons.parliament.uk",
+      "source_url": "https://plc.directory/did:plc:drahi7mf5vqxcmuablg6azub",
+      "http_date_utc": "2026-12-12T02:07:43Z",
+      "response_body_sha256": "7442d4eefaa594a0068c8a3c40a6570546e1a1b8741c67e76a8e1fe21902e74f"
+    },
+    {
+      "key": "did_houseoflords.parliament.uk",
+      "source_url": "https://plc.directory/did:plc:iczpn46pirnk47dplurl6tza",
+      "http_date_utc": "2026-12-12T02:07:43Z",
+      "response_body_sha256": "c81764480e6939c1b55cd08b7ff76c60e625c69f3387a3c1bb049c4d08a4f326"
+    },
+    {
+      "key": "did_ukparliament.parliament.uk",
+      "source_url": "https://plc.directory/did:plc:us655ytwdg3kp5yg5b4cqfk4",
+      "http_date_utc": "2026-12-12T02:07:43Z",
+      "response_body_sha256": "7915df758cceae0a3facf1817a92fadef3f0929e25355a3c0f197f2dde927b8a"
+    },
+    {
+      "key": "feed_commonslibrary.bsky.social",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=commonslibrary.bsky.social&limit=100",
+      "http_date_utc": "2026-12-12T02:07:48Z",
+      "response_body_sha256": "d7a5dcae086a5686e6cc232ecedab0ec1942ccd62e1f4745e63228dde58b4bcf",
+      "response_count": 100,
+      "cursor_returned": true
+    },
+    {
+      "key": "feed_hoccommittees.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=hoccommittees.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "1d3d23793860e425846a8a35146b3f969193309dfe90888dc7b7e93e2c7c18ce",
+      "response_count": 100,
+      "cursor_returned": true
+    },
+    {
+      "key": "feed_houseofcommons.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=houseofcommons.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "3a79f89d185364dc8d854767237d8bcc9a7fc87a4da583d3df76dbfe9cb806c4",
+      "response_count": 100,
+      "cursor_returned": true
+    },
+    {
+      "key": "feed_houseoflords.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=houseoflords.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "f0cba5ca1808cbfee628294da4dc14811fd7804b98dfae8aec78be1168114267",
+      "response_count": 100,
+      "cursor_returned": true
+    },
+    {
+      "key": "feed_ukparliament.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=ukparliament.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "7f23b75b2e4c96ddee5235db328eb06815922125825328d27794683e5dbebfb3",
+      "response_count": 100,
+      "cursor_returned": true
+    },
+    {
+      "key": "follows_commonslibrary.bsky.social",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=commonslibrary.bsky.social&limit=100",
+      "http_date_utc": "2026-12-12T02:07:48Z",
+      "response_body_sha256": "bb51ab62831e1d911e60d8bf46d13be0f6b7d1ce3880fa49f9b085804acab741",
+      "response_count": 17,
+      "cursor_returned": false
+    },
+    {
+      "key": "follows_hoccommittees.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=hoccommittees.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "cd47315987796be07885a373464986f7e649ddd4d1068b7a2a34d047edd8bff6",
+      "response_count": 4,
+      "cursor_returned": false
+    },
+    {
+      "key": "follows_houseofcommons.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=houseofcommons.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "8c7fb0272d89667054ba7837858af1dbc920eea0c34dd4c20ce5539efbf9cf87",
+      "response_count": 3,
+      "cursor_returned": false
+    },
+    {
+      "key": "follows_houseoflords.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=houseoflords.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "f0b64b9cc6a2848be0e2906336ee710af3fd2968196150da2faddc836816adbb",
+      "response_count": 9,
+      "cursor_returned": false
+    },
+    {
+      "key": "follows_ukparliament.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=ukparliament.parliament.uk&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "7930367acdad4879fae1cbdefd4812291eeac5fabe37876100710f7120b7bfac",
+      "response_count": 3,
+      "cursor_returned": false
+    },
+    {
+      "key": "like_commonslibrary.bsky.social",
+      "source_url": "https://oyster.us-east.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Ae2smljamzhi57im7pnrf6hmi&collection=app.bsky.feed.like&limit=100",
+      "http_date_utc": "2026-12-12T02:07:48Z",
+      "response_body_sha256": "1b8b4c0b6f6ad1d32565952720bc004eeb1f188f62045e4d5525ae2af8c78432",
+      "response_count": 0,
+      "cursor_returned": false
+    },
+    {
+      "key": "like_hoccommittees.parliament.uk",
+      "source_url": "https://stropharia.us-west.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Awkyketljz75n3htmrf6czsmq&collection=app.bsky.feed.like&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "2afdc2a727036efc42f69eff5a5e61279a7d3ce39680b6c3de124253bf4176e8",
+      "response_count": 16,
+      "cursor_returned": true
+    },
+    {
+      "key": "like_houseofcommons.parliament.uk",
+      "source_url": "https://splitgill.us-east.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Adrahi7mf5vqxcmuablg6azub&collection=app.bsky.feed.like&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "e3f085e70b2a164663151c56ace50668ae155ac399101d52b77dad0f605f96ee",
+      "response_count": 2,
+      "cursor_returned": true
+    },
+    {
+      "key": "like_houseoflords.parliament.uk",
+      "source_url": "https://porcini.us-east.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Aiczpn46pirnk47dplurl6tza&collection=app.bsky.feed.like&limit=100",
+      "http_date_utc": "2026-12-12T02:07:45Z",
+      "response_body_sha256": "1b8b4c0b6f6ad1d32565952720bc004eeb1f188f62045e4d5525ae2af8c78432",
+      "response_count": 0,
+      "cursor_returned": false
+    },
+    {
+      "key": "like_ukparliament.parliament.uk",
+      "source_url": "https://scalycap.us-west.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Aus655ytwdg3kp5yg5b4cqfk4&collection=app.bsky.feed.like&limit=100",
+      "http_date_utc": "2026-12-12T02:07:44Z",
+      "response_body_sha256": "e9a3f9b2f0d936eeaa5cb41713be6b399431f90d170ab03c178f3ed5e9896cef",
+      "response_count": 2,
+      "cursor_returned": true
+    },
+    {
+      "key": "masto-feed",
+      "source_url": "https://mastodon.me.uk/api/v1/accounts/113584242658136066/statuses?limit=40&exclude_reblogs=true",
+      "http_date_utc": "2026-12-12T02:07:47Z",
+      "response_body_sha256": "c5ecdd70c60d6826bf16a10f6d9646fdee207478e77910cdd3a81a51e7f5b774",
+      "response_count": 40
+    },
+    {
+      "key": "masto-feed-2",
+      "source_url": "https://mastodon.me.uk/api/v1/accounts/113584242658136066/statuses?limit=40&exclude_reblogs=true&max_id=117729464178920702",
+      "http_date_utc": "2026-12-12T02:08:37Z",
+      "response_body_sha256": "7c052dcd503d1b3449c00e7de403cb39149542b9dfdb4af64e9bdc4359a951f7",
+      "response_count": 40
+    },
+    {
+      "key": "masto-profile",
+      "source_url": "https://mastodon.me.uk/api/v1/accounts/lookup?acct=commonslibrary",
+      "http_date_utc": "2026-12-12T02:07:46Z",
+      "response_body_sha256": "52d81b62e7a461a177b05841b3555d2bfe4e4c76d4b6a8b6bf79fcbbad30352a"
+    },
+    {
+      "key": "profile_commonslibrary.bsky.social",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=commonslibrary.bsky.social",
+      "http_date_utc": "2026-12-12T02:07:46Z",
+      "response_body_sha256": "f1766a68cf8be3e04f56b3c7e22279bc285525b6a0a9ff118964a2f8dc5e96c5"
+    },
+    {
+      "key": "profile_hoccommittees.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=hoccommittees.parliament.uk",
+      "http_date_utc": "2026-12-12T02:07:42Z",
+      "response_body_sha256": "f2a89842d9b45f947ef8688729ba82ad0af1d4e98abeebb845d26edcbc15208e"
+    },
+    {
+      "key": "profile_houseofcommons.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=houseofcommons.parliament.uk",
+      "http_date_utc": "2026-12-12T02:07:42Z",
+      "response_body_sha256": "8b2cc173f1d32526ed8d6514c0a70b13957d3c64dac222768f1d55a3c4341090"
+    },
+    {
+      "key": "profile_houseoflords.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=houseoflords.parliament.uk",
+      "http_date_utc": "2026-12-12T02:07:42Z",
+      "response_body_sha256": "2598b00f92eb78737ef4e75d8a4b9940255db25c69dac9e6dc2a01b8b82b8bac"
+    },
+    {
+      "key": "profile_ukparliament.parliament.uk",
+      "source_url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=ukparliament.parliament.uk",
+      "http_date_utc": "2026-12-12T02:07:42Z",
+      "response_body_sha256": "9e81da9387c644ebe895b73e418a4bb7e395e0e6b90b280c78af43bd803b50e2"
+    },
+    {
+      "key": "repost_commonslibrary.bsky.social",
+      "source_url": "https://oyster.us-east.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Ae2smljamzhi57im7pnrf6hmi&collection=app.bsky.feed.repost&limit=100",
+      "http_date_utc": "2026-12-12T02:07:49Z",
+      "response_body_sha256": "1b8b4c0b6f6ad1d32565952720bc004eeb1f188f62045e4d5525ae2af8c78432",
+      "response_count": 0,
+      "cursor_returned": false
+    },
+    {
+      "key": "repost_hoccommittees.parliament.uk",
+      "source_url": "https://stropharia.us-west.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Awkyketljz75n3htmrf6czsmq&collection=app.bsky.feed.repost&limit=100",
+      "http_date_utc": "2026-12-12T02:07:45Z",
+      "response_body_sha256": "1b8b4c0b6f6ad1d32565952720bc004eeb1f188f62045e4d5525ae2af8c78432",
+      "response_count": 0,
+      "cursor_returned": false
+    },
+    {
+      "key": "repost_houseofcommons.parliament.uk",
+      "source_url": "https://splitgill.us-east.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Adrahi7mf5vqxcmuablg6azub&collection=app.bsky.feed.repost&limit=100",
+      "http_date_utc": "2026-12-12T02:07:45Z",
+      "response_body_sha256": "b9912813159e14e7bdf4bc0d42589d3a30bc693b9235cdcdc0ff7b6c1909a7d5",
+      "response_count": 45,
+      "cursor_returned": true
+    },
+    {
+      "key": "repost_houseoflords.parliament.uk",
+      "source_url": "https://porcini.us-east.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Aiczpn46pirnk47dplurl6tza&collection=app.bsky.feed.repost&limit=100",
+      "http_date_utc": "2026-12-12T02:07:45Z",
+      "response_body_sha256": "b1a7d7b45a8cacb55adecb9515ab49848f91dde19ff675222ae2c558333b95c4",
+      "response_count": 100,
+      "cursor_returned": true
+    },
+    {
+      "key": "repost_ukparliament.parliament.uk",
+      "source_url": "https://scalycap.us-west.host.bsky.network/xrpc/com.atproto.repo.listRecords?repo=did%3Aplc%3Aus655ytwdg3kp5yg5b4cqfk4&collection=app.bsky.feed.repost&limit=100",
+      "http_date_utc": "2026-12-12T02:07:45Z",
+      "response_body_sha256": "260ff8bf1eb6160f51cebed73901b0f4b729d92203d11b57f85b1b8dcde79cb9",
+      "response_count": 100,
+      "cursor_returned": true
+    }
+  ],
+  "curated_record_keys": {
+    "ukparliament.parliament.uk": [
+      "3n3u5ibvqgs2t",
+      "3n3u5icpve22t",
+      "3n46da2sqm223",
+      "3n46da3jeac23"
+    ],
+    "hoccommittees.parliament.uk": [
+      "3n3lzm7n2rc2m",
+      "3n3mcho57zs2y",
+      "3n3ohkm3pw62l",
+      "3n3oucxpoak23",
+      "3n3p3gdea3k2f",
+      "3n3tqmzsnxk2l",
+      "3n3txc567e22e",
+      "3n42xudnx6q2l",
+      "3n434hsch5c2s",
+      "3n43fcbbilr2u",
+      "3n43qkd2i4s2s",
+      "3n45sgibuvs2q",
+      "3n4a4cn56mq2a"
+    ]
+  }
+}

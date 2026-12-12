@@ -1,7 +1,28 @@
 include README.md CHANGELOG.md DATA_CARD.md ROADMAP.md IMPLEMENTATION_STATUS.md VALIDATION_REPORT.md MANIFEST.json
+include FIX_NOTES.md .gitignore .gitattributes
 include Build_Influence_Observatory_Step_by_Step.ipynb Influence_Observatory.html
 recursive-include influence_observatory *.html *.js
 recursive-include data *.csv *.json
 recursive-include benchmarks *.json
 recursive-include tests *.py
 recursive-include tools *.py
+
+include Real_World_Integration_and_Review.ipynb Real_World_Observatory.html
+include REAL_WORLD_DATA.md V04_VALIDATION_REPORT.md UPDATE_INSTRUCTIONS.md
+include package.json package-lock.json
+include data/real_world/honduras-bad-anonymized.jsonl data/real_world/honduras-good-anonymized.jsonl
+include data/real_world/UPSTREAM_README.txt
+recursive-include tools *.cjs
+
+include Narrative_Intelligence_and_Review.ipynb Narrative_Observatory.html
+include V05_VALIDATION_REPORT.md NARRATIVE_EVALUATION.md NARRATIVE_CODEBOOK.md
+include data/park_policy.jsonl data/narrative_blind_review.jsonl
+include data/target_probe/SOURCE.md data/target_probe/environment.jsonl
+
+include Account_Observatory.html Workspace_Guide.html Account_Histories_Communities_and_Review.ipynb
+include V06_CHECKPOINTS.md V06_VALIDATION_REPORT.md ACCOUNT_EVALUATION.md ACCOUNT_ANNOTATION.md OBSERVATION_SCHEMA.md
+include data/account_demo/posts.jsonl data/account_demo/observations.jsonl data/account_demo/blind_pairs.jsonl
+
+include UK_Parliament_Observatory.html UK_PARLIAMENT_CASE_STUDY.md
+include influence_observatory/parliament_readings.json
+recursive-include data/parliament_bluesky *.jsonl *.json *.md

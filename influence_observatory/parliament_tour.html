@@ -1,0 +1,34 @@
+<style>
+  #parliamentTour {margin:20px 0;padding:20px 22px}
+  #parliamentTour h2 {margin:0 0 6px}
+  #parliamentTour .tour-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:16px 0}
+  #parliamentTour h3 {font-size:16px;margin:0}
+  #parliamentTour p {margin:6px 0 10px;line-height:1.5}
+  #parliamentTour button {margin:0 4px 5px 0}
+  #parliamentTour small {display:block;color:var(--muted)}
+</style>
+<section class="card" id="parliamentTour" aria-labelledby="tourHeading">
+  <h2 id="tourHeading">Explore the Parliament records</h2>
+  <p id="tourSummary"></p>
+  <div class="tour-grid">
+    <div><h3>Compare the two chambers</h3>
+      <p>Read the Commons and Lords histories side by side. Open UK Parliament’s engagement record to see which posts it reposted and when the platform measured incoming engagement.</p>
+      <button type="button" id="tourChambers">Compare chamber histories</button>
+      <button type="button" id="tourReposts">Inspect Parliament’s engagement</button></div>
+    <div><h3>Read the claim in context</h3>
+      <p>Follow the Courts and Tribunals Bill across two Lords agendas. For framing and stance, inspect the curated readings of a call for accessible childcare and two notices about scrutiny of AI risks.</p>
+      <button type="button" id="tourAgenda">Read the two agenda notices</button>
+      <button type="button" id="tourFrames">Inspect problem and remedy</button>
+      <button type="button" id="tourNarrative">Compare the AI notices</button></div>
+    <div><h3>Trace a shared publication</h3>
+      <p>The two unofficial Commons Library feeds announced the European Partnership Bill briefing seconds apart. Compare the original posts, then try word overlap with perfect scores excluded.</p>
+      <button type="button" id="tourMirror">Inspect the shared briefing</button>
+      <button type="button" id="tourNear">Explore near matches</button></div>
+  </div>
+  <details><summary>How to interpret this sample</summary>
+    <p>The central Parliament and committee feeds are selections. The follow snapshot covers the five Bluesky accounts. Each post counter is a single reading. Seven committee and summit posts have curated interpretations, alongside the parliamentary notice rules.</p>
+    <p id="tourModel"></p>
+  </details>
+  <small>Tour buttons restore the relevant view’s dates and filters. Counts and follow lists were observed on 12 December 2026 UTC.
+    <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" target="_blank" rel="noopener noreferrer">Contains Parliamentary information licensed under the Open Parliament Licence v3.0.</a></small>
+</section>

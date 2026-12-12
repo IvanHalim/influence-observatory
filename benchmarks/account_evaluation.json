@@ -1,0 +1,2795 @@
+{
+  "protocol": "ACCOUNT_EVALUATION.md",
+  "algorithm_revision": "0.6.0/1",
+  "narrative": {
+    "schema_version": "narrative/1",
+    "run_id": "run-9b2a4beb696308e0af4e25b8debbf2dec7c5f1078544957fe2bd03fafa6724e7",
+    "backend": {
+      "name": "civic-patterns",
+      "revision": "0.5.0-r3",
+      "kind": "local deterministic heuristic",
+      "score_semantics": "categorical pattern match; no probability or numeric confidence"
+    },
+    "codebook_version": "civic-en/1"
+  },
+  "period": {
+    "start": "2026-05-01",
+    "end": "2026-05-08"
+  },
+  "source_run_id": "4a56cf1542302c7b2b7f05ab4de6d0ee250a98c4b370a19c19a1c2ff249e7b21",
+  "history": {
+    "source_rows": 73,
+    "retained_observations": 47,
+    "period_rows": 71,
+    "undated": 1,
+    "directory": 32,
+    "boundary_nodes": 7,
+    "june_records": 0,
+    "A_posts": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08"
+    ],
+    "A01_measurements_available_at_period_end": [
+      10,
+      15
+    ]
+  },
+  "profiles": {
+    "sequences": {
+      "A": {
+        "whole": "SSSSOOOO",
+        "first_four": "SSSS",
+        "last_four": "OOOO",
+        "adjacent_changes": 1,
+        "source_ids": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08"
+        ]
+      },
+      "B": {
+        "whole": "SOSOSOSO",
+        "first_four": "SOSO",
+        "last_four": "SOSO",
+        "adjacent_changes": 7,
+        "source_ids": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08"
+        ]
+      }
+    },
+    "common_topic_jaccard": 1,
+    "empty_source_jaccard": null,
+    "summary_rewording_preserved_comparison": true,
+    "reviewed_first_position": "unclear",
+    "changing_sources": {
+      "earlier": [
+        {
+          "label": "streets.example.org",
+          "count": 2,
+          "post_ids": [
+            "civic:S01",
+            "civic:S02"
+          ]
+        }
+      ],
+      "later": [
+        {
+          "label": "budget.example.org",
+          "count": 2,
+          "post_ids": [
+            "civic:S06",
+            "civic:S07"
+          ]
+        }
+      ]
+    },
+    "changing_topics": {
+      "earlier": [
+        {
+          "label": "Street use",
+          "count": 2,
+          "post_ids": [
+            "civic:S01",
+            "civic:S02"
+          ]
+        }
+      ],
+      "later": [
+        {
+          "label": "Parking policy",
+          "count": 2,
+          "post_ids": [
+            "civic:S06",
+            "civic:S07"
+          ]
+        }
+      ]
+    }
+  },
+  "engagement": {
+    "received_A01": [
+      {
+        "cutoff": "2026-05-02",
+        "value": 10,
+        "change_from_first": null,
+        "measured_at": "2026-05-02T20:00:00.000000Z",
+        "period_posts": 8,
+        "measured": 1,
+        "incoming_observations": 0
+      },
+      {
+        "cutoff": "2026-05-06",
+        "value": 15,
+        "change_from_first": 5,
+        "measured_at": "2026-05-06T20:00:00.000000Z",
+        "period_posts": 8,
+        "measured": 1,
+        "incoming_observations": 3
+      },
+      {
+        "cutoff": "2026-05-09",
+        "value": 12,
+        "change_from_first": 2,
+        "measured_at": "2026-05-09T20:00:00.000000Z",
+        "period_posts": 8,
+        "measured": 1,
+        "incoming_observations": 3
+      }
+    ],
+    "measured_B01": 0,
+    "deduplicated_F_repost": {
+      "namespace": "civic",
+      "actor_id": "F",
+      "action": "repost",
+      "object_id": "A01",
+      "target_author_id": "A",
+      "source_post_id": "F04",
+      "occurred_at": "2026-05-06T13:00:00.000000Z",
+      "post_ids": [
+        "civic:F04"
+      ],
+      "observation_ids": [
+        "repost-f"
+      ],
+      "observation_times": [
+        "2026-05-06T14:00:00.000000Z"
+      ],
+      "precisions": [
+        "second"
+      ],
+      "actor_key": "[\"civic\",\"F\"]",
+      "evidence_id": "[\"civic\",[\"civic:F04\"],[\"repost-f\"]]",
+      "reconciliation": "matched explicit source identity"
+    },
+    "Q_known_times": 1,
+    "Q_unknown_times": 1,
+    "A_follower_snapshots": [
+      {
+        "namespace": "civic",
+        "metric": "followers",
+        "definition": "visible-followers-v1",
+        "observed_at": "2026-05-06T20:00:00.000000Z",
+        "value": 47,
+        "status": "measured",
+        "observation_ids": [
+          "acct-6"
+        ],
+        "before_period": false,
+        "readings": [
+          {
+            "observed_at": "2026-05-02T20:00:00.000000Z",
+            "value": 50,
+            "status": "measured",
+            "observation_ids": [
+              "acct-2"
+            ],
+            "before_period": false
+          },
+          {
+            "observed_at": "2026-05-06T20:00:00.000000Z",
+            "value": 47,
+            "status": "measured",
+            "observation_ids": [
+              "acct-6"
+            ],
+            "before_period": false
+          }
+        ],
+        "first_at": "2026-05-02T20:00:00.000000Z",
+        "first_value": 50,
+        "change": -3,
+        "post_age_days": null,
+        "account_key": "[\"civic\",\"A\"]"
+      }
+    ]
+  },
+  "clusters": {
+    "runs": {
+      "content": {
+        "layer": "content",
+        "relation": "content",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 48,
+        "groups": 2,
+        "unassigned": 5,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 362,
+          "candidate_updates": 308,
+          "candidate_pairs": 105,
+          "witness_refs": 1245,
+          "eligible_accounts": 23,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 73,
+          "popular_features": [
+            {
+              "feature": "word · en · support",
+              "accounts": 10
+            },
+            {
+              "feature": "word · en · ferry",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · oppose",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · park",
+              "accounts": 9
+            },
+            {
+              "feature": "topic · Park access",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · closure",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "claim group · group-14baa9ace73dcd8615ec60d5",
+              "accounts": 5
+            }
+          ]
+        }
+      },
+      "sharing": {
+        "layer": "sharing",
+        "relation": "object",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 18,
+        "groups": 2,
+        "unassigned": 14,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 34,
+          "candidate_updates": 24,
+          "candidate_pairs": 18,
+          "witness_refs": 103,
+          "eligible_accounts": 12,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 10,
+          "popular_features": [
+            {
+              "feature": "URL · https://notice.example.org/new-timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/ferry",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/hearing",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/stacks",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://budget.example.org/fee",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/2",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/3",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/4",
+              "accounts": 1
+            }
+          ]
+        }
+      },
+      "domains": {
+        "layer": "sharing",
+        "relation": "domain",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 21,
+        "groups": 2,
+        "unassigned": 13,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 33,
+          "candidate_updates": 21,
+          "candidate_pairs": 21,
+          "witness_refs": 121,
+          "eligible_accounts": 11,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard of distinct observed domain features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 4,
+          "popular_features": [
+            {
+              "feature": "domain · notice.example.org",
+              "accounts": 6
+            },
+            {
+              "feature": "domain · news.example.org",
+              "accounts": 4
+            },
+            {
+              "feature": "domain · budget.example.org",
+              "accounts": 1
+            },
+            {
+              "feature": "domain · streets.example.org",
+              "accounts": 1
+            }
+          ]
+        }
+      },
+      "likes": {
+        "layer": "sharing",
+        "relation": "like_object",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 1,
+        "groups": 1,
+        "unassigned": 21,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 4,
+          "candidate_updates": 2,
+          "candidate_pairs": 1,
+          "witness_refs": 4,
+          "eligible_accounts": 2,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 1,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard of distinct observed like_object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 2,
+          "popular_features": [
+            {
+              "feature": "object · [\"civic\",\"A01\"]",
+              "accounts": 2
+            },
+            {
+              "feature": "object · [\"civic\",\"B01\"]",
+              "accounts": 2
+            }
+          ]
+        }
+      },
+      "timing": {
+        "layer": "timing",
+        "relation": "timing",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 1,
+        "groups": 1,
+        "unassigned": 21,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 34,
+          "candidate_updates": 52,
+          "candidate_pairs": 18,
+          "witness_refs": 6,
+          "eligible_accounts": 12,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+          "normalization": "Distinct witness objects / smaller account object count.",
+          "feature_count": 10,
+          "popular_features": [
+            {
+              "feature": "URL · https://notice.example.org/new-timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/ferry",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/hearing",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/stacks",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://budget.example.org/fee",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/2",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/3",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/4",
+              "accounts": 1
+            }
+          ]
+        }
+      },
+      "direct": {
+        "layer": "direct",
+        "relation": "direct",
+        "status": "ready",
+        "reason": null,
+        "population": 18,
+        "edges": 21,
+        "groups": 0,
+        "unassigned": 0,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 0,
+          "candidate_updates": 0,
+          "candidate_pairs": 0,
+          "witness_refs": 21,
+          "eligible_accounts": 18,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Each directed source -> target edge was observed at this snapshot.",
+          "normalization": "Unique directed endpoints; no similarity score."
+        }
+      },
+      "following": {
+        "layer": "shared_following",
+        "relation": "shared_following",
+        "status": "ready",
+        "reason": null,
+        "population": 18,
+        "edges": 3,
+        "groups": 1,
+        "unassigned": 15,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 5,
+          "candidate_updates": 3,
+          "candidate_pairs": 3,
+          "witness_refs": 6,
+          "eligible_accounts": 3,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Jaccard intersection / union of distinct observed neighbors in the named direction. Only same-snapshot, same-scope complete or partial declarations are compared.",
+          "normalization": "Unweighted Jaccard. Empty, unavailable and unknown lists receive no score.",
+          "feature_count": 3,
+          "popular_features": [
+            {
+              "feature": "[\"civic\",\"Y\"]",
+              "accounts": 3
+            },
+            {
+              "feature": "[\"civic\",\"X\"]",
+              "accounts": 1
+            },
+            {
+              "feature": "[\"civic\",\"Z\"]",
+              "accounts": 1
+            }
+          ]
+        }
+      },
+      "followers": {
+        "layer": "shared_followers",
+        "relation": "shared_followers",
+        "status": "ready",
+        "reason": null,
+        "population": 18,
+        "edges": 1,
+        "groups": 1,
+        "unassigned": 16,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 5,
+          "candidate_updates": 2,
+          "candidate_pairs": 1,
+          "witness_refs": 4,
+          "eligible_accounts": 2,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Jaccard intersection / union of distinct observed neighbors in the named direction. Only same-snapshot, same-scope complete or partial declarations are compared.",
+          "normalization": "Unweighted Jaccard. Empty, unavailable and unknown lists receive no score.",
+          "feature_count": 3,
+          "popular_features": [
+            {
+              "feature": "[\"civic\",\"M\"]",
+              "accounts": 2
+            },
+            {
+              "feature": "[\"civic\",\"N\"]",
+              "accounts": 2
+            },
+            {
+              "feature": "[\"civic\",\"V\"]",
+              "accounts": 1
+            }
+          ]
+        }
+      }
+    },
+    "snapshot_checks": [
+      {
+        "snapshot": "[\"civic\",\"may04\"]",
+        "status": "ready",
+        "AB_overlap": null
+      },
+      {
+        "snapshot": "[\"civic\",\"may08\"]",
+        "status": "unavailable",
+        "AB_overlap": null
+      },
+      {
+        "snapshot": "[\"civic\",\"may10\"]",
+        "status": "ready",
+        "AB_overlap": null
+      }
+    ],
+    "posts_only_history_and_comparison_match": true,
+    "planted": {
+      "topical_opposites": {
+        "source": "[\"civic\",\"A\"]",
+        "target": "[\"civic\",\"B\"]",
+        "score": 1,
+        "directed": false,
+        "left_size": 7,
+        "right_size": 7,
+        "evidence": [
+          {
+            "feature": "claim group · group-14baa9ace73dcd8615ec60d5",
+            "weight": 4.772588722239782,
+            "accounts_with_feature": 5,
+            "left_count": 4,
+            "right_count": 4,
+            "post_ids": [
+              "civic:A05",
+              "civic:A06",
+              "civic:A07",
+              "civic:A08",
+              "civic:B02",
+              "civic:B04",
+              "civic:B06",
+              "civic:B08"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "claim group · group-3d412b125a2e4eaf13fda229",
+            "weight": 5.58351893845611,
+            "accounts_with_feature": 3,
+            "left_count": 4,
+            "right_count": 4,
+            "post_ids": [
+              "civic:A01",
+              "civic:A02",
+              "civic:A03",
+              "civic:A04",
+              "civic:B01",
+              "civic:B03",
+              "civic:B05",
+              "civic:B07"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "topic · Park access",
+            "weight": 7.923317012046905,
+            "accounts_with_feature": 8,
+            "left_count": 8,
+            "right_count": 8,
+            "post_ids": [
+              "civic:A01",
+              "civic:A02",
+              "civic:A03",
+              "civic:A04",
+              "civic:A05",
+              "civic:A06",
+              "civic:A07",
+              "civic:A08",
+              "civic:B01",
+              "civic:B02",
+              "civic:B03",
+              "civic:B04",
+              "civic:B05",
+              "civic:B06",
+              "civic:B07",
+              "civic:B08"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "word · en · closure",
+            "weight": 1.9808292530117262,
+            "accounts_with_feature": 8,
+            "left_count": 8,
+            "right_count": 8,
+            "post_ids": [
+              "civic:A01",
+              "civic:A02",
+              "civic:A03",
+              "civic:A04",
+              "civic:A05",
+              "civic:A06",
+              "civic:A07",
+              "civic:A08",
+              "civic:B01",
+              "civic:B02",
+              "civic:B03",
+              "civic:B04",
+              "civic:B05",
+              "civic:B06",
+              "civic:B07",
+              "civic:B08"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "word · en · oppose",
+            "weight": 1.8754687373538999,
+            "accounts_with_feature": 9,
+            "left_count": 4,
+            "right_count": 4,
+            "post_ids": [
+              "civic:A05",
+              "civic:A06",
+              "civic:A07",
+              "civic:A08",
+              "civic:B02",
+              "civic:B04",
+              "civic:B06",
+              "civic:B08"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "word · en · park",
+            "weight": 1.8754687373538999,
+            "accounts_with_feature": 9,
+            "left_count": 8,
+            "right_count": 8,
+            "post_ids": [
+              "civic:A01",
+              "civic:A02",
+              "civic:A03",
+              "civic:A04",
+              "civic:A05",
+              "civic:A06",
+              "civic:A07",
+              "civic:A08",
+              "civic:B01",
+              "civic:B02",
+              "civic:B03",
+              "civic:B04",
+              "civic:B05",
+              "civic:B06",
+              "civic:B07",
+              "civic:B08"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "word · en · support",
+            "weight": 1.780158557549575,
+            "accounts_with_feature": 10,
+            "left_count": 4,
+            "right_count": 4,
+            "post_ids": [
+              "civic:A01",
+              "civic:A02",
+              "civic:A03",
+              "civic:A04",
+              "civic:B01",
+              "civic:B03",
+              "civic:B05",
+              "civic:B07"
+            ],
+            "observation_ids": []
+          }
+        ]
+      },
+      "PQ_timing": {
+        "source": "[\"civic\",\"P\"]",
+        "target": "[\"civic\",\"Q\"]",
+        "score": 1,
+        "directed": false,
+        "left_size": 3,
+        "right_size": 3,
+        "evidence": [
+          {
+            "feature": "URL · https://news.example.org/notices/ferry",
+            "gap_us": 120000000,
+            "gap_seconds": 120,
+            "left_at": "2026-05-04T09:00:00.000000Z",
+            "right_at": "2026-05-04T09:02:00.000000Z",
+            "left_post_ids": [
+              "civic:P04"
+            ],
+            "right_post_ids": [
+              "civic:Q04"
+            ],
+            "post_ids": [
+              "civic:P04",
+              "civic:Q04"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "URL · https://news.example.org/notices/hearing",
+            "gap_us": 120000000,
+            "gap_seconds": 120,
+            "left_at": "2026-05-03T09:00:00.000000Z",
+            "right_at": "2026-05-03T09:02:00.000000Z",
+            "left_post_ids": [
+              "civic:P03"
+            ],
+            "right_post_ids": [
+              "civic:Q03"
+            ],
+            "post_ids": [
+              "civic:P03",
+              "civic:Q03"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "URL · https://news.example.org/notices/stacks",
+            "gap_us": 120000000,
+            "gap_seconds": 120,
+            "left_at": "2026-05-02T09:00:00.000000Z",
+            "right_at": "2026-05-02T09:02:00.000000Z",
+            "left_post_ids": [
+              "civic:P02"
+            ],
+            "right_post_ids": [
+              "civic:Q02"
+            ],
+            "post_ids": [
+              "civic:P02",
+              "civic:Q02"
+            ],
+            "observation_ids": []
+          }
+        ],
+        "event_count": 3
+      },
+      "PQ_like_objects": {
+        "source": "[\"civic\",\"P\"]",
+        "target": "[\"civic\",\"Q\"]",
+        "score": 1,
+        "directed": false,
+        "left_size": 2,
+        "right_size": 2,
+        "evidence": [
+          {
+            "feature": "object · [\"civic\",\"A01\"]",
+            "weight": 1,
+            "accounts_with_feature": 2,
+            "left_count": 1,
+            "right_count": 1,
+            "post_ids": [],
+            "observation_ids": [
+              "like-P",
+              "like-Q"
+            ]
+          },
+          {
+            "feature": "object · [\"civic\",\"B01\"]",
+            "weight": 1,
+            "accounts_with_feature": 2,
+            "left_count": 1,
+            "right_count": 1,
+            "post_ids": [],
+            "observation_ids": [
+              "like-b-P",
+              "like-b-Q"
+            ]
+          }
+        ]
+      },
+      "outgoing_AB": {
+        "source": "[\"civic\",\"A\"]",
+        "target": "[\"civic\",\"B\"]",
+        "score": 0.3333333333333333,
+        "directed": false,
+        "left_size": 2,
+        "right_size": 2,
+        "evidence": [
+          {
+            "feature": "[\"civic\",\"Y\"]",
+            "weight": 1,
+            "accounts_with_feature": 3,
+            "left_count": 1,
+            "right_count": 1,
+            "post_ids": [],
+            "observation_ids": [
+              "may08-A-Y",
+              "may08-B-Y"
+            ],
+            "neighbor": "[\"civic\",\"Y\"]"
+          }
+        ],
+        "coverage_left": {
+          "account_key": "[\"civic\",\"A\"]",
+          "direction": "following",
+          "status": "complete",
+          "scope": "public accounts visible to the fictional archive",
+          "observed_at": "2026-05-08T21:00:00.000000Z",
+          "snapshot_id": "may08",
+          "observation_id": "may08-list-A-following"
+        },
+        "coverage_right": {
+          "account_key": "[\"civic\",\"B\"]",
+          "direction": "following",
+          "status": "complete",
+          "scope": "public accounts visible to the fictional archive",
+          "observed_at": "2026-05-08T21:00:00.000000Z",
+          "snapshot_id": "may08",
+          "observation_id": "may08-list-B-following"
+        },
+        "intersection": [
+          "[\"civic\",\"Y\"]"
+        ]
+      },
+      "incoming_AB": {
+        "source": "[\"civic\",\"A\"]",
+        "target": "[\"civic\",\"B\"]",
+        "score": 0.6666666666666666,
+        "directed": false,
+        "left_size": 2,
+        "right_size": 3,
+        "evidence": [
+          {
+            "feature": "[\"civic\",\"M\"]",
+            "weight": 1,
+            "accounts_with_feature": 2,
+            "left_count": 1,
+            "right_count": 1,
+            "post_ids": [],
+            "observation_ids": [
+              "may08-M-A",
+              "may08-M-B"
+            ],
+            "neighbor": "[\"civic\",\"M\"]"
+          },
+          {
+            "feature": "[\"civic\",\"N\"]",
+            "weight": 1,
+            "accounts_with_feature": 2,
+            "left_count": 1,
+            "right_count": 1,
+            "post_ids": [],
+            "observation_ids": [
+              "may08-N-A",
+              "may08-N-B"
+            ],
+            "neighbor": "[\"civic\",\"N\"]"
+          }
+        ],
+        "coverage_left": {
+          "account_key": "[\"civic\",\"A\"]",
+          "direction": "followers",
+          "status": "complete",
+          "scope": "public accounts visible to the fictional archive",
+          "observed_at": "2026-05-08T21:00:00.000000Z",
+          "snapshot_id": "may08",
+          "observation_id": "may08-list-A-followers"
+        },
+        "coverage_right": {
+          "account_key": "[\"civic\",\"B\"]",
+          "direction": "followers",
+          "status": "complete",
+          "scope": "public accounts visible to the fictional archive",
+          "observed_at": "2026-05-08T21:00:00.000000Z",
+          "snapshot_id": "may08",
+          "observation_id": "may08-list-B-followers"
+        },
+        "intersection": [
+          "[\"civic\",\"M\"]",
+          "[\"civic\",\"N\"]"
+        ]
+      }
+    },
+    "P_component_memberships": {
+      "content": [
+        "[\"civic\",\"A\"]",
+        "[\"civic\",\"B\"]",
+        "[\"civic\",\"C\"]",
+        "[\"civic\",\"D\"]",
+        "[\"civic\",\"E\"]",
+        "[\"civic\",\"F\"]",
+        "[\"civic\",\"K\"]",
+        "[\"civic\",\"L\"]",
+        "[\"civic\",\"P\"]",
+        "[\"civic\",\"Q\"]",
+        "[\"civic\",\"S\"]",
+        "[\"civic\",\"T\"]"
+      ],
+      "sharing": [
+        "[\"civic\",\"L\"]",
+        "[\"civic\",\"P\"]",
+        "[\"civic\",\"Q\"]"
+      ],
+      "timing": [
+        "[\"civic\",\"P\"]",
+        "[\"civic\",\"Q\"]"
+      ]
+    },
+    "independence": {
+      "content": "identical population, evidence edges, scores, component members and unassigned keys",
+      "sharing": "identical population, evidence edges, scores, component members and unassigned keys",
+      "timing": "identical population, evidence edges, scores, component members and unassigned keys"
+    },
+    "sensitivity": {
+      "topic_threshold_0.2": {
+        "layer": "content",
+        "relation": "content",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 48,
+        "groups": 2,
+        "unassigned": 5,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 362,
+          "candidate_updates": 308,
+          "candidate_pairs": 105,
+          "witness_refs": 1245,
+          "eligible_accounts": 23,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 73,
+          "popular_features": [
+            {
+              "feature": "word · en · support",
+              "accounts": 10
+            },
+            {
+              "feature": "word · en · ferry",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · oppose",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · park",
+              "accounts": 9
+            },
+            {
+              "feature": "topic · Park access",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · closure",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "claim group · group-14baa9ace73dcd8615ec60d5",
+              "accounts": 5
+            }
+          ]
+        },
+        "member_pair_jaccard": 1
+      },
+      "topic_threshold_0.5": {
+        "layer": "content",
+        "relation": "content",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 18,
+        "groups": 4,
+        "unassigned": 9,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 362,
+          "candidate_updates": 308,
+          "candidate_pairs": 105,
+          "witness_refs": 378,
+          "eligible_accounts": 23,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 73,
+          "popular_features": [
+            {
+              "feature": "word · en · support",
+              "accounts": 10
+            },
+            {
+              "feature": "word · en · ferry",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · oppose",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · park",
+              "accounts": 9
+            },
+            {
+              "feature": "topic · Park access",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · closure",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "claim group · group-14baa9ace73dcd8615ec60d5",
+              "accounts": 5
+            }
+          ]
+        },
+        "member_pair_jaccard": 0.24691358024691357
+      },
+      "topic_threshold_0.8": {
+        "layer": "content",
+        "relation": "content",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 11,
+        "groups": 2,
+        "unassigned": 16,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 362,
+          "candidate_updates": 308,
+          "candidate_pairs": 105,
+          "witness_refs": 140,
+          "eligible_accounts": 23,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 73,
+          "popular_features": [
+            {
+              "feature": "word · en · support",
+              "accounts": 10
+            },
+            {
+              "feature": "word · en · ferry",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · oppose",
+              "accounts": 9
+            },
+            {
+              "feature": "word · en · park",
+              "accounts": 9
+            },
+            {
+              "feature": "topic · Park access",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · closure",
+              "accounts": 8
+            },
+            {
+              "feature": "word · en · timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "claim group · group-14baa9ace73dcd8615ec60d5",
+              "accounts": 5
+            }
+          ]
+        },
+        "member_pair_jaccard": 0.13580246913580246
+      },
+      "timing_seconds_119": {
+        "layer": "timing",
+        "relation": "timing",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 0,
+        "groups": 0,
+        "unassigned": 23,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 34,
+          "candidate_updates": 52,
+          "candidate_pairs": 18,
+          "witness_refs": 0,
+          "eligible_accounts": 12,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+          "normalization": "Distinct witness objects / smaller account object count.",
+          "feature_count": 10,
+          "popular_features": [
+            {
+              "feature": "URL · https://notice.example.org/new-timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/ferry",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/hearing",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/stacks",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://budget.example.org/fee",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/2",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/3",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/4",
+              "accounts": 1
+            }
+          ]
+        },
+        "PQ_edge": false
+      },
+      "timing_seconds_120": {
+        "layer": "timing",
+        "relation": "timing",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 1,
+        "groups": 1,
+        "unassigned": 21,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 34,
+          "candidate_updates": 52,
+          "candidate_pairs": 18,
+          "witness_refs": 6,
+          "eligible_accounts": 12,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+          "normalization": "Distinct witness objects / smaller account object count.",
+          "feature_count": 10,
+          "popular_features": [
+            {
+              "feature": "URL · https://notice.example.org/new-timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/ferry",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/hearing",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/stacks",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://budget.example.org/fee",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/2",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/3",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/4",
+              "accounts": 1
+            }
+          ]
+        },
+        "PQ_edge": true
+      },
+      "timing_seconds_180": {
+        "layer": "timing",
+        "relation": "timing",
+        "status": "ready",
+        "reason": null,
+        "population": 23,
+        "edges": 1,
+        "groups": 1,
+        "unassigned": 21,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 34,
+          "candidate_updates": 52,
+          "candidate_pairs": 18,
+          "witness_refs": 6,
+          "eligible_accounts": 12,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+          "normalization": "Distinct witness objects / smaller account object count.",
+          "feature_count": 10,
+          "popular_features": [
+            {
+              "feature": "URL · https://notice.example.org/new-timetable",
+              "accounts": 6
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/ferry",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/hearing",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://news.example.org/notices/stacks",
+              "accounts": 3
+            },
+            {
+              "feature": "URL · https://budget.example.org/fee",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/2",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/3",
+              "accounts": 1
+            },
+            {
+              "feature": "URL · https://news.example.org/photos/4",
+              "accounts": 1
+            }
+          ]
+        },
+        "PQ_edge": true
+      }
+    },
+    "object_block_removed": {
+      "sources_removed": [
+        "P04",
+        "Q04"
+      ],
+      "remaining_PQ": {
+        "source": "[\"civic\",\"P\"]",
+        "target": "[\"civic\",\"Q\"]",
+        "score": 1,
+        "directed": false,
+        "left_size": 2,
+        "right_size": 2,
+        "evidence": [
+          {
+            "feature": "URL · https://news.example.org/notices/hearing",
+            "gap_us": 120000000,
+            "gap_seconds": 120,
+            "left_at": "2026-05-03T09:00:00.000000Z",
+            "right_at": "2026-05-03T09:02:00.000000Z",
+            "left_post_ids": [
+              "civic:P03"
+            ],
+            "right_post_ids": [
+              "civic:Q03"
+            ],
+            "post_ids": [
+              "civic:P03",
+              "civic:Q03"
+            ],
+            "observation_ids": []
+          },
+          {
+            "feature": "URL · https://news.example.org/notices/stacks",
+            "gap_us": 120000000,
+            "gap_seconds": 120,
+            "left_at": "2026-05-02T09:00:00.000000Z",
+            "right_at": "2026-05-02T09:02:00.000000Z",
+            "left_post_ids": [
+              "civic:P02"
+            ],
+            "right_post_ids": [
+              "civic:Q02"
+            ],
+            "post_ids": [
+              "civic:P02",
+              "civic:Q02"
+            ],
+            "observation_ids": []
+          }
+        ],
+        "event_count": 2
+      },
+      "member_pair_jaccard": 1
+    },
+    "counts_only": {
+      "layer": "direct",
+      "relation": "direct",
+      "status": "unavailable",
+      "reason": "No selected snapshot was observed by the cutoff.",
+      "population": 0,
+      "edges": 0,
+      "groups": 0,
+      "unassigned": 0,
+      "diagnostics": {
+        "limits": {
+          "feature_refs": 150000,
+          "candidate_updates": 250000,
+          "witness_refs": 180000
+        },
+        "feature_refs": 0,
+        "candidate_updates": 0,
+        "candidate_pairs": 0,
+        "witness_refs": 0,
+        "eligible_accounts": 0,
+        "coarse_time_exclusions": 0,
+        "unknown_event_time_observations": 0,
+        "incompatible_scope_pairs": 0,
+        "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered."
+      }
+    }
+  },
+  "experimental": {
+    "label": "Experimental",
+    "backend": "local contextual grammar 0.6.0/2",
+    "schema_version": "contextual-pair/1",
+    "C_run_id": "pair-search/02d1a057ce8769d5",
+    "config": {
+      "enabled": true,
+      "lookback": 8,
+      "max_pairs": 150,
+      "basis": "predicted"
+    },
+    "examples": {
+      "C": {
+        "source_ids": [
+          "C01",
+          "C02"
+        ],
+        "pair_retrieved": true,
+        "relation": "comparable_opposition",
+        "reason": "Opposite author positions cite the same proposition argument and an aligned dated or numbered reference. Human review is required.",
+        "queue_size": 1,
+        "first_five": [
+          {
+            "ids": [
+              "C01",
+              "C02"
+            ],
+            "relation": "comparable_opposition"
+          }
+        ],
+        "coverage": {
+          "period_posts": 2,
+          "posts_with_target": 2,
+          "without_target": 0,
+          "unattributed_or_shared": 0,
+          "undated_excluded": 0,
+          "target_occurrences": 2,
+          "possible_within_target": 1,
+          "within_lookback": 1,
+          "evaluated": 1,
+          "outside_lookback": 0,
+          "over_budget": 0
+        }
+      },
+      "E": {
+        "source_ids": [
+          "E01",
+          "E02"
+        ],
+        "pair_retrieved": true,
+        "relation": "changed_or_corrected",
+        "reason": "The author explicitly marked a correction, retraction or change in the target passage. Check what it updates.",
+        "queue_size": 1,
+        "first_five": [
+          {
+            "ids": [
+              "E01",
+              "E02"
+            ],
+            "relation": "changed_or_corrected"
+          }
+        ],
+        "coverage": {
+          "period_posts": 2,
+          "posts_with_target": 2,
+          "without_target": 0,
+          "unattributed_or_shared": 0,
+          "undated_excluded": 0,
+          "target_occurrences": 2,
+          "possible_within_target": 1,
+          "within_lookback": 1,
+          "evaluated": 1,
+          "outside_lookback": 0,
+          "over_budget": 0
+        }
+      },
+      "T": {
+        "source_ids": [
+          "T01",
+          "T02"
+        ],
+        "pair_retrieved": true,
+        "relation": "different_scope",
+        "reason": "The passages use different explicit time references.",
+        "queue_size": 1,
+        "first_five": [
+          {
+            "ids": [
+              "T01",
+              "T02"
+            ],
+            "relation": "different_scope"
+          }
+        ],
+        "coverage": {
+          "period_posts": 2,
+          "posts_with_target": 2,
+          "without_target": 0,
+          "unattributed_or_shared": 0,
+          "undated_excluded": 0,
+          "target_occurrences": 2,
+          "possible_within_target": 1,
+          "within_lookback": 1,
+          "evaluated": 1,
+          "outside_lookback": 0,
+          "over_budget": 0
+        }
+      },
+      "K": {
+        "source_ids": [
+          "K01",
+          "K02"
+        ],
+        "pair_retrieved": true,
+        "relation": "different_scope",
+        "reason": "A conditional or modal position requires comparison of the stated conditions.",
+        "queue_size": 1,
+        "first_five": [
+          {
+            "ids": [
+              "K01",
+              "K02"
+            ],
+            "relation": "different_scope"
+          }
+        ],
+        "coverage": {
+          "period_posts": 2,
+          "posts_with_target": 2,
+          "without_target": 0,
+          "unattributed_or_shared": 0,
+          "undated_excluded": 0,
+          "target_occurrences": 2,
+          "possible_within_target": 1,
+          "within_lookback": 1,
+          "evaluated": 1,
+          "outside_lookback": 0,
+          "over_budget": 0
+        }
+      },
+      "F": {
+        "source_ids": [
+          "F01",
+          "F02"
+        ],
+        "pair_retrieved": true,
+        "relation": "insufficient_context",
+        "reason": "At least one passage is reported or shared, or lacks an explicit author position.",
+        "queue_size": 6,
+        "first_five": [
+          {
+            "ids": [
+              "F01",
+              "F02"
+            ],
+            "relation": "insufficient_context"
+          },
+          {
+            "ids": [
+              "F02",
+              "F03"
+            ],
+            "relation": "insufficient_context"
+          },
+          {
+            "ids": [
+              "F01",
+              "F03"
+            ],
+            "relation": "insufficient_context"
+          },
+          {
+            "ids": [
+              "F03",
+              "F04"
+            ],
+            "relation": "insufficient_context"
+          },
+          {
+            "ids": [
+              "F01",
+              "F04"
+            ],
+            "relation": "insufficient_context"
+          }
+        ],
+        "coverage": {
+          "period_posts": 5,
+          "posts_with_target": 4,
+          "without_target": 1,
+          "unattributed_or_shared": 2,
+          "undated_excluded": 0,
+          "target_occurrences": 4,
+          "possible_within_target": 6,
+          "within_lookback": 6,
+          "evaluated": 6,
+          "outside_lookback": 0,
+          "over_budget": 0
+        }
+      }
+    },
+    "controlled_positive_retrieval": {
+      "eligible": 1,
+      "retrieved": 1
+    },
+    "five_designated_pairs": {
+      "retrieved": 5,
+      "assessment_matches": 5,
+      "context_abstentions": 1,
+      "comparable_opposition": {
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "interpretation": "Open fictional checks only; one intended positive. No independent human gold."
+    },
+    "reversed_source_input_same_pairs": true,
+    "prediction_and_reviewed_runs_differ": true,
+    "correction_changed_C_to": [
+      "compatible"
+    ],
+    "disabled_status": "disabled",
+    "A_workload": {
+      "cards": 28,
+      "first_five": [
+        {
+          "ids": [
+            "A03",
+            "A05"
+          ],
+          "relation": "insufficient_context"
+        },
+        {
+          "ids": [
+            "A02",
+            "A05"
+          ],
+          "relation": "insufficient_context"
+        },
+        {
+          "ids": [
+            "A04",
+            "A05"
+          ],
+          "relation": "insufficient_context"
+        },
+        {
+          "ids": [
+            "A01",
+            "A05"
+          ],
+          "relation": "insufficient_context"
+        },
+        {
+          "ids": [
+            "A01",
+            "A06"
+          ],
+          "relation": "insufficient_context"
+        }
+      ],
+      "normal_coverage": {
+        "period_posts": 8,
+        "posts_with_target": 8,
+        "without_target": 0,
+        "unattributed_or_shared": 0,
+        "undated_excluded": 0,
+        "target_occurrences": 8,
+        "possible_within_target": 28,
+        "within_lookback": 28,
+        "evaluated": 28,
+        "outside_lookback": 0,
+        "over_budget": 0
+      },
+      "small_budget_coverage": {
+        "period_posts": 8,
+        "posts_with_target": 8,
+        "without_target": 0,
+        "unattributed_or_shared": 0,
+        "undated_excluded": 0,
+        "target_occurrences": 8,
+        "possible_within_target": 28,
+        "within_lookback": 7,
+        "evaluated": 1,
+        "outside_lookback": 21,
+        "over_budget": 6
+      },
+      "small_budget_cards": 1
+    }
+  },
+  "unlabeled_case": {
+    "selection": "first 48 original rows of each of two bundled Honduras files in filename order",
+    "source_hashes": [
+      {
+        "name": "honduras-bad-anonymized.jsonl",
+        "sha256": "52385980aa94cd82366e574e31f7656f162286b3787629f4057bdff61b7673d6",
+        "bytes": 31967
+      },
+      {
+        "name": "honduras-good-anonymized.jsonl",
+        "sha256": "4344e51eb8678fc1886a0b86e1cb428e4636143a35bf50f8a12c6e12f7f051c6",
+        "bytes": 31073
+      }
+    ],
+    "source_records": 96,
+    "dated": 96,
+    "accounts": 56,
+    "annotation_statuses": {
+      "unsupported_language": 96
+    },
+    "types": {
+      "repost": 81,
+      "reply": 2,
+      "quote": 1,
+      "original": 12
+    },
+    "optional_observation_count": 0,
+    "first_selected_profile": {
+      "dated": 2,
+      "attributed_supported_positions": 0
+    },
+    "pair_labels": null,
+    "layers": {
+      "content": {
+        "layer": "content",
+        "relation": "content",
+        "status": "ready",
+        "reason": null,
+        "population": 56,
+        "edges": 123,
+        "groups": 8,
+        "unassigned": 20,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 1666,
+          "candidate_updates": 9342,
+          "candidate_pairs": 1369,
+          "witness_refs": 6481,
+          "eligible_accounts": 56,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 529
+        },
+        "popular_feature_account_counts": [
+          49,
+          49,
+          45,
+          39,
+          32,
+          29,
+          29,
+          26
+        ]
+      },
+      "sharing": {
+        "layer": "sharing",
+        "relation": "object",
+        "status": "ready",
+        "reason": null,
+        "population": 56,
+        "edges": 111,
+        "groups": 6,
+        "unassigned": 28,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 81,
+          "candidate_updates": 135,
+          "candidate_pairs": 111,
+          "witness_refs": 270,
+          "eligible_accounts": 49,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+          "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+          "feature_count": 51
+        },
+        "popular_feature_account_counts": [
+          13,
+          10,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "timing": {
+        "layer": "timing",
+        "relation": "timing",
+        "status": "ready",
+        "reason": null,
+        "population": 56,
+        "edges": 0,
+        "groups": 0,
+        "unassigned": 56,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 81,
+          "candidate_updates": 270,
+          "candidate_pairs": 111,
+          "witness_refs": 0,
+          "eligible_accounts": 49,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+          "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+          "normalization": "Distinct witness objects / smaller account object count.",
+          "feature_count": 51
+        },
+        "popular_feature_account_counts": [
+          13,
+          10,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "following": {
+        "layer": "shared_following",
+        "relation": "shared_following",
+        "status": "unavailable",
+        "reason": "No selected snapshot was observed by the cutoff.",
+        "population": 0,
+        "edges": 0,
+        "groups": 0,
+        "unassigned": 0,
+        "diagnostics": {
+          "limits": {
+            "feature_refs": 150000,
+            "candidate_updates": 250000,
+            "witness_refs": 180000
+          },
+          "feature_refs": 0,
+          "candidate_updates": 0,
+          "candidate_pairs": 0,
+          "witness_refs": 0,
+          "eligible_accounts": 0,
+          "coarse_time_exclusions": 0,
+          "unknown_event_time_observations": 0,
+          "incompatible_scope_pairs": 0,
+          "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered."
+        },
+        "popular_feature_account_counts": []
+      }
+    }
+  },
+  "runtime": [
+    {
+      "records": 72,
+      "population": 12,
+      "layer_calls": {
+        "content": [
+          {
+            "milliseconds": 4.021,
+            "layer": "content",
+            "relation": "content",
+            "status": "ready",
+            "reason": null,
+            "population": 12,
+            "edges": 66,
+            "groups": 1,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 360,
+              "candidate_updates": 258,
+              "candidate_pairs": 66,
+              "witness_refs": 3096,
+              "eligible_accounts": 12,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 7,
+              "popular_features": [
+                {
+                  "feature": "topic · Street use",
+                  "accounts": 12
+                },
+                {
+                  "feature": "word · en · bus",
+                  "accounts": 12
+                },
+                {
+                  "feature": "word · en · lane",
+                  "accounts": 12
+                },
+                {
+                  "feature": "claim group · group-ee104a201fe58969b95b7808",
+                  "accounts": 6
+                },
+                {
+                  "feature": "claim group · group-fb61af6887c2cea105be6c33",
+                  "accounts": 6
+                },
+                {
+                  "feature": "word · en · oppose",
+                  "accounts": 6
+                },
+                {
+                  "feature": "word · en · support",
+                  "accounts": 6
+                }
+              ]
+            }
+          },
+          {
+            "milliseconds": 1.594,
+            "layer": "content",
+            "relation": "content",
+            "status": "ready",
+            "reason": null,
+            "population": 12,
+            "edges": 66,
+            "groups": 1,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 360,
+              "candidate_updates": 258,
+              "candidate_pairs": 66,
+              "witness_refs": 3096,
+              "eligible_accounts": 12,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 7,
+              "popular_features": [
+                {
+                  "feature": "topic · Street use",
+                  "accounts": 12
+                },
+                {
+                  "feature": "word · en · bus",
+                  "accounts": 12
+                },
+                {
+                  "feature": "word · en · lane",
+                  "accounts": 12
+                },
+                {
+                  "feature": "claim group · group-ee104a201fe58969b95b7808",
+                  "accounts": 6
+                },
+                {
+                  "feature": "claim group · group-fb61af6887c2cea105be6c33",
+                  "accounts": 6
+                },
+                {
+                  "feature": "word · en · oppose",
+                  "accounts": 6
+                },
+                {
+                  "feature": "word · en · support",
+                  "accounts": 6
+                }
+              ]
+            }
+          }
+        ],
+        "sharing": [
+          {
+            "milliseconds": 0.742,
+            "layer": "sharing",
+            "relation": "object",
+            "status": "ready",
+            "reason": null,
+            "population": 12,
+            "edges": 6,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 72,
+              "candidate_updates": 36,
+              "candidate_pairs": 6,
+              "witness_refs": 72,
+              "eligible_accounts": 12,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 2
+                }
+              ]
+            }
+          },
+          {
+            "milliseconds": 0.648,
+            "layer": "sharing",
+            "relation": "object",
+            "status": "ready",
+            "reason": null,
+            "population": 12,
+            "edges": 6,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 72,
+              "candidate_updates": 36,
+              "candidate_pairs": 6,
+              "witness_refs": 72,
+              "eligible_accounts": 12,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 2
+                }
+              ]
+            }
+          }
+        ],
+        "timing": [
+          {
+            "milliseconds": 0.618,
+            "layer": "timing",
+            "relation": "timing",
+            "status": "ready",
+            "reason": null,
+            "population": 12,
+            "edges": 6,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 72,
+              "candidate_updates": 72,
+              "candidate_pairs": 6,
+              "witness_refs": 72,
+              "eligible_accounts": 12,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+              "normalization": "Distinct witness objects / smaller account object count.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 2
+                }
+              ]
+            }
+          },
+          {
+            "milliseconds": 0.463,
+            "layer": "timing",
+            "relation": "timing",
+            "status": "ready",
+            "reason": null,
+            "population": 12,
+            "edges": 6,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 72,
+              "candidate_updates": 72,
+              "candidate_pairs": 6,
+              "witness_refs": 72,
+              "eligible_accounts": 12,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+              "normalization": "Distinct witness objects / smaller account object count.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 2
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "identical_results_on_repeat": true,
+      "reused_prepared_annotation_inputs": true,
+      "process_max_rss_kib": 60368,
+      "heap_used_at_finish_bytes": 6602952
+    },
+    {
+      "records": 288,
+      "population": 48,
+      "layer_calls": {
+        "content": [
+          {
+            "milliseconds": 17.619,
+            "layer": "content",
+            "relation": "content",
+            "status": "ready",
+            "reason": null,
+            "population": 48,
+            "edges": 1128,
+            "groups": 1,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 1440,
+              "candidate_updates": 4488,
+              "candidate_pairs": 1128,
+              "witness_refs": 53856,
+              "eligible_accounts": 48,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 7,
+              "popular_features": [
+                {
+                  "feature": "topic · Street use",
+                  "accounts": 48
+                },
+                {
+                  "feature": "word · en · bus",
+                  "accounts": 48
+                },
+                {
+                  "feature": "word · en · lane",
+                  "accounts": 48
+                },
+                {
+                  "feature": "claim group · group-ee104a201fe58969b95b7808",
+                  "accounts": 24
+                },
+                {
+                  "feature": "claim group · group-fb61af6887c2cea105be6c33",
+                  "accounts": 24
+                },
+                {
+                  "feature": "word · en · oppose",
+                  "accounts": 24
+                },
+                {
+                  "feature": "word · en · support",
+                  "accounts": 24
+                }
+              ]
+            }
+          },
+          {
+            "milliseconds": 12.751,
+            "layer": "content",
+            "relation": "content",
+            "status": "ready",
+            "reason": null,
+            "population": 48,
+            "edges": 1128,
+            "groups": 1,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 1440,
+              "candidate_updates": 4488,
+              "candidate_pairs": 1128,
+              "witness_refs": 53856,
+              "eligible_accounts": 48,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard over account feature sets: source word types by language, observed topics (4×), recurring claim-group assignments (2×).",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 7,
+              "popular_features": [
+                {
+                  "feature": "topic · Street use",
+                  "accounts": 48
+                },
+                {
+                  "feature": "word · en · bus",
+                  "accounts": 48
+                },
+                {
+                  "feature": "word · en · lane",
+                  "accounts": 48
+                },
+                {
+                  "feature": "claim group · group-ee104a201fe58969b95b7808",
+                  "accounts": 24
+                },
+                {
+                  "feature": "claim group · group-fb61af6887c2cea105be6c33",
+                  "accounts": 24
+                },
+                {
+                  "feature": "word · en · oppose",
+                  "accounts": 24
+                },
+                {
+                  "feature": "word · en · support",
+                  "accounts": 24
+                }
+              ]
+            }
+          }
+        ],
+        "sharing": [
+          {
+            "milliseconds": 3.542,
+            "layer": "sharing",
+            "relation": "object",
+            "status": "ready",
+            "reason": null,
+            "population": 48,
+            "edges": 168,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 288,
+              "candidate_updates": 1008,
+              "candidate_pairs": 168,
+              "witness_refs": 2016,
+              "eligible_accounts": 48,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 8
+                }
+              ]
+            }
+          },
+          {
+            "milliseconds": 2.731,
+            "layer": "sharing",
+            "relation": "object",
+            "status": "ready",
+            "reason": null,
+            "population": 48,
+            "edges": 168,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 288,
+              "candidate_updates": 1008,
+              "candidate_pairs": 168,
+              "witness_refs": 2016,
+              "eligible_accounts": 48,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+              "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 8
+                }
+              ]
+            }
+          }
+        ],
+        "timing": [
+          {
+            "milliseconds": 3.365,
+            "layer": "timing",
+            "relation": "timing",
+            "status": "ready",
+            "reason": null,
+            "population": 48,
+            "edges": 168,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 288,
+              "candidate_updates": 2016,
+              "candidate_pairs": 168,
+              "witness_refs": 2016,
+              "eligible_accounts": 48,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+              "normalization": "Distinct witness objects / smaller account object count.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 8
+                }
+              ]
+            }
+          },
+          {
+            "milliseconds": 2.5,
+            "layer": "timing",
+            "relation": "timing",
+            "status": "ready",
+            "reason": null,
+            "population": 48,
+            "edges": 168,
+            "groups": 6,
+            "unassigned": 0,
+            "diagnostics": {
+              "limits": {
+                "feature_refs": 150000,
+                "candidate_updates": 250000,
+                "witness_refs": 180000
+              },
+              "feature_refs": 288,
+              "candidate_updates": 2016,
+              "candidate_pairs": 168,
+              "witness_refs": 2016,
+              "eligible_accounts": 48,
+              "coarse_time_exclusions": 0,
+              "unknown_event_time_observations": 0,
+              "incompatible_scope_pairs": 0,
+              "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+              "definition": "One closest in-window posting/repost pair per distinct shared object; fraction of the smaller object set. Repeated posts about one object count once.",
+              "normalization": "Distinct witness objects / smaller account object count.",
+              "feature_count": 36,
+              "popular_features": [
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/2",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/3",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/4",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/5",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/0/6",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/1",
+                  "accounts": 8
+                },
+                {
+                  "feature": "URL · https://workshop.example.org/bulletins/1/2",
+                  "accounts": 8
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "identical_results_on_repeat": true,
+      "reused_prepared_annotation_inputs": true,
+      "process_max_rss_kib": 84400,
+      "heap_used_at_finish_bytes": 18975424
+    }
+  ],
+  "dense_guard": {
+    "accounts": 710,
+    "records": 710,
+    "status": "limited",
+    "reason": "Layer exceeded candidate_updates budget of 250000. Narrow the period or population. No partial edges exported.",
+    "diagnostics": {
+      "limits": {
+        "feature_refs": 150000,
+        "candidate_updates": 250000,
+        "witness_refs": 180000
+      },
+      "feature_refs": 710,
+      "candidate_updates": 251695,
+      "candidate_pairs": 0,
+      "witness_refs": 0,
+      "eligible_accounts": 710,
+      "coarse_time_exclusions": 0,
+      "unknown_event_time_observations": 0,
+      "incompatible_scope_pairs": 0,
+      "algorithm": "Connected components of threshold-qualified positive edges; isolates unassigned. Direct follows are unclustered.",
+      "definition": "Weighted Jaccard of distinct observed object features. Reposting another author is a directed action; the overlap compares actors with shared destinations.",
+      "normalization": "Each shared feature weighted by 1 + log((eligible accounts + 1)/(accounts with feature + 1)). Fit within this period and layer.",
+      "feature_count": 1,
+      "popular_features": [
+        {
+          "feature": "URL · https://workshop.example.org/bulletins/0/1",
+          "accounts": 710
+        }
+      ]
+    },
+    "exported_edges": 0
+  },
+  "sources": {
+    "blind_pairs.jsonl": "2fe9f6d747a2640b34d8884078f504b7995dbd9d01f67bca6728819f3611e851",
+    "expectations.json": "bbcfa0d81badfd5856588e2993265a866a340bd23a7ac4d691740aa30aa89eb4",
+    "observations.jsonl": "710186799c9876d82fa0b7b51696cec63b53e3b9868af0b5d98c26c686e0ca09",
+    "posts.jsonl": "44dd5ef4b12d7a52e18baf7fb1d8399c5fd40f67625cd88763ace9253077e3d2",
+    "source.json": "cfad685ae01902b5444766f6b5b7738ab690bb11c7555877d136984031ab16d4"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "node": "v24.22.3"
+  }
+}

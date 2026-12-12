@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "code_cells": 14,
+  "execution": "fresh in-process Jupyter kernel, execute_request/IOPub",
+  "external_socket_transport": "Unavailable in managed environment; not claimed",
+  "case_study": {
+    "dataset_fingerprint": "4fe20501b8db347b39f8e1f4093542a1dcc8e61f8695ee36ff6736a092abfc68",
+    "counts": {
+      "scanned_rows": 2000,
+      "filtered_rows": 0,
+      "duplicate_rows": 0,
+      "quarantined_rows": 25,
+      "timezone_assumptions": 0,
+      "generated_ids": 0,
+      "retained_records": 1975,
+      "analysis_eligible": 1965,
+      "review_only": 10
+    },
+    "issue_counts": {
+      "conflicting_id": 25
+    },
+    "groups": 733,
+    "methods": [
+      {
+        "method": "normalized",
+        "candidate comparisons": 24510,
+        "post-pair witnesses": 24510,
+        "pairs with 3+ events": 861
+      },
+      {
+        "method": "jaccard",
+        "candidate comparisons": 133252,
+        "post-pair witnesses": 24609,
+        "pairs with 3+ events": 867
+      },
+      {
+        "method": "tfidf",
+        "candidate comparisons": 133252,
+        "post-pair witnesses": 24602,
+        "pairs with 3+ events": 879
+      }
+    ],
+    "sensitivity": [
+      {
+        "method": "normalized",
+        "similarity": 70,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5488,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "normalized",
+        "similarity": 70,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20510,
+        "pairs (3+ events)": 861
+      },
+      {
+        "method": "normalized",
+        "similarity": 90,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5488,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "normalized",
+        "similarity": 90,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20510,
+        "pairs (3+ events)": 861
+      },
+      {
+        "method": "normalized",
+        "similarity": 100,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5488,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "normalized",
+        "similarity": 100,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20510,
+        "pairs (3+ events)": 861
+      },
+      {
+        "method": "jaccard",
+        "similarity": 70,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5501,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "jaccard",
+        "similarity": 70,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20535,
+        "pairs (3+ events)": 867
+      },
+      {
+        "method": "jaccard",
+        "similarity": 90,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5490,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "jaccard",
+        "similarity": 90,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20517,
+        "pairs (3+ events)": 862
+      },
+      {
+        "method": "jaccard",
+        "similarity": 100,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5488,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "jaccard",
+        "similarity": 100,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20510,
+        "pairs (3+ events)": 861
+      },
+      {
+        "method": "tfidf",
+        "similarity": 70,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5508,
+        "pairs (3+ events)": 141
+      },
+      {
+        "method": "tfidf",
+        "similarity": 70,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20558,
+        "pairs (3+ events)": 879
+      },
+      {
+        "method": "tfidf",
+        "similarity": 90,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5492,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "tfidf",
+        "similarity": 90,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20518,
+        "pairs (3+ events)": 864
+      },
+      {
+        "method": "tfidf",
+        "similarity": 100,
+        "gap hours": 1.0,
+        "pairs (1+ events)": 5488,
+        "pairs (3+ events)": 138
+      },
+      {
+        "method": "tfidf",
+        "similarity": 100,
+        "gap hours": 24.0,
+        "pairs (1+ events)": 20510,
+        "pairs (3+ events)": 861
+      }
+    ],
+    "timing_seconds": {
+      "import": 0.040492711999831954,
+      "analysis": 0.6764802600000621
+    },
+    "accuracy_claim": "None: no independent pair/event labels and nonrepresentative extraction."
+  }
+}

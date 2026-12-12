@@ -1,3 +1,16 @@
+# Dataset cards
+
+The v0.6 [civic archive](data/account_demo/source.json) contains fictional publications and optional observations on two platforms. Its [scenario expectations](data/account_demo/expectations.json) are separate from analysis inputs. The [review packet](data/account_demo/blind_pairs.jsonl) is awaiting independent judgments. The [evaluation](ACCOUNT_EVALUATION.md) documents a small unlabeled slice of the earlier Honduras convenience extract.
+
+The v0.5 park debate in `data/park_policy.jsonl` contains 12 authored English posts, including repeated texts and distinct reported voices. The [source card](data/park_policy_source.json) identifies the fixture in the demo. Scenario expectations in the evaluation script are visible to developers. The [blind annotation packet](data/narrative_blind_review.jsonl) is awaiting independent review.
+
+The external target-identification probe contains corrected English Wikipedia claims and span annotations for two environmental debates. It retains the upstream topic split, source identifiers and attribution. Its license applies to the derived data in `data/target_probe`. The [probe data card](data/target_probe/SOURCE.md) records the pinned revision, checksum, transformation and license. The [evaluation protocol](NARRATIVE_EVALUATION.md) distinguishes these data from the fictional fixture and unlabeled case study.
+
+The v0.4 real-world source, selection, attribution, schema and observed issues are
+in [REAL_WORLD_DATA.md](REAL_WORLD_DATA.md) and `data/real_world/SOURCE.json`.
+
+The following card describes the preserved **fictional** fixtures only.
+
 # Demo dataset card
 
 **Version:** 0.1.0. **Generator:** `make_demo(seed=17)`.

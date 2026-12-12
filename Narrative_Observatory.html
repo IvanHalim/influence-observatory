@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influence Observatory · Evidence Explorer</title>
+<style>
+:root{--ink:#172e33;--muted:#607175;--paper:#f4f5ef;--line:#dce2da;--teal:#087f79;--amber:#b9732f;--pale:#e5f2ed;--white:#fff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #b9732f;outline-offset:3px}button{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:10px 15px;font-weight:600}button:hover{background:#eaf2eb}button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}.shell{max-width:1480px;margin:auto;padding:0 42px}.top{background:var(--ink);color:#f5fbf5}.top .shell{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:12px;letter-spacing:.16em;font-weight:750;display:flex;align-items:center;gap:14px}.brand svg{width:32px;height:32px}.nav{display:flex;gap:25px;font-size:12px}.nav a{color:#cee3dc;text-decoration:none}.version{font-family:var(--mono);color:#9dc4b8;font-size:11px}.intro{padding:34px 0 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}.eyebrow{text-transform:uppercase;font:11px/1.5 var(--mono);letter-spacing:.11em;color:var(--teal);margin-bottom:10px}.intro h1{font-size:clamp(28px,3.5vw,43px);font-weight:650;line-height:1.13;letter-spacing:-.035em;margin:0 0 13px}.intro p{color:var(--muted);margin:0;max-width:740px}.intro-actions{display:flex;gap:10px;flex-shrink:0}.dataset{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:13px 0 19px;font-size:12px;color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:7px;color:#256b59;background:#e1eee6;border:1px solid #caddcf;border-radius:20px;padding:4px 10px;font:10px var(--mono);letter-spacing:.04em}.dot{height:6px;width:6px;background:var(--teal);border-radius:50%}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.stat{padding:19px 22px;background:#fff;border:1px solid var(--line);border-radius:10px}.stat .label{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.stat strong{display:block;font-size:32px;line-height:1.3;font-weight:600;margin-top:7px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:11px}.controls{display:flex;gap:30px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin-bottom:24px;flex-wrap:wrap}.control{display:flex;flex-direction:column;gap:7px;min-width:180px;flex:1}.control label{font-size:12px;font-weight:650}.control .range-label{display:flex;justify-content:space-between;gap:16px}.control output{font-family:var(--mono);color:var(--teal);font-size:12px}input[type=range]{accent-color:var(--teal);width:100%;height:17px}select,input[type=search]{padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:0;color:var(--ink);width:100%}.control-note{font-size:11px;color:var(--muted);max-width:225px;flex:1}.columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.card{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 22px 10px}.card h2{font-size:17px;margin:0;font-weight:650;letter-spacing:-.015em}.number{font:11px var(--mono);color:#93a49f;margin-right:9px}.subtitle{font-size:12px;color:var(--muted);padding:0 22px}.network-wrap{padding:8px 12px 0;background:radial-gradient(circle at 50% 50%,#f1f7f3 0%,#fff 72%)}#network{width:100%;height:340px;display:block}.legend{display:flex;justify-content:space-between;gap:15px;padding:11px 22px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.legend span{display:flex;gap:7px;align-items:center}.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--teal)}.split-note{padding:12px 22px;background:#f7faf6;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.pair-tools{padding:15px 22px 12px;display:flex;gap:12px;align-items:center}.pair-tools input{font-size:12px}.pair-tools span{font:11px var(--mono);white-space:nowrap;color:var(--muted)}.table-wrap{max-height:218px;overflow:auto}.pairs{width:100%;border-collapse:collapse;font:11px var(--mono)}.pairs th{text-align:left;position:sticky;top:0;background:#f6f8f4;color:var(--muted);font-weight:400;padding:9px 22px}.pairs td{padding:8px 22px;border-top:1px solid #edf0ea}.pairs button{border:0;padding:3px 0;font:11px var(--mono);border-radius:2px;background:none;text-align:left}.pairs tr.active{background:#e7f3ee}.pairs .count{text-align:right}.evidence-head{padding:6px 22px 14px;border-bottom:1px solid var(--line)}.pair-title{display:flex;align-items:center;gap:10px;font:13px var(--mono);font-weight:600;margin:9px 0}.pair-title span{color:#91a6a0}.witness-selector{display:flex;align-items:center;gap:12px;font-size:12px;margin-top:12px}.witness-selector select{flex:1}.evidence-body{padding:20px 22px}.object{font:11px/1.6 var(--mono);padding:13px;background:#f2f6f0;border-radius:6px;overflow-wrap:anywhere;margin-bottom:19px}.post{padding:15px 0 17px;border-bottom:1px solid var(--line)}.post-top{display:flex;gap:10px;justify-content:space-between;font:10px var(--mono);color:var(--muted);flex-wrap:wrap}.post p{font-size:14px;margin:9px 0;overflow-wrap:anywhere}.post .id{font:10px var(--mono);color:#778a83}.delta{display:flex;align-items:center;justify-content:space-between;margin-top:19px;font-size:12px}.delta strong{font:22px var(--mono);color:var(--teal)}.interpretation{background:#fbf7ef;border-left:3px solid #bd925a;padding:12px 15px;margin-top:20px;font-size:12px;color:#715b3e}.empty{padding:50px 22px;text-align:center;color:var(--muted);font-size:13px}.lower{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:20px}.chart{padding:14px 22px 4px}.chart svg{width:100%;display:block;height:150px}.baseline-summary{padding:12px 22px 0;display:flex;gap:35px;flex-wrap:wrap}.baseline-summary .big{font-size:26px;font-weight:600;line-height:1.3}.baseline-summary small{font-size:11px;color:var(--muted)}.baseline-summary .big span{font-size:12px;color:var(--muted);font-weight:400}.method{margin:25px 0 35px;display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);padding-top:23px}.method h3{font-size:13px;margin:0 0 8px}.method p{font-size:12px;color:var(--muted);margin:0 0 12px}.method code{font-size:11px;overflow-wrap:anywhere}.footer{padding:19px 0 30px;border-top:1px solid var(--line);font:10px var(--mono);color:#74867f;display:flex;justify-content:space-between;gap:15px}.status{font-size:11px;color:var(--teal);min-height:20px}.ref-difference{color:#946333}.csv-dialog{max-width:580px;border:1px solid var(--line);border-radius:12px;padding:26px;color:var(--ink);box-shadow:0 20px 80px #172e3333}.csv-dialog::backdrop{background:#172e3370}.csv-dialog h2{font-size:22px;margin-top:0}.csv-dialog pre{padding:13px;background:var(--paper);overflow:auto;font-size:12px}.csv-dialog p{font-size:13px}.csv-dialog button{float:right}.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:1020px){.shell{padding:0 24px}.intro{align-items:flex-start;flex-direction:column}.columns,.lower{grid-template-columns:1fr 1fr}.controls{gap:18px}.control-note{display:none}.pair-title{font-size:11px}.card-head,.subtitle,.evidence-head,.evidence-body{padding-left:17px;padding-right:17px}}
+@media(max-width:760px){.shell{padding:0 16px}.top .shell{height:62px}.nav{display:none}.brand{font-size:10px;letter-spacing:.1em}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px 16px}.stat strong{font-size:27px}.columns,.lower,.method{grid-template-columns:1fr}.intro{padding-top:26px}.intro h1{font-size:31px}.intro p{font-size:13px}.intro-actions{flex-wrap:wrap}button{font-size:12px}.control{min-width:140px}.control:first-child{flex-basis:100%}.dataset{gap:8px}.footer{flex-direction:column}.method{gap:10px}#network{height:290px}.evidence-body{min-height:0}.pair-title{font-size:13px}}
+
+input[type=number],input[type=datetime-local]{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--ink);background:#fff}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px 24px}.control{min-width:0}#reset{justify-self:start}.control small{font-size:11px;color:var(--muted)}.scope-note{font-size:12px;color:var(--muted);margin:0 0 20px;overflow-wrap:anywhere}#parameterError{color:#9d302c;font-size:13px;font-weight:600;margin-bottom:8px}.heatmap-card{margin:0 0 22px}.heatmap{overflow:auto;padding:8px 22px 15px}.heatmap table{border-collapse:separate;border-spacing:4px;width:100%;font-size:11px}.heatmap th{font-weight:500;text-align:center;color:var(--muted);white-space:nowrap}.heatmap button{padding:8px;min-width:54px;width:100%;font-family:var(--mono)}.heatmap button[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:1px}.heatmap button:disabled{opacity:.5}.side-posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.side-posts .post{min-width:0;padding-top:0}.evidence-nav{display:flex;justify-content:space-between;gap:10px;padding:0 22px 20px}.delta{gap:12px;flex-wrap:wrap}.delta strong{font-size:19px}.metric-row{display:flex;justify-content:space-between;gap:12px;font-size:12px}.metric-row strong{font-family:var(--mono);color:var(--teal)}.post-top strong,.pair-title{overflow-wrap:anywhere}.pairs td{overflow-wrap:anywhere}.pair-title{display:block}.heatmap-card .subtitle:last-child{padding-bottom:10px}
+@media(max-width:760px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.control{min-width:0}.control:first-child{grid-column:1/-1}.side-posts{grid-template-columns:1fr}.heatmap{padding:8px}.heatmap button{min-width:42px;padding:7px 3px}.heatmap table{border-spacing:2px;font-size:10px}.heatmap th:first-child{white-space:normal}.pair-title{font-size:12px}}
+
+.review-tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px}.review-tools input,.review-tools select{max-width:100%;min-width:150px}.review-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:18px;padding:18px}.review-item{display:block;text-align:left;width:100%;margin:0 0 8px;padding:12px;white-space:normal;height:auto}.review-item span,.review-item small{display:block;margin-top:6px;overflow-wrap:anywhere}.review-item.chosen{border-color:#087f79;background:#e5f2ed}.review-detail{min-width:0}.review-detail pre,#qualityDetails,#qualityIssues{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:12px}.review-detail textarea{width:100%;min-height:100px;padding:10px;box-sizing:border-box}.review-detail .post{margin:12px 0}.quality-flag{font-size:12px!important;color:#607175}.review-meta{padding:0 18px 16px}.review-meta details{margin-top:10px}.review-detail label{display:block;margin:8px 0}.review-detail [type=checkbox]{width:auto}#reviewMessage{padding:12px 18px}#reviewDesk{margin:20px 0} [hidden]{display:none!important}@media(max-width:760px){.review-layout{grid-template-columns:1fr}.review-tools>*{flex:1;min-width:120px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9dd8bd" stroke-width="1.3" fill="none"><path d="M16 3 28 10 28 23 16 30 4 23 4 10Z M4 10 16 17 28 10 M16 17V30 M16 3V17 M4 23 16 17 28 23"/></g><circle cx="16" cy="17" r="3" fill="#a9dec6"/></svg>INFLUENCE / OBSERVATORY</div><nav class="nav"><a href="#analysis">Explore</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav><span class="version">INFLUENCE OBSERVATORY · v0.6</span></div></header>
+<main class="shell">
+<section class="intro"><div><div class="eyebrow">Content and temporal intelligence</div><h1>Follow the pattern.<br>Inspect the evidence.</h1><p>Discover similar content across minutes or months. Inspect source posts, recurring patterns and alternative explanations.</p></div><div class="intro-actions"><a id="accountLink" href="#accountDesk" hidden>Account workspace ↓</a><a id="narrativeLink" href="#narrativeDesk" hidden>Review claims ↓</a><a id="reviewLink" href="#reviewDesk" hidden>Review imported data ↓</a><button id="csvHelp">Use your own CSV</button><button class="primary" id="download">Export selected pairs ↓</button></div></section>
+<div class="dataset"><span class="badge" id="dataBadge"><i class="dot"></i>SYNTHETIC DATA</span><span id="datasetTitle"></span><span id="dates"></span></div>
+
+<style>
+#narrativeDesk{margin:20px 0;scroll-margin-top:12px;overflow-wrap:anywhere}
+#narrativeDesk .nd-wrap{padding:18px 22px}
+#narrativeDesk h2{font-size:23px}
+#narrativeDesk h3{margin:0 0 8px;font-size:17px}
+#narrativeDesk h4{margin:12px 0 5px;font-size:14px}
+#narrativeDesk summary{cursor:pointer;color:var(--teal);font-weight:600}
+#narrativeDesk pre{white-space:pre-wrap;max-height:280px;overflow:auto;font:12px/1.5 var(--mono)}
+#narrativeDesk .nd-meta{font-size:12px;color:var(--muted);margin:5px 0 12px}
+#narrativeDesk .nd-tabs,#narrativeDesk .nd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#narrativeDesk .nd-tabs{background:#f4f7f1;padding:12px 22px;border-block:1px solid var(--line)}
+#narrativeDesk button[aria-pressed=true]{background:var(--ink);color:white}
+#narrativeDesk label{display:block;font-size:12px;font-weight:600}
+#narrativeDesk select,#narrativeDesk input:not([type=checkbox]),#narrativeDesk textarea{display:block;width:100%;font-family:inherit;font-size:14px;line-height:1.4;color:var(--ink);margin:4px 0 8px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:white}
+#narrativeDesk textarea{font:inherit;min-height:64px}
+#narrativeDesk .nd-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:5px 12px;margin-top:9px}
+#narrativeDesk .nd-grid{display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.65fr);gap:24px}
+#narrativeDesk .nd-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#narrativeDesk .nd-block{border:1px solid var(--line);border-radius:8px;padding:13px;margin:10px 0;min-width:0}
+#narrativeDesk .nd-evidence{border-left:3px solid var(--teal);padding:7px 12px;background:#f1f6f1;white-space:pre-wrap;margin:7px 0}
+#narrativeDesk .nd-chips{display:flex;gap:7px;flex-wrap:wrap}
+#narrativeDesk .nd-chips span{border:1px solid var(--line);border-radius:5px;padding:4px 7px;font:11px/1.5 var(--mono)}
+#narrativeDesk .nd-row{display:block;width:100%;text-align:left;margin:6px 0;font-size:13px}
+#narrativeDesk .nd-row span{display:block;font-size:11px;font-weight:500;margin-top:3px}
+#narrativeDesk .nd-overrides{color:#764914;border-left:3px solid #bc9046;padding-left:9px}
+#narrativeDesk .nd-list{max-height:480px;overflow:auto}
+#narrativeDesk .nd-panel{border-top:1px solid var(--line)}
+#narrativeDesk #ndMessage{color:var(--teal);margin:8px 0;min-height:1.5em}
+#narrativeDesk #ndMessage[data-error=true]{color:#9d302c}
+@media(max-width:760px){#narrativeDesk .nd-wrap,#narrativeDesk .nd-tabs{padding:14px}#narrativeDesk .nd-grid,#narrativeDesk .nd-pair{grid-template-columns:minmax(0,1fr)}#narrativeDesk .nd-list{max-height:265px}}
+</style>
+<section id="narrativeDesk" class="card" hidden aria-label="Narrative intelligence and review">
+  <div class="nd-wrap">
+    <h2>Narrative intelligence</h2>
+    <p id="ndScope"></p>
+    <details><summary>Analysis scope and provenance</summary><pre id="ndProvenance"></pre></details>
+  </div>
+  <div id="ndContent">
+    <div class="nd-tabs" aria-label="Narrative workspace views">
+      <button id="ndOverviewTab" aria-pressed="true">Claims and narratives</button>
+      <button id="ndReviewTab" aria-pressed="false">Review queue</button>
+      <button id="ndCompareTab" aria-pressed="false">Compare framing</button>
+    </div>
+    <div class="nd-wrap">
+      <details id="ndFilters"><summary>Filter evidence</summary>
+        <div class="nd-controls" id="ndFilterFields"></div>
+        <button id="ndClear">Clear filters</button>
+      </details>
+      <p id="ndCount" class="nd-meta"></p>
+      <div id="ndOverview">
+        <div id="ndGroupList" class="nd-list"></div>
+        <article id="ndGroupDetail"></article>
+      </div>
+      <div id="ndReview" hidden>
+        <div class="nd-controls">
+          <label>Queue order<select id="ndOrder">
+            <option value="priority">Review priority</option><option value="chronological">Chronological, dated posts</option>
+            <option value="coverage">Coverage-oriented</option><option value="random">Seeded random</option><option value="legacy">Legacy breadth</option>
+          </select></label>
+          <label>Review status<select id="ndReviewFilter"><option value="">All statuses</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="deferred">Deferred</option><option value="bookmarked">Bookmarked</option></select></label>
+        </div>
+        <details><summary>Review priority weights and normalization</summary>
+          <p class="nd-meta">Priority is the weighted mean of components on a 0–1 scale. The queue takes one post per content family before its next member. Weights apply to the entire run. Filters select from that ordering.</p>
+          <div class="nd-controls" id="ndWeights"></div>
+          <button id="ndApplyWeights">Apply weights</button>
+        </details>
+        <p id="ndQueueCount" class="nd-meta"></p>
+        <div class="nd-grid">
+          <div><div id="ndQueueList"></div><div class="nd-actions"><button id="ndPrev">Previous page</button><button id="ndNext">Next page</button></div></div>
+          <article id="ndPostDetail"></article>
+        </div>
+      </div>
+      <div id="ndCompare" hidden>
+        <h3>Compare framing within a topic</h3>
+        <label>Shared topic<select id="ndCompareTopic"></select></label>
+        <p id="ndCompareCount" class="nd-meta"></p>
+        <div class="nd-pair">
+          <div><label>First post<select id="ndLeft"></select></label><article id="ndLeftEvidence"></article></div>
+          <div><label>Second post<select id="ndRight"></select></label><article id="ndRightEvidence"></article></div>
+        </div>
+      </div>
+    </div>
+    <div class="nd-wrap nd-panel">
+      <h3>Review files</h3>
+      <p id="ndProgress" class="nd-meta"></p>
+      <div class="nd-actions"><button id="ndExportReview">Export review history</button><button id="ndExportEvidence">Export full analysis and review</button><label>Restore review history<input id="ndRestore" type="file" accept=".json,application/json"></label></div>
+      <p class="nd-meta">Portable files contain source or reviewer data. Restoring merges compatible histories from this dataset and analysis run. Both exports cover the full run across filters and pages.</p>
+    </div>
+  </div>
+  <div class="nd-wrap" role="status" aria-live="polite" id="ndMessage"></div>
+</section>
+
+<section class="stats" aria-label="Dataset and selected network"><div class="stat"><div class="label">Posts observed</div><strong id="postCount">—</strong><small>Within this dataset</small></div><div class="stat"><div class="label">Accounts observed</div><strong id="accountCount">—</strong><small>Unique account IDs</small></div><div class="stat"><div class="label">Qualifying account pairs</div><strong id="pairCount">—</strong><small id="pairCaption">At the selected settings</small></div><div class="stat"><div class="label">Connected components</div><strong id="groupCount">—</strong><small>Graph structure; not organizations</small></div></section>
+<section class="controls" id="analysis" aria-label="Analysis settings">
+<div class="control"><label for="signal">Similarity method</label><select id="signal"><option value="url">Shared links · legacy</option><option value="text">Normalized text · legacy length rule</option><option value="exact">Exact text</option><option value="normalized">Normalized text</option><option value="jaccard">Jaccard · word overlap</option><option value="tfidf">TF–IDF · weighted word overlap</option><option value="semantic">Semantic · local embeddings</option></select></div>
+<div class="control"><div class="range-label"><label for="similarity">Minimum similarity</label><output id="similarityLabel"></output></div><input id="similarity" type="range" min="0" max="100" value="70" step="any"><small>0–100 score, not certainty</small></div>
+<div class="control"><label for="maximumSimilarity">Maximum similarity</label><input id="maximumSimilarity" type="number" min="0" max="100" step="any" value="100" required><label><input id="includeMaximum" type="checkbox" checked> Include maximum score</label><small>At 100, uncheck to hide only perfect matches.</small></div>
+<div class="control"><label for="windowPreset">Maximum post-to-post gap</label><select id="windowPreset"><option value="60">1 minute</option><option value="3600">1 hour</option><option value="86400">1 day</option><option value="604800">7 days</option><option value="1209600">14 days</option><option value="2592000">30 days</option><option value="7776000">90 days</option><option value="custom">Custom seconds</option></select><label for="window" class="sr-only">Custom time gap in seconds</label><input id="window" type="number" min="0" step="any"><output id="windowLabel"></output></div>
+<div class="control"><label for="threshold">Minimum matching events</label><input id="threshold" type="number" min="1" step="1" value="3"><small>Distinct content on both sides</small></div>
+<div class="control"><label for="periodStart">Analysis start · UTC, inclusive</label><input id="periodStart" type="datetime-local" step="1"><small>Blank = first available post</small></div>
+<div class="control"><label for="periodEnd">Analysis end · UTC, inclusive</label><input id="periodEnd" type="datetime-local" step="1"><small>Blank = last available post</small></div>
+<button id="reset">Reset analysis</button>
+</section>
+<div id="parameterError" role="alert"></div><p id="scopeNote" class="scope-note"></p>
+<section class="card heatmap-card"><div class="card-head"><h2>Parameter sensitivity</h2><span class="badge">RELATIONSHIP COUNTS</span></div><p class="subtitle">Each cell varies the minimum similarity and time gap, keeping your maximum score, dates and minimum event count. Select a cell to apply its settings.</p><div id="heatmap" class="heatmap" aria-label="Similarity versus time-gap sensitivity"></div><p id="heatmapNote" class="subtitle"></p></section>
+<div class="columns"><section class="card"><div class="card-head"><h2><span class="number">01</span>Account relationships</h2><span class="badge" id="networkBadge">10 ACCOUNTS</span></div><div class="subtitle">Select a connection or account to inspect its evidence.</div><div class="network-wrap"><svg id="network" viewBox="0 0 620 340" role="group" aria-label="Interactive undirected account relationship graph"></svg></div><div class="legend"><span><i></i>Accounts · color by component</span><span>Line width = matching events</span></div><div class="split-note" id="networkNote">Connections show co-sharing, not who influenced whom.</div><div class="pair-tools"><label class="sr-only" for="pairSearch">Filter pair list by account ID</label><input id="pairSearch" type="search" placeholder="Filter pair list by account ID…"><span id="pairListCount"></span></div><div class="review-tools"><button id="pairsPrev">← Previous pairs</button><button id="pairsNext">Next pairs →</button></div><div class="table-wrap"><table class="pairs"><thead><tr><th>Account pair</th><th class="count">Events</th></tr></thead><tbody id="pairs"></tbody></table></div></section>
+<section class="card" id="evidencePanel"><div class="card-head"><h2><span class="number">02</span>Evidence desk</h2><span class="badge">SOURCE POSTS</span></div><div class="evidence-head"><div class="pair-title" id="pairTitle">Select a pair</div><div class="subtitle" id="pairDescription" style="padding:0"></div><div class="witness-selector"><label for="witness">Chronological event</label><select id="witness"></select></div></div><div class="evidence-body" id="evidence"></div><div class="evidence-nav"><button id="previousEvent">← Earlier</button><button id="nextEvent">Later →</button></div></section></div>
+<section class="lower" id="experiment"><div class="card"><div class="card-head"><h2><span class="number">03</span>Activity over time</h2></div><div class="subtitle">Analysis-eligible posts · adaptive UTC time bins</div><div class="chart"><svg id="timeline" viewBox="0 0 600 150" role="img" aria-label="Number of posts per UTC hour"></svg></div><div class="split-note" id="timelineNote"></div></div><div class="card"><div class="card-head"><h2><span class="number">04</span>Randomization check</h2><span class="badge">REFERENCE RUN</span></div><div class="subtitle"><label for="referenceType">Fixed comparison</label><select id="referenceType"><option value="content">Content · 28-day author shuffle</option><option value="legacy">Original shared links · hourly author shuffle</option></select></div><div class="subtitle" id="referenceLabel"></div><div class="baseline-summary"><div><div class="big" id="observedBaseline"></div><small>Observed pairs</small></div><div><div class="big" id="shuffledBaseline"></div><small>Mean after shuffling authors</small></div></div><div class="chart"><svg id="baseline" viewBox="0 0 550 150" role="img" aria-label="Number of selected pairs in each randomized repetition"></svg></div><div class="split-note" id="baselineNote"></div></div></section>
+
+<section class="card" id="reviewDesk" hidden aria-label="Real-data validation and review">
+<div class="card-head"><h2>Dataset review desk</h2><span class="badge">HUMAN REVIEW</span></div>
+<div class="review-meta"><p id="qualitySummary"></p><p id="sourceAttribution"></p><p id="samplingLimits"></p><details><summary>Import provenance, filters and data quality</summary><pre id="qualityDetails"></pre></details><details><summary>Validation issues and quarantined records</summary><pre id="qualityIssues"></pre></details><p id="groupingNote"></p></div>
+<div class="review-tools"><input id="reviewSearch" type="search" aria-label="Search review posts" placeholder="Search text or account…"><select id="reviewLanguage" aria-label="Review language"></select><select id="reviewEligibility" aria-label="Analysis eligibility"><option value="">All retained posts</option><option value="ready">Analysis eligible</option><option value="review">Review only</option></select><select id="reviewSort" aria-label="Review order"><option value="accounts">Most accounts first</option><option value="recent">Most recent first</option><option value="unreviewed">Unreviewed first</option></select><select id="reviewFilter" aria-label="Review status filter"><option value="">All review statuses</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="follow_up">Follow up</option><option value="dismissed">Dismissed</option><option value="bookmarked">Bookmarked</option></select></div>
+<div class="review-layout"><div><p id="reviewCount"></p><div id="reviewQueue"></div><button id="reviewPrev">← Previous groups</button> <button id="reviewNext">Next groups →</button></div><div class="review-detail"><h3 id="groupTitle"></h3><p id="groupContext"></p><div id="reviewEditor"><label for="reviewState">Review status</label><select id="reviewState"><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="follow_up">Follow up</option><option value="dismissed">Dismissed</option></select><label><input type="checkbox" id="reviewBookmark"> Bookmark this group</label><label for="reviewNote">Research notes and alternative explanations</label><textarea id="reviewNote" maxlength="10000" placeholder="Record observations, supporting evidence and uncertainty…"></textarea><button id="exportEvidence">Export this group's evidence</button></div><div id="groupEvidence"></div><span id="evidencePaging"></span><button id="groupPrev">← Earlier records</button> <button id="groupNext">Later records →</button></div></div>
+<div class="review-tools"><button id="exportReview">Export review annotations</button><label>Restore review annotations <input id="restoreReview" type="file" accept=".json,application/json"></label><button id="exportImport">Download full import and issues</button></div><p id="reviewMessage" role="status" aria-live="polite">Review notes stay in this browser when storage is available. Export to keep a portable copy. Exports contain source data.</p>
+</section>
+<section class="method" id="method"><div><div class="eyebrow">What the measurement means</div><h3>Repeated co-sharing is a lead to investigate.</h3><p>Similarity measures content resemblance. Time gaps measure temporal proximity. Event counts summarize repeated matches. None is a probability of manipulation, and even identical content does not establish deliberate coordination. Legitimate organizers, syndication and a common news event can produce shared activity.</p><p>Component colors describe graph structure. They do not identify affiliations, controllers, sponsors or political beliefs. This report does not measure persuasion or causal influence.</p><p id="truthNote"></p><p id="eventNote"></p></div><div><div class="eyebrow">A reproducible starting point</div><h3>Small assumptions, visible consequences.</h3><p>Links retain their paths and content parameters; fragments and common tracking parameters are removed. Normalized matching folds Unicode, case and whitespace. Jaccard compares word sets; TF–IDF weights words using the full exported corpus. Optional embeddings can link paraphrases but also quotations, negations and opposing viewpoints. No method detects stance or factual accuracy.</p><p>The content reference shuffles authors within fixed 28-day UTC blocks, retaining block-level author counts and the overall timed content stream. It tests one limited comparison, not intent. Adjusting the controls updates the network; the reference experiment stays at its labeled settings.</p><p>Dataset processing happens in Python. This exported explorer makes no network requests. Open the build-along notebook to reproduce the analysis or import a CSV.</p></div></section>
+<div class="status" id="status" role="status" aria-live="polite"></div><footer class="footer"><span>INFLUENCE OBSERVATORY · EDUCATIONAL RESEARCH PROTOTYPE</span><span>OBSERVATION ≠ ATTRIBUTION</span></footer>
+</main>
+<dialog class="csv-dialog" id="csvDialog"><h2>Explore your own dataset</h2><p>The project includes a CSV importer and a command that builds this explorer from your data. For flexible CSV/JSONL imports use <code>--input</code> with a preset (canonical, zenodo, fivethirtyeight), optional field mapping and explicit timezone assumptions. The original strict CSV command also remains available:</p><pre>python -m influence_observatory --csv posts.csv --out outputs/report.html</pre><p>Required headers:</p><pre>post_id,account_id,timestamp,text,url</pre><p>Use ISO timestamps with a timezone, such as <code>2026-01-12T09:00:00+07:00</code>. The URL can be empty for text-only analysis. The importer checks malformed rows and conflicting IDs. This teaching version accepts up to 10,000 rows.</p><button id="closeDialog">Got it</button></dialog>
+<script id="observatory-data" type="application/json">{"schema_version": 4, "version": "0.5.0", "title": "A proposed park closure \u00b7 fictional policy debate", "synthetic": false, "posts": [{"post_id": "park:p01", "account_id": "resident-a", "timestamp": "2026-04-01T09:00:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "timestamp_seconds": 1775034000.0}, {"post_id": "park:p11", "account_id": "resident-h", "timestamp": "2026-04-01T09:01:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "timestamp_seconds": 1775034060.0}, {"post_id": "park:p12", "account_id": "resident-i", "timestamp": "2026-04-01T09:02:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "timestamp_seconds": 1775034120.0}, {"post_id": "park:p02", "account_id": "resident-b", "timestamp": "2026-04-01T10:00:00+00:00", "text": "Mira said, \u201cI support the park closure to protect wildlife habitat.\u201d I oppose the park closure.", "url": "", "timestamp_seconds": 1775037600.0}, {"post_id": "park:p03", "account_id": "bulletin", "timestamp": "2026-04-02T09:00:00+00:00", "text": "Mira supports the park closure. Jules opposes the park closure.", "url": "", "timestamp_seconds": 1775120400.0}, {"post_id": "park:p04", "account_id": "budget-desk", "timestamp": "2026-04-02T10:00:00+00:00", "text": "The park closure would cost the city $45,000 for fencing.", "url": "", "timestamp_seconds": 1775124000.0}, {"post_id": "park:p05", "account_id": "resident-c", "timestamp": "2026-04-03T09:00:00+00:00", "text": "Oh great, another park closure. What could possibly go wrong?", "url": "", "timestamp_seconds": 1775206800.0}, {"post_id": "park:p06", "account_id": "resident-d", "timestamp": "2026-04-03T11:00:00+00:00", "text": "I favor closing the park to safeguard wildlife habitat.", "url": "", "timestamp_seconds": 1775214000.0}, {"post_id": "park:p07", "account_id": "reader", "timestamp": "2026-04-04T09:00:00+00:00", "text": "https://example.org/park-notice", "url": "https://example.org/park-notice", "timestamp_seconds": 1775293200.0}, {"post_id": "park:p08", "account_id": "resident-e", "timestamp": "2026-04-04T14:00:00+00:00", "text": "I support the park closure only if accessible paths stay open.", "url": "", "timestamp_seconds": 1775311200.0}, {"post_id": "park:p09", "account_id": "resident-f", "timestamp": "2026-04-05T09:00:00+00:00", "text": "I am undecided about the park closure.", "url": "", "timestamp_seconds": 1775379600.0}, {"post_id": "park:p10", "account_id": "resident-g", "timestamp": "2026-04-05T11:00:00+00:00", "text": "I oppose the park closure, but I support the bus lane.", "url": "", "timestamp_seconds": 1775386800.0}], "max_window_seconds": 300, "signals": {}, "reference": null, "analyses": {"normalized": {"evidence": [{"a": "resident-a", "b": "resident-h", "post_a": "park:p01", "post_b": "park:p11", "time_a": 1775034000.0, "time_b": 1775034060.0, "delta_seconds": 60.0, "similarity": 100.0, "method": "normalized", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}, {"a": "resident-a", "b": "resident-i", "post_a": "park:p01", "post_b": "park:p12", "time_a": 1775034000.0, "time_b": 1775034120.0, "delta_seconds": 120.0, "similarity": 100.0, "method": "normalized", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}, {"a": "resident-h", "b": "resident-i", "post_a": "park:p11", "post_b": "park:p12", "time_a": 1775034060.0, "time_b": 1775034120.0, "delta_seconds": 60.0, "similarity": 100.0, "method": "normalized", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}], "method": "normalized", "minimum_similarity": 70, "max_window_seconds": 86400, "comparisons": 3, "corpus_posts": 12, "tfidf_scope": "full supplied corpus; frozen during filtering"}, "jaccard": {"evidence": [{"a": "resident-a", "b": "resident-h", "post_a": "park:p01", "post_b": "park:p11", "time_a": 1775034000.0, "time_b": 1775034060.0, "delta_seconds": 60.0, "similarity": 100.0, "method": "jaccard", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}, {"a": "resident-a", "b": "resident-i", "post_a": "park:p01", "post_b": "park:p12", "time_a": 1775034000.0, "time_b": 1775034120.0, "delta_seconds": 120.0, "similarity": 100.0, "method": "jaccard", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}, {"a": "resident-h", "b": "resident-i", "post_a": "park:p11", "post_b": "park:p12", "time_a": 1775034060.0, "time_b": 1775034120.0, "delta_seconds": 60.0, "similarity": 100.0, "method": "jaccard", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}, {"a": "resident-a", "b": "resident-b", "post_a": "park:p01", "post_b": "park:p02", "time_a": 1775034000.0, "time_b": 1775037600.0, "delta_seconds": 3600.0, "similarity": 75.0, "method": "jaccard", "event_a": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5", "event_b": "b6c8c12c7f34753a3b0e688ebdd87f3ff848fcc59b7c76a45b5fc299e6151eed"}, {"a": "resident-b", "b": "resident-h", "post_a": "park:p02", "post_b": "park:p11", "time_a": 1775037600.0, "time_b": 1775034060.0, "delta_seconds": 3540.0, "similarity": 75.0, "method": "jaccard", "event_a": "b6c8c12c7f34753a3b0e688ebdd87f3ff848fcc59b7c76a45b5fc299e6151eed", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}, {"a": "resident-b", "b": "resident-i", "post_a": "park:p02", "post_b": "park:p12", "time_a": 1775037600.0, "time_b": 1775034120.0, "delta_seconds": 3480.0, "similarity": 75.0, "method": "jaccard", "event_a": "b6c8c12c7f34753a3b0e688ebdd87f3ff848fcc59b7c76a45b5fc299e6151eed", "event_b": "9c4433a390e6efd8b97fdd2501e9e4dafa8336b797789fd8097513afb3f464e5"}], "method": "jaccard", "minimum_similarity": 70, "max_window_seconds": 86400, "comparisons": 22, "corpus_posts": 12, "tfidf_scope": "full supplied corpus; frozen during filtering"}}, "scope": {"start": 1775034000.0, "end": 1775386800.0, "max_window_seconds": 86400, "minimum_similarity": 70, "complete_within_bounds": true}, "semantic": {"unavailable": "Not precomputed. Rebuild with --semantic-model and a local sentence model."}, "event_definition": "Maximum one-to-one matching of distinct normalized text per account pair (canonical URLs for links). Repeated identical content counts once across the selected period.", "defaults": {"method": "jaccard", "similarity": 70, "window_seconds": 86400, "min_events": 3}, "content_reference": null, "ingestion": {"schema_version": 1, "manifest": {"schema_version": 1, "sources": [{"name": "park_policy.jsonl", "sha256": "1f64b2649ac50954e00dcfc8b8f9c9e737bca111b033830b61cea7059ad06ddc", "bytes": 2282}], "config": {"preset": "canonical", "mapping": {"post_id": "post_id", "account_id": "account_id", "timestamp": "timestamp", "text": "text", "url": "url", "language": "language"}, "namespace": "park", "format": "auto", "timestamp_format": "iso", "assume_timezone": null, "start": null, "end": null, "languages": [], "max_records": 10000, "max_scan_rows": 1000000}, "counts": {"scanned_rows": 12, "filtered_rows": 0, "duplicate_rows": 0, "quarantined_rows": 0, "timezone_assumptions": 0, "generated_ids": 0, "retained_records": 12, "analysis_eligible": 12, "review_only": 0}, "source_card": {"kind": "fictional", "title": "A proposed park closure", "citation": "Influence Observatory v0.5 authored civic-policy scenarios, December 2026.", "limits": ["These fictional posts exercise review behavior. The authors, dates, proposal and source link are illustrative."]}, "issue_counts": {}, "languages": {"en": 12}, "dataset_fingerprint": "604af8807b7799add9945261613b154505ef78bb8a0f033fef96131e38877178", "notes": ["No automatic sampling; all selected rows were scanned.", "Duplicate source records collapse; identical text from different posts is preserved.", "Missing/invalid times or accounts remain review-only. Conflicting IDs exclude all versions.", "Source labels stay in raw records, never in the detector inputs."]}, "records": [{"post_id": "park:p01", "source_post_id": "p01", "account_id": "resident-a", "timestamp": "2026-04-01T09:00:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p01", "account_id": "resident-a", "timestamp": "2026-04-01T09:00:00Z", "language": "en", "post_type": "original", "text": "I support the park closure to protect wildlife habitat."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 1}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p02", "source_post_id": "p02", "account_id": "resident-b", "timestamp": "2026-04-01T10:00:00+00:00", "text": "Mira said, \u201cI support the park closure to protect wildlife habitat.\u201d I oppose the park closure.", "url": "", "language": "en", "metadata": {"quote_of": "p01", "post_type": "quote"}, "raw": {"post_id": "p02", "account_id": "resident-b", "timestamp": "2026-04-01T10:00:00Z", "language": "en", "post_type": "quote", "quote_of": "p01", "text": "Mira said, \u201cI support the park closure to protect wildlife habitat.\u201d I oppose the park closure."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 2}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p03", "source_post_id": "p03", "account_id": "bulletin", "timestamp": "2026-04-02T09:00:00+00:00", "text": "Mira supports the park closure. Jules opposes the park closure.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p03", "account_id": "bulletin", "timestamp": "2026-04-02T09:00:00Z", "language": "en", "post_type": "original", "text": "Mira supports the park closure. Jules opposes the park closure."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 3}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p04", "source_post_id": "p04", "account_id": "budget-desk", "timestamp": "2026-04-02T10:00:00+00:00", "text": "The park closure would cost the city $45,000 for fencing.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p04", "account_id": "budget-desk", "timestamp": "2026-04-02T10:00:00Z", "language": "en", "post_type": "original", "text": "The park closure would cost the city $45,000 for fencing."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 4}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p05", "source_post_id": "p05", "account_id": "resident-c", "timestamp": "2026-04-03T09:00:00+00:00", "text": "Oh great, another park closure. What could possibly go wrong?", "url": "", "language": "en", "metadata": {"reply_to": "p04", "post_type": "reply"}, "raw": {"post_id": "p05", "account_id": "resident-c", "timestamp": "2026-04-03T09:00:00Z", "language": "en", "post_type": "reply", "reply_to": "p04", "text": "Oh great, another park closure. What could possibly go wrong?"}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 5}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p06", "source_post_id": "p06", "account_id": "resident-d", "timestamp": "2026-04-03T11:00:00+00:00", "text": "I favor closing the park to safeguard wildlife habitat.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p06", "account_id": "resident-d", "timestamp": "2026-04-03T11:00:00Z", "language": "en", "post_type": "original", "text": "I favor closing the park to safeguard wildlife habitat."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 6}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p07", "source_post_id": "p07", "account_id": "reader", "timestamp": "2026-04-04T09:00:00+00:00", "text": "https://example.org/park-notice", "url": "https://example.org/park-notice", "language": "en", "metadata": {"post_type": "repost"}, "raw": {"post_id": "p07", "account_id": "reader", "timestamp": "2026-04-04T09:00:00Z", "language": "en", "post_type": "repost", "url": "https://example.org/park-notice", "text": "https://example.org/park-notice"}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 7}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p08", "source_post_id": "p08", "account_id": "resident-e", "timestamp": "2026-04-04T14:00:00+00:00", "text": "I support the park closure only if accessible paths stay open.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p08", "account_id": "resident-e", "timestamp": "2026-04-04T14:00:00Z", "language": "en", "post_type": "original", "text": "I support the park closure only if accessible paths stay open."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 8}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p09", "source_post_id": "p09", "account_id": "resident-f", "timestamp": "2026-04-05T09:00:00+00:00", "text": "I am undecided about the park closure.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p09", "account_id": "resident-f", "timestamp": "2026-04-05T09:00:00Z", "language": "en", "post_type": "original", "text": "I am undecided about the park closure."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 9}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p10", "source_post_id": "p10", "account_id": "resident-g", "timestamp": "2026-04-05T11:00:00+00:00", "text": "I oppose the park closure, but I support the bus lane.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p10", "account_id": "resident-g", "timestamp": "2026-04-05T11:00:00Z", "language": "en", "post_type": "original", "text": "I oppose the park closure, but I support the bus lane."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 10}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p11", "source_post_id": "p11", "account_id": "resident-h", "timestamp": "2026-04-01T09:01:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p11", "account_id": "resident-h", "timestamp": "2026-04-01T09:01:00Z", "language": "en", "post_type": "original", "text": "I support the park closure to protect wildlife habitat."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 11}], "quality_flags": [], "analysis_eligible": true}, {"post_id": "park:p12", "source_post_id": "p12", "account_id": "resident-i", "timestamp": "2026-04-01T09:02:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "language": "en", "metadata": {"post_type": "original"}, "raw": {"post_id": "p12", "account_id": "resident-i", "timestamp": "2026-04-01T09:02:00Z", "language": "en", "post_type": "original", "text": "I support the park closure to protect wildlife habitat."}, "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 12}], "quality_flags": [], "analysis_eligible": true}], "issues": []}, "review": {"groups": [{"id": "377178fe7199501b4dd2381f82c347e9fb42915fc78ab755932b33dd944a00b0", "post_ids": ["park:p01", "park:p11", "park:p12"], "representative": "I support the park closure to protect wildlife habitat.", "post_count": 3, "account_count": 3, "first": "2026-04-01T09:00:00+00:00", "last": "2026-04-01T09:02:00+00:00", "review_only": 0, "reason": "3 posts with the same normalized text across 3 known accounts"}, {"id": "0016d051c681ff0267dff205ec7c093bdce86f50f8b046df2b482d9c7db07689", "post_ids": ["park:p04"], "representative": "The park closure would cost the city $45,000 for fencing.", "post_count": 1, "account_count": 1, "first": "2026-04-02T10:00:00+00:00", "last": "2026-04-02T10:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "0ec687dcaad080b5345185584c3194012e2bc215f42a7f89461d8b1c8ed488a8", "post_ids": ["park:p03"], "representative": "Mira supports the park closure. Jules opposes the park closure.", "post_count": 1, "account_count": 1, "first": "2026-04-02T09:00:00+00:00", "last": "2026-04-02T09:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "29b56f9f8b758b8c3f7744da3e3a5da5e11f33fb641bbc942bfc42b854d8ce1b", "post_ids": ["park:p02"], "representative": "Mira said, \u201cI support the park closure to protect wildlife habitat.\u201d I oppose the park closure.", "post_count": 1, "account_count": 1, "first": "2026-04-01T10:00:00+00:00", "last": "2026-04-01T10:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "361aadfd72fae0680fe88acccb5198a1323fcd2e73c2cc6cc7ce4818f48b867b", "post_ids": ["park:p08"], "representative": "I support the park closure only if accessible paths stay open.", "post_count": 1, "account_count": 1, "first": "2026-04-04T14:00:00+00:00", "last": "2026-04-04T14:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "3f1b009a6f4b332deeecf10477d8cd85631e74b9533f29d2e16f258cba0deb44", "post_ids": ["park:p07"], "representative": "https://example.org/park-notice", "post_count": 1, "account_count": 1, "first": "2026-04-04T09:00:00+00:00", "last": "2026-04-04T09:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "56eec74df5349c47c52bfcfe61f0f4f43bb82c7dafad63cbb2fa0644a6863513", "post_ids": ["park:p06"], "representative": "I favor closing the park to safeguard wildlife habitat.", "post_count": 1, "account_count": 1, "first": "2026-04-03T11:00:00+00:00", "last": "2026-04-03T11:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "60c95d1fc666b9c82c6849b69a165a17e5a5c0eefbfdfb7061ae94ff79be6936", "post_ids": ["park:p05"], "representative": "Oh great, another park closure. What could possibly go wrong?", "post_count": 1, "account_count": 1, "first": "2026-04-03T09:00:00+00:00", "last": "2026-04-03T09:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "7621d8b1a074020da879ccc01c7e862eb9d40bf9d5dad95f4160ef0978eab695", "post_ids": ["park:p10"], "representative": "I oppose the park closure, but I support the bus lane.", "post_count": 1, "account_count": 1, "first": "2026-04-05T11:00:00+00:00", "last": "2026-04-05T11:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}, {"id": "b4d9df6bf33e365d883a646d13fa7deba99b6e5144afe31c1be1b2e7c879aeb2", "post_ids": ["park:p09"], "representative": "I am undecided about the park closure.", "post_count": 1, "account_count": 1, "first": "2026-04-05T09:00:00+00:00", "last": "2026-04-05T09:00:00+00:00", "review_only": 0, "reason": "1 posts with the same normalized text across 1 known accounts"}], "grouping": "NFKC, case and whitespace normalization only; not semantic or narrative clusters.", "ranking": "Known account count, then post count, then stable group ID; not a suspicion score."}, "narrative": {"schema_version": "narrative/1", "backend": {"name": "civic-patterns", "revision": "0.5.0-r3", "kind": "local deterministic heuristic", "score_semantics": "categorical pattern match; no probability or numeric confidence"}, "codebook_version": "civic-en/1", "dataset_fingerprint": "604af8807b7799add9945261613b154505ef78bb8a0f033fef96131e38877178", "config": {"max_records": 10000, "max_field_chars": 20000, "start": null, "end": null}, "target_catalog": {"park-closure": {"target": "park closure", "topic": "Park access", "pattern": "(?:park (?:closure|shutdown)|clos(?:e|es|ed|ing|ure of) (?:the |our |a )?park|shut(?:ting)? (?:down )?(?:the |our )park)"}, "bus-lane": {"target": "bus lane", "topic": "Street use", "pattern": "(?:(?:dedicated |protected )?bus lanes?)"}, "transit-fare-increase": {"target": "transit fare increase", "topic": "Transit fares", "pattern": "(?:(?:bus|transit) fare (?:increase|hike)|(?:rais(?:e|ing)|increas(?:e|ing)) (?:the )?(?:bus|transit) fares?)"}, "library-hours-extension": {"target": "longer library hours", "topic": "Library access", "pattern": "(?:longer library hours|(?:extend(?:ed|ing)?|expand(?:ed|ing)?) (?:the )?library hours)"}, "parking-fee": {"target": "parking fee", "topic": "Parking policy", "pattern": "(?:parking (?:fees?|charges?))"}}, "run_id": "run-6f6fb707d171110756dcdbe6f60d97cb6648bd2865919c483bca29341fa5af3c", "records": [{"post_id": "park:p01", "source_post_id": "p01", "account_id": "resident-a", "timestamp": "2026-04-01T09:00:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 1}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-5709f46d5b7742fd3fb34bfd", "label": "I support the park closure to protect wildlife habitat.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}, "stance": "support", "signature": ["action-purpose", "park-closure", "support", "author", "i", "park closure", "protect", "wildlife habitat"], "group_id": "group-babda621f2be093705125734"}], "stances": [{"id": "stance-8304c6db5c92481c9324fee5", "label": "support", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}], "frames": [{"id": "frame-08d887a1fa5e91577b57d3fe", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}], "group_ids": ["group-babda621f2be093705125734"], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p01"}, {"post_id": "park:p02", "source_post_id": "p02", "account_id": "resident-b", "timestamp": "2026-04-01T10:00:00+00:00", "text": "Mira said, \u201cI support the park closure to protect wildlife habitat.\u201d I oppose the park closure.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 2}], "metadata": {"quote_of": "p01", "post_type": "quote", "linked_context": {"quote_of": {"post_id": "park:p01", "account_id": "resident-a", "text": "I support the park closure to protect wildlife habitat."}}}, "quality_flags": [], "post_type": "quote", "context": {"quote_of": "p01", "linked_context": {"quote_of": {"post_id": "park:p01", "account_id": "resident-a", "text": "I support the park closure to protect wildlife habitat."}}}, "topics": ["Park access"], "claims": [{"id": "claim-50e2c159139e0ef5fb3dc8f5", "label": "I support the park closure to protect wildlife habitat.", "target_id": "park-closure", "target": "park closure", "speaker": "Mira", "speaker_role": "attributed", "evidence": {"field": "text", "start": 12, "end": 67, "text": "I support the park closure to protect wildlife habitat."}, "stance": "support", "signature": ["action-purpose", "park-closure", "support", ["attributed", "Mira"], "i", "park closure", "protect", "wildlife habitat"]}, {"id": "claim-ced3cc799aa37e038e0e65c4", "label": "I oppose the park closure.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 69, "end": 95, "text": "I oppose the park closure."}, "stance": "opposition", "signature": ["whole-passage", "park-closure", "opposition", "author", "i oppose the park closure."]}], "stances": [{"id": "stance-0f6f6e1e0b649624b628fe50", "label": "support", "target_id": "park-closure", "target": "park closure", "speaker": "Mira", "speaker_role": "attributed", "evidence": {"field": "text", "start": 12, "end": 67, "text": "I support the park closure to protect wildlife habitat."}}, {"id": "stance-d630c1f8533cec1d0ee9ebbc", "label": "opposition", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 69, "end": 95, "text": "I oppose the park closure."}}], "frames": [{"id": "frame-904a9dfcb930a97d9de174c1", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "Mira", "speaker_role": "attributed", "evidence": {"field": "text", "start": 12, "end": 67, "text": "I support the park closure to protect wildlife habitat."}}], "group_ids": [], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p02"}, {"post_id": "park:p03", "source_post_id": "p03", "account_id": "bulletin", "timestamp": "2026-04-02T09:00:00+00:00", "text": "Mira supports the park closure. Jules opposes the park closure.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 3}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-022f0cdfda4c50f8565f6aa3", "label": "Mira supports the park closure.", "target_id": "park-closure", "target": "park closure", "speaker": "Mira", "speaker_role": "attributed", "evidence": {"field": "text", "start": 0, "end": 31, "text": "Mira supports the park closure."}, "stance": "support", "signature": ["whole-passage", "park-closure", "support", ["attributed", "Mira"], "supports the park closure."]}, {"id": "claim-3a0c87efcd778e616f3fd14b", "label": "Jules opposes the park closure.", "target_id": "park-closure", "target": "park closure", "speaker": "Jules", "speaker_role": "attributed", "evidence": {"field": "text", "start": 32, "end": 63, "text": "Jules opposes the park closure."}, "stance": "opposition", "signature": ["whole-passage", "park-closure", "opposition", ["attributed", "Jules"], "opposes the park closure."]}], "stances": [{"id": "stance-1c1b79d14b59974436b99386", "label": "support", "target_id": "park-closure", "target": "park closure", "speaker": "Mira", "speaker_role": "attributed", "evidence": {"field": "text", "start": 0, "end": 31, "text": "Mira supports the park closure."}}, {"id": "stance-b39cb0ce2e83547cae3f05c9", "label": "opposition", "target_id": "park-closure", "target": "park closure", "speaker": "Jules", "speaker_role": "attributed", "evidence": {"field": "text", "start": 32, "end": 63, "text": "Jules opposes the park closure."}}, {"id": "stance-5fa2b450e331a2416e504bac", "label": "no_explicit_author_stance", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 31, "text": "Mira supports the park closure."}}], "frames": [{"id": "frame-703e342ae469d278c18df075", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "Mira", "speaker_role": "attributed", "evidence": {"field": "text", "start": 0, "end": 31, "text": "Mira supports the park closure."}}], "group_ids": [], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p03"}, {"post_id": "park:p04", "source_post_id": "p04", "account_id": "budget-desk", "timestamp": "2026-04-02T10:00:00+00:00", "text": "The park closure would cost the city $45,000 for fencing.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 4}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-153b37ba23aa41edb9028826", "label": "The park closure would cost the city $45,000 for fencing.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 57, "text": "The park closure would cost the city $45,000 for fencing."}, "stance": "no_explicit_author_stance", "signature": ["whole-passage", "park-closure", "no_explicit_author_stance", "author", "the park closure would cost the city $45,000 for fencing."]}], "stances": [{"id": "stance-0a5a543dc4a7ebec02de3516", "label": "no_explicit_author_stance", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 57, "text": "The park closure would cost the city $45,000 for fencing."}}], "frames": [{"id": "frame-0cd952c8d9e2639fbe65edf0", "label": "problem", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 57, "text": "The park closure would cost the city $45,000 for fencing."}}], "group_ids": [], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p04"}, {"post_id": "park:p05", "source_post_id": "p05", "account_id": "resident-c", "timestamp": "2026-04-03T09:00:00+00:00", "text": "Oh great, another park closure. What could possibly go wrong?", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 5}], "metadata": {"reply_to": "p04", "post_type": "reply", "linked_context": {"reply_to": {"post_id": "park:p04", "account_id": "budget-desk", "text": "The park closure would cost the city $45,000 for fencing."}}}, "quality_flags": [], "post_type": "reply", "context": {"reply_to": "p04", "linked_context": {"reply_to": {"post_id": "park:p04", "account_id": "budget-desk", "text": "The park closure would cost the city $45,000 for fencing."}}}, "topics": ["Park access"], "claims": [], "stances": [{"id": "stance-f57392ecdf44d1240aa764b5", "label": "unclear", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 31, "text": "Oh great, another park closure."}}], "frames": [], "group_ids": [], "analysis_status": "abstained", "abstention_reason": "A position or its scope could not be resolved.", "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p05"}, {"post_id": "park:p06", "source_post_id": "p06", "account_id": "resident-d", "timestamp": "2026-04-03T11:00:00+00:00", "text": "I favor closing the park to safeguard wildlife habitat.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 6}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-00f9e09a4bd74146814949fe", "label": "I favor closing the park to safeguard wildlife habitat.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I favor closing the park to safeguard wildlife habitat."}, "stance": "support", "signature": ["action-purpose", "park-closure", "support", "author", "i", "park closure", "protect", "wildlife habitat"], "group_id": "group-babda621f2be093705125734"}], "stances": [{"id": "stance-86a3432d6768e2ea09880459", "label": "support", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I favor closing the park to safeguard wildlife habitat."}}], "frames": [{"id": "frame-98f4a18276deafd7fba27fe2", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I favor closing the park to safeguard wildlife habitat."}}], "group_ids": ["group-babda621f2be093705125734"], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p06"}, {"post_id": "park:p07", "source_post_id": "p07", "account_id": "reader", "timestamp": "2026-04-04T09:00:00+00:00", "text": "https://example.org/park-notice", "url": "https://example.org/park-notice", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 7}], "metadata": {"post_type": "repost"}, "quality_flags": [], "post_type": "repost", "context": {}, "topics": [], "claims": [], "stances": [], "frames": [], "group_ids": [], "analysis_status": "abstained", "abstention_reason": "Bare share or empty commentary. The author's stance and target are unavailable.", "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p07"}, {"post_id": "park:p08", "source_post_id": "p08", "account_id": "resident-e", "timestamp": "2026-04-04T14:00:00+00:00", "text": "I support the park closure only if accessible paths stay open.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 8}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-a1463931d7da452247ed8e16", "label": "I support the park closure only if accessible paths stay open.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 62, "text": "I support the park closure only if accessible paths stay open."}, "stance": "mixed_conditional", "signature": ["whole-passage", "park-closure", "mixed_conditional", "author", "i support the park closure only if accessible paths stay open."]}], "stances": [{"id": "stance-bc9061eeecffd5e2a6b3581c", "label": "mixed_conditional", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 62, "text": "I support the park closure only if accessible paths stay open."}}], "frames": [{"id": "frame-2dd7cae988d7ae7b2a014bae", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 62, "text": "I support the park closure only if accessible paths stay open."}}], "group_ids": [], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p08"}, {"post_id": "park:p09", "source_post_id": "p09", "account_id": "resident-f", "timestamp": "2026-04-05T09:00:00+00:00", "text": "I am undecided about the park closure.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 9}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-03764b7d45661f85c1019d13", "label": "I am undecided about the park closure.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 38, "text": "I am undecided about the park closure."}, "stance": "explicit_neutrality", "signature": ["whole-passage", "park-closure", "explicit_neutrality", "author", "i am undecided about the park closure."]}], "stances": [{"id": "stance-e2086d93a005ae37a15cffb5", "label": "explicit_neutrality", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 38, "text": "I am undecided about the park closure."}}], "frames": [], "group_ids": [], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p09"}, {"post_id": "park:p10", "source_post_id": "p10", "account_id": "resident-g", "timestamp": "2026-04-05T11:00:00+00:00", "text": "I oppose the park closure, but I support the bus lane.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 10}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access", "Street use"], "claims": [{"id": "claim-6d8bbb110223f218baa54af2", "label": "I oppose the park closure,", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 26, "text": "I oppose the park closure,"}, "stance": "opposition", "signature": ["whole-passage", "park-closure", "opposition", "author", "i oppose the park closure,"]}, {"id": "claim-18d6b0a3aabcf5f4cf0d028d", "label": "I support the bus lane.", "target_id": "bus-lane", "target": "bus lane", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 31, "end": 54, "text": "I support the bus lane."}, "stance": "support", "signature": ["whole-passage", "bus-lane", "support", "author", "i support the bus lane."]}], "stances": [{"id": "stance-96771314c74f1590de130818", "label": "opposition", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 26, "text": "I oppose the park closure,"}}, {"id": "stance-4f88ee4e9859b1f4f508a257", "label": "support", "target_id": "bus-lane", "target": "bus lane", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 31, "end": 54, "text": "I support the bus lane."}}], "frames": [{"id": "frame-41d51c486eeb3c5c50f23cec", "label": "remedy", "target_id": "bus-lane", "target": "bus lane", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 31, "end": 54, "text": "I support the bus lane."}}], "group_ids": [], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p10"}, {"post_id": "park:p11", "source_post_id": "p11", "account_id": "resident-h", "timestamp": "2026-04-01T09:01:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 11}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-724af5dbb877700345a1336f", "label": "I support the park closure to protect wildlife habitat.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}, "stance": "support", "signature": ["action-purpose", "park-closure", "support", "author", "i", "park closure", "protect", "wildlife habitat"], "group_id": "group-babda621f2be093705125734"}], "stances": [{"id": "stance-4ebdc34310bd9f0bc8460c90", "label": "support", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}], "frames": [{"id": "frame-0daebd6437a4dc5af0781cf8", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}], "group_ids": ["group-babda621f2be093705125734"], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p11"}, {"post_id": "park:p12", "source_post_id": "p12", "account_id": "resident-i", "timestamp": "2026-04-01T09:02:00+00:00", "text": "I support the park closure to protect wildlife habitat.", "url": "", "language": "en", "origins": [{"file_index": 0, "file": "park_policy.jsonl", "line": 12}], "metadata": {"post_type": "original"}, "quality_flags": [], "post_type": "original", "context": {}, "topics": ["Park access"], "claims": [{"id": "claim-d1496dca6497cd395090b026", "label": "I support the park closure to protect wildlife habitat.", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}, "stance": "support", "signature": ["action-purpose", "park-closure", "support", "author", "i", "park closure", "protect", "wildlife habitat"], "group_id": "group-babda621f2be093705125734"}], "stances": [{"id": "stance-950580c73e045a2f8cdc36c2", "label": "support", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}], "frames": [{"id": "frame-7621cb11af005e78c6ac686d", "label": "remedy", "target_id": "park-closure", "target": "park closure", "speaker": "author", "speaker_role": "author", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}], "group_ids": ["group-babda621f2be093705125734"], "analysis_status": "analyzed", "abstention_reason": null, "missing": {"account_id": false, "timestamp": false, "language": false}, "source_url": null, "raw_record_ref": "park:p12"}], "groups": [{"id": "group-babda621f2be093705125734", "label": "I support the park closure to protect wildlife habitat.", "kind": "candidate_narrative", "topic": "Park access", "target": "park closure", "representative": {"post_id": "park:p01", "evidence": {"field": "text", "start": 0, "end": 55, "text": "I support the park closure to protect wildlife habitat."}}, "post_ids": ["park:p01", "park:p11", "park:p12", "park:p06"], "claim_ids": ["claim-5709f46d5b7742fd3fb34bfd", "claim-724af5dbb877700345a1336f", "claim-d1496dca6497cd395090b026", "claim-00f9e09a4bd74146814949fe"], "post_count": 4, "account_count": 4, "first_observed": "2026-04-01T09:00:00+00:00", "last_observed": "2026-04-03T11:00:00+00:00", "undated_post_count": 0, "timeline": [{"date": "2026-04-01", "count": 3}, {"date": "2026-04-03", "count": 1}]}], "scope": {"record_count": 12, "sampled": false, "truncated": false, "analysis_language": "English, explicitly identified in source metadata", "status_counts": {"abstained": 2, "analyzed": 10}, "aggregation": "original predictions within the imported corpus and date scope", "offsets": "zero-based Unicode code points; end exclusive, indexed in the named source field", "grouping": "hash-indexed whole propositions or a closed action/purpose paraphrase grammar", "pairwise_comparisons": 0}, "cache_stats": {"enabled": false, "hits": 0, "misses": 12}, "queue": {"unit": "One retained post", "weights": {"ambiguity": 2, "attribution": 1, "coverage": 1}, "definitions": {"ambiguity": "1 for an unclear stance or abstention with a recognized target or share/reply context, 0.5 for other partial analysis, otherwise 0.", "attribution": "1 for multiple speakers or unattributed quoted speech, 0.5 for a quoted, reported, shared or reply context, otherwise 0.", "coverage": "Largest inverse square root of the number of content families sharing a predicted target, label and speaker role. Zero without such an annotation."}, "seed": 17, "normalization": "Weighted mean of component values from 0 to 1.", "scope": "Fixed prediction snapshot. Filters project the existing order.", "diversity": "One post per wording family per round in priority and coverage order; score then post ID within a round.", "chronological_missing": 0, "items": [{"post_id": "park:p01", "family_id": "park:p01", "components": {"ambiguity": 0, "attribution": 0, "coverage": 0.7071067811865475}, "score": 0.17677669529663687, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 2 content family or families."]}, {"post_id": "park:p02", "family_id": "park:p02", "components": {"ambiguity": 0, "attribution": 1, "coverage": 0.7071067811865475}, "score": 0.42677669529663687, "explanation": ["Analysis status analyzed.", "2 speaker/role combinations in the extracted evidence; post type quote.", "The least repeated target/label/role occurs in 2 content family or families."]}, {"post_id": "park:p03", "family_id": "park:p03", "components": {"ambiguity": 0, "attribution": 1, "coverage": 1.0}, "score": 0.5, "explanation": ["Analysis status analyzed.", "3 speaker/role combinations in the extracted evidence; post type original.", "The least repeated target/label/role occurs in 1 content family or families."]}, {"post_id": "park:p04", "family_id": "park:p04", "components": {"ambiguity": 0, "attribution": 0, "coverage": 1.0}, "score": 0.25, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 1 content family or families."]}, {"post_id": "park:p05", "family_id": "park:p05", "components": {"ambiguity": 1, "attribution": 0.5, "coverage": 0}, "score": 0.625, "explanation": ["Analysis status abstained. A stance is unclear.", "1 speaker/role combinations in the extracted evidence; post type reply."]}, {"post_id": "park:p06", "family_id": "park:p06", "components": {"ambiguity": 0, "attribution": 0, "coverage": 0.7071067811865475}, "score": 0.17677669529663687, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 2 content family or families."]}, {"post_id": "park:p07", "family_id": "park:p07", "components": {"ambiguity": 1, "attribution": 0.5, "coverage": 0}, "score": 0.625, "explanation": ["Analysis status abstained.", "0 speaker/role combinations in the extracted evidence; post type repost."]}, {"post_id": "park:p08", "family_id": "park:p08", "components": {"ambiguity": 0, "attribution": 0, "coverage": 1.0}, "score": 0.25, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 1 content family or families."]}, {"post_id": "park:p09", "family_id": "park:p09", "components": {"ambiguity": 0, "attribution": 0, "coverage": 1.0}, "score": 0.25, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 1 content family or families."]}, {"post_id": "park:p10", "family_id": "park:p10", "components": {"ambiguity": 0, "attribution": 0, "coverage": 1.0}, "score": 0.25, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 1 content family or families."]}, {"post_id": "park:p11", "family_id": "park:p01", "components": {"ambiguity": 0, "attribution": 0, "coverage": 0.7071067811865475}, "score": 0.17677669529663687, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 2 content family or families."]}, {"post_id": "park:p12", "family_id": "park:p01", "components": {"ambiguity": 0, "attribution": 0, "coverage": 0.7071067811865475}, "score": 0.17677669529663687, "explanation": ["Analysis status analyzed.", "The least repeated target/label/role occurs in 2 content family or families."]}], "orders": {"priority": ["park:p05", "park:p07", "park:p03", "park:p02", "park:p04", "park:p08", "park:p09", "park:p10", "park:p01", "park:p06", "park:p11", "park:p12"], "coverage": ["park:p03", "park:p04", "park:p08", "park:p09", "park:p10", "park:p01", "park:p02", "park:p06", "park:p05", "park:p07", "park:p11", "park:p12"], "chronological": ["park:p01", "park:p11", "park:p12", "park:p02", "park:p03", "park:p04", "park:p05", "park:p06", "park:p07", "park:p08", "park:p09", "park:p10"], "random": ["park:p06", "park:p05", "park:p03", "park:p08", "park:p10", "park:p11", "park:p04", "park:p12", "park:p02", "park:p01", "park:p07", "park:p09"], "legacy": ["park:p01", "park:p11", "park:p12", "park:p04", "park:p03", "park:p02", "park:p08", "park:p07", "park:p06", "park:p05", "park:p10", "park:p09"]}}}}</script>
+<script>
+"use strict";
+/* Exact browser counterpart of content.relationship_pairs. No network or DOM. */
+(function(root) {
+  'use strict';
+  const cmp = (a,b) => {
+    if(typeof a === 'number') return a-b;
+    const x=Array.from(String(a),c=>c.codePointAt(0)),y=Array.from(String(b),c=>c.codePointAt(0));
+    for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];
+    return x.length-y.length;
+  };
+  const tupleCmp=(a,b)=>{for(let i=0;i<a.length;i++){const c=cmp(a[i],b[i]);if(c)return c;}return 0;};
+  const rank=e=>[-e.similarity,e.delta_seconds,Math.max(e.time_a,e.time_b),e.post_a,e.post_b];
+  function distinctMatches(evidence) {
+    const best=new Map(),adjacent=new Map();
+    for(const e of evidence){
+      const key=JSON.stringify([e.event_a,e.event_b]),old=best.get(key);
+      if(!old||tupleCmp(rank(e),rank(old))<0)best.set(key,e);
+    }
+    for(const e of best.values()){
+      if(!adjacent.has(e.event_a))adjacent.set(e.event_a,[]);
+      adjacent.get(e.event_a).push(e.event_b);
+    }
+    for(const [left,rights] of adjacent)rights.sort((a,b)=>tupleCmp(rank(best.get(JSON.stringify([left,a]))),rank(best.get(JSON.stringify([left,b]))))||cmp(a,b));
+    const leftMatch=new Map(),rightMatch=new Map();
+    for(const first of [...adjacent.keys()].sort(cmp)){
+      const queue=[first],seen=new Set([first]),parents=new Map();let head=0,free=null;
+      while(head<queue.length&&free===null){
+        const left=queue[head++];
+        for(const right of adjacent.get(left)){
+          if(parents.has(right))continue;
+          parents.set(right,left);
+          if(!rightMatch.has(right)){free=right;break;}
+          const other=rightMatch.get(right);
+          if(!seen.has(other)){seen.add(other);queue.push(other);}
+        }
+      }
+      while(free!==null){
+        const left=parents.get(free),previous=leftMatch.has(left)?leftMatch.get(left):null;
+        leftMatch.set(left,free);rightMatch.set(free,left);free=previous;
+      }
+    }
+    return [...leftMatch].map(([l,r])=>best.get(JSON.stringify([l,r])))
+      .sort((a,b)=>tupleCmp([Math.max(a.time_a,a.time_b),a.post_a,a.post_b],[Math.max(b.time_a,b.time_b),b.post_a,b.post_b]));
+  }
+  function relationships(evidence,minimum=3,similarity=70,seconds=86400,start=null,end=null,maxSimilarity=100,includeMaximum=true){
+    if(!Number.isInteger(minimum)||minimum<1||!Number.isFinite(similarity)||similarity<0||similarity>100||!Number.isFinite(seconds)||seconds<0||
+      !Number.isFinite(maxSimilarity)||maxSimilarity<similarity||maxSimilarity>100||typeof includeMaximum!=='boolean'||
+      (start!==null&&!Number.isFinite(start))||(end!==null&&!Number.isFinite(end))||(start!==null&&end!==null&&start>end))throw new Error('Invalid analysis parameters');
+    const groups=new Map();
+    for(const e of evidence){
+      if(e.similarity<similarity||e.similarity>maxSimilarity||(!includeMaximum&&e.similarity===maxSimilarity))continue;
+      if(e.delta_seconds>seconds||(start!==null&&Math.min(e.time_a,e.time_b)<start)||(end!==null&&Math.max(e.time_a,e.time_b)>end))continue;
+      const key=JSON.stringify([e.a,e.b]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e);
+    }
+    const result=[];
+    for(const rows of groups.values()){
+      const events=distinctMatches(rows);
+      if(events.length>=minimum)result.push({a:rows[0].a,b:rows[0].b,matching_events:events.length,evidence:events,candidate_witnesses:rows.length});
+    }
+    return result.sort((a,b)=>b.matching_events-a.matching_events||cmp(a.a,b.a)||cmp(a.b,b.b));
+  }
+  const api={relationships,distinctMatches};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else root.Observatory=api;
+})(globalThis);
+
+const data = JSON.parse(document.getElementById('observatory-data').textContent);
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(data.narrative){
+ document.querySelector('.intro .eyebrow').textContent='Narrative intelligence';
+ document.querySelector('.intro h1').textContent='Claims and their evidence';
+ document.querySelector('.intro p').textContent='Inspect who said what, compare how a proposal is framed and record your review.';
+ $('narrativeLink').hidden=false;
+}
+if(data.accounts){
+ document.querySelector('.intro .eyebrow').textContent='Account histories';
+ document.querySelector('.intro h1').textContent='Accounts in the observed record';
+ document.querySelector('.intro p').textContent='Choose a period, compare source histories and inspect the evidence behind each relationship.';
+ $('accountLink').hidden=false;
+}
+const postMap = new Map(data.posts.map(p => [p.post_id,p]));
+const colors = ['#12877f','#b97b34','#4e78a3','#9274a9','#849443'];
+let selectedKey = '', currentEdges = [], currentComponents = [], pairsPage = 0;
+const pairKey = e => JSON.stringify([e.a,e.b]);
+
+const humanDuration = seconds => seconds>=86400 ? `${+(seconds/86400).toFixed(3)} days` : seconds>=3600 ? `${+(seconds/3600).toFixed(3)} hours` : seconds>=60 ? `${+(seconds/60).toFixed(3)} min` : `${+seconds.toFixed(3)} sec`;
+let activeParams = null;
+function readParameters(){
+ const signal=$('signal').value, win=Number($('window').value),minimum=Number($('threshold').value),sim=Number($('similarity').value);
+ const maxSim=$('maximumSimilarity').valueAsNumber,includeMaximum=$('includeMaximum').checked;
+ const start=$('periodStart').value?Date.parse($('periodStart').value+'Z')/1000:data.scope.start;
+ const end=$('periodEnd').value?Date.parse($('periodEnd').value+'Z')/1000:data.scope.end;
+ if(!data.analyses[signal])throw new Error(data.semantic.unavailable||'This method was not exported.');
+ if(!$('window').value||!Number.isFinite(win)||win<0||win>data.scope.max_window_seconds)throw new Error(`Time gap must be between 0 and ${data.scope.max_window_seconds} seconds for this export.`);
+ if(!Number.isInteger(minimum)||minimum<1)throw new Error('Minimum matching events must be a positive integer.');
+ if(!Number.isFinite(sim)||sim<data.scope.minimum_similarity||sim>100)throw new Error(`This export supports similarity ${data.scope.minimum_similarity}–100. Rebuild with --min-similarity 0 to explore lower scores.`);
+ if(!Number.isFinite(maxSim)||maxSim<0||maxSim>100)throw new Error('Enter a maximum similarity from 0 to 100.');
+ if(maxSim<sim)throw new Error('Maximum similarity must be at least the minimum similarity.');
+ if(!Number.isFinite(start)||!Number.isFinite(end)||start>end)throw new Error('Enter a valid analysis period with start before end.');
+ if(start<data.scope.start||end>data.scope.end)throw new Error('Analysis dates must stay within the available dataset shown above. Blank dates use its full scope.');
+ return {signal,win,minimum,sim,maxSim,includeMaximum,start,end};
+}
+function selectedEdges(p){return Observatory.relationships(data.analyses[p.signal].evidence,p.minimum,p.sim,p.win,p.start,p.end,p.maxSim,p.includeMaximum).map(e=>({...e,shared_objects:e.matching_events}));}
+function scoreRange(p){return `${p.sim} ≤ score ${p.includeMaximum?'≤':'<'} ${p.maxSim}`;}
+function drawHeatmap(){
+ $('heatmapNote').textContent='';
+ if(!activeParams){$('heatmap').textContent='Correct the settings to show sensitivity.';return;}
+ const p=activeParams;
+ if(['url','text','exact','normalized'].includes(p.signal)){
+  $('heatmapNote').textContent=p.maxSim===100 && p.includeMaximum?'This method returns only scores of 100.':'This method returns only scores of 100. The selected upper bound excludes all of them.';
+ }else{
+  $('heatmapNote').textContent='Higher counts can include unrelated content, common news and opposing viewpoints. A minimum of 0 admits zero similarity when the selected range includes it.';
+ }
+ if(data.posts.length>500){$('heatmap').textContent='For larger imports, change the analysis controls to inspect one setting at a time. The full sensitivity grid is skipped to keep the report responsive.';return;}
+ const thresholds=[...new Set([0,30,50,70,90,100,p.sim])].sort((a,b)=>a-b);
+ const windows=[...new Set([60,3600,86400,7*86400,14*86400,30*86400,90*86400,data.scope.max_window_seconds,p.win].filter(w=>w<=data.scope.max_window_seconds))].sort((a,b)=>a-b);
+ let html='<table><thead><tr><th scope="col">Minimum score ↓ / Gap →</th>'+windows.map(w=>`<th scope="col">${humanDuration(w)}</th>`).join('')+'</tr></thead><tbody>';
+ for(const sim of thresholds){html+=`<tr><th scope="row">${sim}</th>`;for(const win of windows){
+  const unsupported=sim<data.scope.minimum_similarity?'below the exported minimum':sim>p.maxSim?'above the selected maximum':'';
+  const count=unsupported?null:selectedEdges({...p,sim,win}).length;
+  const alpha=count===null?0:Math.min(.35,.045+Math.log1p(count)*.05);
+  html+=`<td><button type="button" data-sim="${sim}" data-win="${win}" ${unsupported?'disabled':''} aria-pressed="${sim===p.sim&&win===p.win}" aria-label="${scoreRange({...p,sim})}, gap ${humanDuration(win)}: ${unsupported || count+' relationships'}" style="background:rgba(8,127,121,${alpha})">${count===null?'—':count}</button></td>`;
+ }html+='</tr>';}
+ $('heatmap').innerHTML=html+'</tbody></table>';
+ $('heatmap').querySelectorAll('button:not(:disabled)').forEach(button=>button.addEventListener('click',()=>{$('similarity').value=button.dataset.sim;$('window').value=button.dataset.win;update();}));
+}
+function components(edges) {
+  const adjacent = new Map();
+  for(const e of edges) { if(!adjacent.has(e.a))adjacent.set(e.a,new Set());if(!adjacent.has(e.b))adjacent.set(e.b,new Set());adjacent.get(e.a).add(e.b);adjacent.get(e.b).add(e.a); }
+  const unseen = new Set(adjacent.keys()), result = [];
+  while(unseen.size) { const todo = [[...unseen].sort()[0]], found = new Set();while(todo.length){const n=todo.pop();if(found.has(n))continue;found.add(n);for(const x of adjacent.get(n))if(!found.has(x))todo.push(x);}for(const n of found)unseen.delete(n);result.push([...found].sort()); }
+  return result.sort((a,b)=>b.length-a.length || a[0].localeCompare(b[0]));
+}
+function drawNetwork() {
+  const shown = currentEdges.slice(0,150), groups = components(shown), positions = new Map();
+  const compact=window.innerWidth<760, n=groups.length;
+  const W=compact?340:620, cols=compact?(n<=2?1:2):Math.min(n,3), rows=Math.ceil(n/Math.max(cols,1));
+  const H=compact?Math.min(700,Math.max(260,210*rows)):340;
+  $('network').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('network').style.height=H+'px';
+  groups.forEach((members,index)=>{
+    const cx=(index%cols+.5)*W/cols, cy=(Math.floor(index/cols)+.5)*H/rows;
+    const radius=Math.min(106,W/cols*.31,H/rows*.32);
+    members.forEach((name,i)=>{const angle=-Math.PI/2+i*2*Math.PI/members.length;positions.set(name,{x:cx+radius*Math.cos(angle),y:cy+radius*Math.sin(angle),color:colors[index%colors.length]});});
+  });
+  let html='';
+  if(!shown.length) html=`<text x="${W/2}" y="${H/2-10}" text-anchor="middle" fill="#607175" font-size="14">No pairs meet these settings.</text><text x="${W/2}" y="${H/2+16}" text-anchor="middle" fill="#607175" font-size="11">Try a wider score range, a wider time gap or fewer matching events.</text>`;
+  shown.forEach((e,i)=>{const a=positions.get(e.a),b=positions.get(e.b),active=pairKey(e)===selectedKey;html+=`<g role="button" tabindex="0" data-edge="${i}" aria-label="Inspect ${esc(e.a)} and ${esc(e.b)}"><rect x="${Math.min(a.x,b.x)-7}" y="${Math.min(a.y,b.y)-7}" width="${Math.abs(a.x-b.x)+14}" height="${Math.abs(a.y-b.y)+14}" fill="transparent" pointer-events="none"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${active?'#133b38':a.color}" stroke-opacity="${active?1:.23}" stroke-width="${active?4:Math.min(1+e.shared_objects*.3,5)}"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="13"/><title>${esc(e.a)} ↔ ${esc(e.b)} · ${e.shared_objects} matching events</title></g>`;});
+  [...positions].forEach(([name,p],i)=>{const active=currentEdges.find(e=>pairKey(e)===selectedKey);const selected=active&&(active.a===name||active.b===name);html+=`<g role="button" tabindex="0" data-node="${i}" aria-label="Show pairs for ${esc(name)}"><circle cx="${p.x}" cy="${p.y}" r="${selected?11:8}" fill="${p.color}" stroke="white" stroke-width="3"/><text x="${p.x}" y="${p.y+23}" text-anchor="middle" fill="#526960" font-size="10" font-family="monospace">${esc(name)}</text><title>${esc(name)}</title></g>`;});
+  $('network').innerHTML=html;
+  const activate=(element,fn)=>{element.addEventListener('click',fn);element.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();fn();}});};
+  $('network').querySelectorAll('[data-edge]').forEach(el=>activate(el,()=>selectPair(pairKey(shown[Number(el.dataset.edge)]))));
+  const names=[...positions.keys()];
+  $('network').querySelectorAll('[data-node]').forEach(el=>activate(el,()=>{$('pairSearch').value=names[Number(el.dataset.node)];drawPairs();}));
+  const networkAccounts=new Set(currentEdges.flatMap(e=>[e.a,e.b])).size;
+  $('networkBadge').textContent=`${networkAccounts} ACCOUNTS`;
+  $('networkNote').textContent=(currentEdges.length>150?'Graph shows the top 150 pairs. The table pages through all selected pairs; CSV exports all of them. ':'')+'Connections show co-sharing, not who influenced whom.';
+}
+function drawPairs() {
+  const query=$('pairSearch').value.trim().toLowerCase();
+  const visible=currentEdges.filter(e=>e.a.toLowerCase().includes(query)||e.b.toLowerCase().includes(query));
+  pairsPage=Math.min(pairsPage,Math.max(0,Math.ceil(visible.length/100)-1));
+  const shown=visible.slice(pairsPage*100,(pairsPage+1)*100);
+  $('pairListCount').textContent=`${visible.length} pairs · page ${pairsPage+1} of ${Math.max(1,Math.ceil(visible.length/100))}`;
+  $('pairsPrev').disabled=pairsPage===0;$('pairsNext').disabled=(pairsPage+1)*100>=visible.length;
+  $('pairs').innerHTML=shown.map((e,i)=>`<tr class="${pairKey(e)===selectedKey?'active':''}"><td><button data-pair="${i}">${esc(e.a)} ↔ ${esc(e.b)}</button></td><td class="count">${e.shared_objects}</td></tr>`).join('')||'<tr><td colspan="2">No matching pairs.</td></tr>';
+  $('pairs').querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>selectPair(pairKey(shown[Number(el.dataset.pair)]))));
+}
+function scoreText(score,digits){
+ const display=score.toFixed(digits), rounded=Number(display);
+ // Keep a near-boundary source score distinguishable from a rounded perfect match.
+ if((rounded===100 && score<100) || rounded<activeParams.sim || rounded>activeParams.maxSim ||
+    (!activeParams.includeMaximum && rounded===activeParams.maxSim))return String(score);
+ return display;
+}
+function drawEvidence(){
+ const edge=currentEdges.find(e=>pairKey(e)===selectedKey);
+ if(!edge){$('pairTitle').textContent='No pair selected';$('pairDescription').textContent='Change the settings to find related activity.';$('witness').innerHTML='';$('witness').disabled=true;$('evidence').innerHTML='<div class="empty">Source posts appear here when a pair is selected.</div>';$('previousEvent').disabled=$('nextEvent').disabled=true;return;}
+ $('pairTitle').textContent=`${edge.a} ↔ ${edge.b}`;
+ $('pairDescription').textContent=`${edge.matching_events} distinct matching events from ${edge.candidate_witnesses} eligible post-pair witnesses. Showing one maximum matching in chronological order.`;
+ $('witness').disabled=false;
+ $('witness').innerHTML=edge.evidence.map((e,i)=>`<option value="${i}">${i+1} of ${edge.evidence.length} · ${new Date(Math.max(e.time_a,e.time_b)*1000).toISOString().slice(0,10)} · ${scoreText(e.similarity,1)} similarity</option>`).join('');drawWitness();
+}
+function drawWitness(){
+ const edge=currentEdges.find(e=>pairKey(e)===selectedKey);if(!edge)return;
+ const i=Number($('witness').value)||0,item=edge.evidence[i],a=postMap.get(item.post_a),b=postMap.get(item.post_b);
+ const post=p=>`<article class="post"><div class="post-top"><strong>${esc(p.account_id)}</strong><span>${esc(p.timestamp.replace('T',' '))}</span></div><p>${esc(p.text||'(No text supplied)')}</p><div class="id">SOURCE ID · ${esc(p.post_id)}</div>${p.url?`<a class="id" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Source URL ↗</a>`:''}</article>`;
+ $('evidence').innerHTML=`<div class="metric-row"><span>${esc(item.method)} similarity</span><strong>${scoreText(item.similarity,2)} / 100</strong></div><div class="side-posts">${post(a)}${post(b)}</div><div class="delta"><span>Posting time difference</span><strong>${humanDuration(item.delta_seconds)}</strong></div><div class="interpretation">Similarity, time proximity and repeated activity are observations. They do not establish agreement, motive, sponsorship or deliberate coordination. Review ordinary reposting and shared news as alternative explanations.</div>`;
+ $('previousEvent').disabled=i===0;$('nextEvent').disabled=i===edge.evidence.length-1;
+}
+function selectPair(key){selectedKey=key;drawNetwork();drawPairs();drawEvidence();}
+function update(){
+ $('parameterError').textContent='';
+ try{activeParams=readParameters();currentEdges=selectedEdges(activeParams);}
+ catch(error){activeParams=null;currentEdges=[];$('parameterError').textContent=error.message;}
+ $('similarityLabel').textContent=`${$('similarity').value} / 100`;
+ const win=Number($('window').value);$('windowLabel').textContent=Number.isFinite(win)?humanDuration(win):'';
+ $('windowPreset').value=[...$('windowPreset').options].some(o=>o.value===String(win))?String(win):'custom';
+ currentComponents=components(currentEdges);
+ if(!currentEdges.some(e=>pairKey(e)===selectedKey))selectedKey=currentEdges.length?pairKey(currentEdges[0]):'';
+ $('pairCount').textContent=currentEdges.length.toLocaleString();$('groupCount').textContent=currentComponents.length;
+ $('pairCaption').textContent=activeParams?`${scoreRange(activeParams)} · ${humanDuration(win)} gap · ${activeParams.minimum}+ events`:'Invalid settings';
+ $('download').disabled=!currentEdges.length;
+ const legacy=$('referenceType').value==='legacy',r=legacy?data.reference:data.content_reference;
+ if(!r){$('referenceLabel').textContent='Reference experiments were not run for this export.';drawNetwork();drawPairs();drawEvidence();drawHeatmap();return;}
+ $('referenceLabel').textContent=legacy?`Fixed original reference: 60 seconds · 3 shared links · ${r.repeats} hourly shuffles · full period`:`Fixed reference: ${r.method} ≥ ${r.min_similarity} · ${humanDuration(r.window_seconds)} · ${r.min_events}+ events · ${r.repeats} shuffles · full period`;
+ $('referenceLabel').classList.toggle('ref-difference',!activeParams||activeParams.signal!==(legacy?'url':r.method)||(!legacy&&activeParams.sim!==r.min_similarity)||activeParams.maxSim!==100||!activeParams.includeMaximum||activeParams.win!==r.window_seconds||activeParams.minimum!==(legacy?3:r.min_events)||activeParams.start!==data.scope.start||activeParams.end!==data.scope.end);
+ drawNetwork();drawPairs();drawEvidence();drawHeatmap();
+}
+function charts(){
+  if(!data.posts.length){$('timeline').innerHTML='';$('timelineNote').textContent='No valid timestamps available for analysis.';$('observedBaseline').textContent=$('shuffledBaseline').textContent='Not run';return;}
+  const stamps=data.posts.map(p=>Date.parse(p.timestamp)),lo=Math.floor(Math.min(...stamps)/3600000),hi=Math.floor(Math.max(...stamps)/3600000);
+  const bucketCount=hi-lo+1;
+  // Long imported date ranges are grouped into at most 120 bins to bound rendering.
+  const binHours=Math.max(1,Math.ceil(bucketCount/120)),counts=Array(Math.ceil(bucketCount/binHours)).fill(0);
+  stamps.forEach(t=>counts[Math.floor((Math.floor(t/3600000)-lo)/binHours)]++);
+  const max=Math.max(...counts,1),bar=550/counts.length;
+  $('timeline').innerHTML=`<line x1="30" y1="115" x2="580" y2="115" stroke="#dce2da"/>`+counts.map((c,i)=>`<rect x="${30+i*bar}" y="${115-c/max*85}" width="${Math.max(1,bar-2)}" height="${c/max*85}" fill="#459c87" rx="2"><title>${new Date((lo+i*binHours)*3600000).toISOString()} · ${c} posts / ${binHours}h</title></rect>`).join('')+`<text x="30" y="139" font-size="10" fill="#607175">${new Date(lo*3600000).toISOString().slice(5,16).replace('T',' ')}</text><text x="580" y="139" text-anchor="end" font-size="10" fill="#607175">${new Date((hi+1)*3600000).toISOString().slice(5,16).replace('T',' ')} UTC</text><text x="30" y="17" font-size="10" fill="#607175">Peak bin: ${max} posts</text>`;
+  $('timelineNote').textContent=`${binHours===1?'Hourly':binHours+'-hour'} volume includes all posts, including those without qualifying connections.`;
+  $('timeline').setAttribute('aria-label',`Post volume in ${binHours}-hour UTC bins`);
+  const ref=$('referenceType').value==='legacy'?data.reference:data.content_reference;if(!ref){$('observedBaseline').textContent=$('shuffledBaseline').textContent='Not run';$('baseline').innerHTML='';$('baselineNote').textContent='Optional reference experiments were skipped. No statistical inference is available.';return;}const values=ref.shuffled_edge_counts,m=Math.max(ref.observed_edges,...values,1),step=470/values.length;
+  const y=114-ref.observed_edges/m*85;
+  $('baseline').innerHTML=values.map((v,i)=>`<rect x="${25+i*step}" y="${114-v/m*85}" width="${Math.max(1,step-3)}" height="${v/m*85}" fill="#a7bcb0"><title>Shuffle ${i+1}: ${v} pairs</title></rect>`).join('')+`<line x1="25" y1="${y}" x2="505" y2="${y}" stroke="#16867a" stroke-dasharray="5 4"/><text x="505" y="${Math.max(12,y-6)}" text-anchor="end" fill="#087f79" font-size="10">Observed: ${ref.observed_edges}</text><line x1="25" y1="114" x2="505" y2="114" stroke="#dce2da"/><text x="25" y="138" fill="#607175" font-size="10">Each bar is one author-label shuffle</text>`;
+  $('observedBaseline').textContent=ref.observed_edges;$('shuffledBaseline').textContent=ref.shuffled_mean.toFixed(1);
+  $('baselineNote').textContent=($('referenceType').value==='legacy'?'Hourly author counts are retained. ':'Author counts per 28-day UTC block are retained. ')+'Topic specialization and scheduled events can violate exchangeability. This is a fixed descriptive reference, not statistical significance or intent.';
+}
+function csvCell(value){let text=String(value);if(/^[=+@\-\t\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+function downloadPairs(){
+ const p=activeParams;if(!p)return;
+ const header=['account_a','account_b','distinct_events','window_seconds','method','minimum_similarity','minimum_events','analysis_start_utc','analysis_end_utc','source_post_ids','maximum_similarity','include_maximum'];
+ const rows=currentEdges.map(e=>[e.a,e.b,e.matching_events,p.win,p.signal,p.sim,p.minimum,new Date(p.start*1000).toISOString(),new Date(p.end*1000).toISOString(),[...new Set(e.evidence.flatMap(v=>[v.post_a,v.post_b]))].join(';'),p.maxSim,p.includeMaximum]);
+ const csv=[header,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='observatory_pairs.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent=`Exported ${currentEdges.length} pairs at the selected settings.`;
+}
+function resetAnalysis(){const d=data.defaults;$('signal').value=d.method;$('similarity').value=d.similarity;$('maximumSimilarity').value=d.maximum_similarity??100;$('includeMaximum').checked=d.include_maximum??true;$('window').value=d.window_seconds;$('threshold').value=d.min_events;$('periodStart').value=$('periodEnd').value=$('pairSearch').value='';update();}
+$('datasetTitle').textContent=data.title;$('dataBadge').innerHTML='<i class="dot"></i>'+(data.synthetic || data.ingestion?.manifest.source_card?.kind==='fictional'?'FICTIONAL DATA':'IMPORTED DATA');
+$('postCount').textContent=data.posts.length.toLocaleString();$('accountCount').textContent=new Set(data.posts.map(p=>p.account_id)).size.toLocaleString();
+$('dates').textContent=!data.posts.length?'No analysis-eligible timestamps':new Date(data.scope.start*1000).toISOString()+' → '+new Date(data.scope.end*1000).toISOString();
+$('truthNote').textContent=data.synthetic?'Fictional examples include exact copies, paraphrases, independent convergence, ordinary reposting, shared news, opposing viewpoints and recurring relationships. Evaluation labels are separate from detector inputs. Synthetic performance is not demonstrated real-world accuracy.':'Imported data has no generator labels. Precision and recall cannot be inferred from the graph or randomization check.';
+['signal','window','threshold','similarity','maximumSimilarity','includeMaximum','periodStart','periodEnd'].forEach(id=>$(id).addEventListener('input',update));$('pairSearch').addEventListener('input',()=>{pairsPage=0;drawPairs();});$('witness').addEventListener('change',drawWitness);$('download').addEventListener('click',downloadPairs);
+$('csvHelp').addEventListener('click',()=>$('csvDialog').showModal());$('closeDialog').addEventListener('click',()=>$('csvDialog').close());
+window.addEventListener('resize',drawNetwork);
+$('window').max=data.scope.max_window_seconds;
+for(const option of $('windowPreset').options)if(option.value!=='custom')option.disabled=Number(option.value)>data.scope.max_window_seconds;
+$('windowPreset').addEventListener('change',()=>{if($('windowPreset').value!=='custom'){$('window').value=$('windowPreset').value;update();}else $('window').focus();});
+$('pairsPrev').onclick=()=>{pairsPage--;drawPairs();};$('pairsNext').onclick=()=>{pairsPage++;drawPairs();};
+$('reset').addEventListener('click',resetAnalysis);
+$('referenceType').addEventListener('change',()=>{charts();update();});
+$('previousEvent').addEventListener('click',()=>{$('witness').selectedIndex--;drawWitness();});
+$('nextEvent').addEventListener('click',()=>{$('witness').selectedIndex++;drawWitness();});
+$('eventNote').textContent=data.event_definition+' This is an operational count: differently worded reposts can still inflate it, and repeated identical announcements on different dates are intentionally collapsed.';
+$('scopeNote').textContent=`Complete precomputed evidence within this export: scores ≥ ${data.scope.minimum_similarity}, gaps ≤ ${humanDuration(data.scope.max_window_seconds)}. Both posts must lie in the selected period. TF–IDF weights stay fixed to the full dataset. Rebuild in Python for wider bounds or a different model. `+(data.semantic.unavailable||`Semantic model: ${data.semantic.model}; ${data.semantic.score}.`);
+if(!data.analyses.semantic){$('signal').querySelector('[value="semantic"]').disabled=true;}
+for(const option of $('signal').options)option.disabled=!data.analyses[option.value];
+charts();resetAnalysis();
+/* Review sessions contain human annotations, not inferred labels. No network. */
+(function(root){
+ 'use strict';
+ function validateSession(value, fingerprint, groupIds){
+  if(!value || value.schema_version!==1 || value.dataset_fingerprint!==fingerprint || !Array.isArray(value.items))throw new Error('Review file belongs to a different dataset or schema.');
+  const allowed=new Set(groupIds),seen=new Set();
+  if(value.items.length>allowed.size)throw new Error('Too many review entries.');
+  for(const item of value.items){
+   if(!item || !allowed.has(item.group_id)||seen.has(item.group_id)||!['unreviewed','reviewed','follow_up','dismissed'].includes(item.status)||typeof item.bookmarked!=='boolean'||typeof item.note!=='string'||item.note.length>10000)throw new Error('Invalid review entry.');
+   seen.add(item.group_id);
+  }
+  return value.items.map(i=>({group_id:i.group_id,status:i.status,bookmarked:i.bookmarked,note:i.note}));
+ }
+ root.ObservatoryReview={validateSession};
+ if(typeof module!=='undefined'&&module.exports)module.exports=root.ObservatoryReview;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+function startReviewDesk(){
+ const ingestion=data.ingestion;
+ if(!ingestion)return;
+ const section=$('reviewDesk');section.hidden=false;$('reviewLink').hidden=false;
+ document.querySelector('.stats .label').textContent='Analysis-eligible posts';
+ document.querySelector('.stats small').textContent='Excludes review-only and quarantined records';
+ const records=ingestion.records,groups=data.review.groups,byId=new Map(records.map(r=>[r.post_id,r]));
+ const groupMap=new Map(groups.map(g=>[g.id,g])),fingerprint=ingestion.manifest.dataset_fingerprint;
+ const storageKey='observatory-review-v1:'+fingerprint;
+ let notes=new Map(),pageIndex=0,selected='',evidencePage=0,visible=[];
+ function state(id){return notes.get(id)||{group_id:id,status:'unreviewed',bookmarked:false,note:''};}
+ function notify(message){$('reviewMessage').textContent=message;}
+ function session(){return {schema_version:1,dataset_fingerprint:fingerprint,items:[...notes.values()],
+  view:{query:$('reviewSearch').value,language:$('reviewLanguage').value,eligibility:$('reviewEligibility').value,sort:$('reviewSort').value,status:$('reviewFilter').value},
+  analysis_parameters:activeParams};}
+ function save(){try{localStorage.setItem(storageKey,JSON.stringify(session()));notify('Review saved in this browser. Export a review file to keep a portable copy.');}catch(e){notify('Browser storage unavailable. Export your review file before closing.');}}
+ try{const saved=localStorage.getItem(storageKey);if(saved)notes=new Map(ObservatoryReview.validateSession(JSON.parse(saved),fingerprint,groups.map(g=>g.id)).map(x=>[x.group_id,x]));}
+ catch(e){notify('Stored review could not be loaded. You can restore a compatible exported review file.');}
+ const counts=ingestion.manifest.counts;
+ $('qualitySummary').textContent=`${counts.scanned_rows} rows scanned · ${counts.retained_records} retained · ${counts.analysis_eligible} ready for analysis · ${counts.review_only} review only · ${counts.duplicate_rows} duplicates collapsed · ${counts.quarantined_rows} rows quarantined · ${counts.filtered_rows} filtered out`;
+ $('qualityDetails').textContent=JSON.stringify(ingestion.manifest,null,2);
+ $('qualityIssues').textContent=ingestion.issues.length?JSON.stringify(ingestion.issues.slice(0,100),null,2)+(ingestion.issues.length>100?'\nShowing first 100 issues. Download full import for all.':''):'No row-level validation issues.';
+ const card=ingestion.manifest.source_card;
+ $('sourceAttribution').textContent=card.citation||'User-supplied dataset. Inspect provenance before interpreting results.';
+ $('samplingLimits').textContent=Array.isArray(card.limits)?card.limits.join(' '):String(card.limits||'');
+ $('groupingNote').textContent=data.review.grouping+' '+data.review.ranking+' Filters below affect the review queue only; analysis controls above govern account relationships.';
+ $('reviewLanguage').innerHTML='<option value="">All languages</option>'+[...new Set(records.map(r=>r.language||'unknown'))].sort().map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('');
+ function matches(r){
+  const query=$('reviewSearch').value.trim().toLocaleLowerCase(),language=$('reviewLanguage').value,eligible=$('reviewEligibility').value;
+  return (!query||[r.text,r.account_id,r.source_post_id].join(' ').toLocaleLowerCase().includes(query))&&(!language||(r.language||'unknown')===language)&&(!eligible||(eligible==='ready')===r.analysis_eligible);
+ }
+ function draw(){
+  const filter=$('reviewFilter').value;
+  visible=groups.filter(g=>g.post_ids.some(id=>matches(byId.get(id)))&&(!filter||(filter==='bookmarked'?state(g.id).bookmarked:state(g.id).status===filter)));
+  if($('reviewSort').value==='recent')visible.sort((a,b)=>(b.last||'').localeCompare(a.last||'')||a.id.localeCompare(b.id));
+  if($('reviewSort').value==='unreviewed')visible.sort((a,b)=>(state(a.id).status!=='unreviewed')-(state(b.id).status!=='unreviewed')||b.account_count-a.account_count||b.post_count-a.post_count||a.id.localeCompare(b.id));
+  pageIndex=Math.min(pageIndex,Math.max(0,Math.ceil(visible.length/25)-1));
+  const shown=visible.slice(pageIndex*25,(pageIndex+1)*25);
+  if(!visible.some(g=>g.id===selected)){selected=shown[0]?.id||'';evidencePage=0;}
+  $('reviewCount').textContent=`${visible.length} groups · page ${pageIndex+1} of ${Math.max(1,Math.ceil(visible.length/25))}`;
+  $('reviewQueue').innerHTML=shown.map(g=>`<button class="review-item ${g.id===selected?'chosen':''}" data-group="${g.id}" aria-pressed="${g.id===selected}"><strong>${g.account_count} accounts · ${g.post_count} posts${state(g.id).bookmarked?' · ★':''}</strong><span>${esc((g.representative||'(Link-only post)').slice(0,180))}</span><small>${esc(state(g.id).status.replace('_',' '))}${g.review_only?' · '+g.review_only+' review-only':''}</small></button>`).join('')||'<p>No groups match these review filters.</p>';
+  $('reviewQueue').querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{selected=b.dataset.group;evidencePage=0;draw();});
+  $('reviewPrev').disabled=pageIndex===0;$('reviewNext').disabled=(pageIndex+1)*25>=visible.length;
+  drawDetail();
+ }
+ function drawDetail(){
+  const g=groupMap.get(selected);$('reviewEditor').hidden=!g;
+  if(!g){$('groupEvidence').textContent='Choose a group to inspect original records.';$('groupTitle').textContent='No group selected';return;}
+  const s=state(g.id);$('reviewState').value=s.status;$('reviewBookmark').checked=s.bookmarked;$('reviewNote').value=s.note;
+  $('groupTitle').textContent=g.reason;
+  const matching=g.post_ids.map(id=>byId.get(id)).filter(matches);
+  $('groupContext').textContent=`Showing ${matching.length} posts matching the queue filters out of ${g.post_count} in the full group. ${g.first||'Unknown start'} → ${g.last||'unknown end'}. Grouping does not establish agreement or intent.`;
+  evidencePage=Math.min(evidencePage,Math.max(0,Math.ceil(matching.length/20)-1));
+  $('groupEvidence').innerHTML=matching.slice(evidencePage*20,(evidencePage+1)*20).map(r=>`<article class="post"><div class="post-top"><strong>${esc(r.account_id||'Unknown account')}</strong><span>${esc(r.timestamp||'Unknown / invalid time')}</span></div><p>${esc(r.text||'(No text)')}</p><div class="id">${esc(r.source_post_id)} · ${esc(r.language||'unknown language')} · ${esc(r.metadata.post_type)}</div><p class="quality-flag">${r.analysis_eligible?'Eligible for account/time analysis':'Review only: excluded from account/time analysis'}${r.quality_flags.length?' · '+esc(r.quality_flags.join(', ')):''}</p><details><summary>Original record and provenance</summary><pre>${esc(JSON.stringify({raw:r.raw,metadata:r.metadata,origins:r.origins},null,2))}</pre></details></article>`).join('');
+  $('evidencePaging').textContent=`Evidence page ${evidencePage+1} of ${Math.max(1,Math.ceil(matching.length/20))}`;
+  $('groupPrev').disabled=evidencePage===0;$('groupNext').disabled=(evidencePage+1)*20>=matching.length;
+ }
+ function annotate(){if(!selected)return;notes.set(selected,{group_id:selected,status:$('reviewState').value,bookmarked:$('reviewBookmark').checked,note:$('reviewNote').value});save();}
+ function download(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ ['reviewSearch','reviewLanguage','reviewEligibility','reviewSort','reviewFilter'].forEach(id=>$(id).addEventListener('input',()=>{pageIndex=0;evidencePage=0;draw();}));
+ $('reviewPrev').onclick=()=>{pageIndex--;draw();};$('reviewNext').onclick=()=>{pageIndex++;draw();};
+ $('groupPrev').onclick=()=>{evidencePage--;drawDetail();};$('groupNext').onclick=()=>{evidencePage++;drawDetail();};
+ $('reviewState').onchange=()=>{annotate();draw();};$('reviewBookmark').onchange=()=>{annotate();draw();};$('reviewNote').oninput=annotate;
+ $('exportReview').onclick=()=>download({...session(),provenance:ingestion.manifest},'observatory_review.json');
+ $('exportImport').onclick=()=>download(ingestion,'observatory_import.json');
+ $('exportEvidence').onclick=()=>{const g=groupMap.get(selected);if(!g)return;download({...session(),export_scope:'Selected full normalized-text group, including posts hidden by review filters',provenance:ingestion.manifest,group:g,records:g.post_ids.map(id=>byId.get(id)),interpretation:'Human review evidence; no attribution or intent inferred.'},'observatory_evidence.json');};
+ $('restoreReview').onchange=async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try{
+   if(file.size>10000000)throw new Error('Review file exceeds 10 MB.');
+   const restored=JSON.parse(await file.text());
+   const items=ObservatoryReview.validateSession(restored,fingerprint,groups.map(g=>g.id));
+   const conflicts=items.filter(i=>{
+    const previous=notes.get(i.group_id);
+    return previous && (previous.status!==i.status || previous.note!==i.note || previous.bookmarked!==i.bookmarked);
+   });
+   if(conflicts.length && !window.confirm('This file has different notes or status for '+conflicts.length+' group(s) already reviewed here. Replace those entries with the versions from this file?')){
+    notify('Restore cancelled. Your entries are still available.');return;
+   }
+   for(const item of items)notes.set(item.group_id,item);
+   save();draw();notify('Restored '+items.length+' review entries and kept other groups. Saved filters are available in the file.');
+  }
+  catch(e){notify('Could not restore: '+e.message);}finally{event.target.value='';}
+ };
+ draw();
+}
+
+startReviewDesk();
+/* Offline narrative review. All values from the report and review files are rendered as text. */
+function startNarrativeDesk(report) {
+  const run = report.narrative;
+  if (!run) return;
+  const el = id => document.getElementById(id);
+  el('narrativeDesk').hidden = false;
+  if (el('narrativeLink')) el('narrativeLink').hidden = false;
+
+  const say = (message, error = false) => {
+    el('ndMessage').textContent = message;
+    el('ndMessage').dataset.error = String(error);
+  };
+  const words = value => String(value).replaceAll('_', ' ');
+  const node = (tag, text, cls) => {
+    const item = document.createElement(tag);
+    if (text != null) item.textContent = text;
+    if (cls) item.className = cls;
+    return item;
+  };
+  const btn = (text, fun, cls) => {
+    const item = node('button', text, cls);
+    item.type = 'button';
+    item.onclick = fun;
+    return item;
+  };
+  const labeled = (title, control) => {
+    const label = node('label', title);
+    label.append(control);
+    return label;
+  };
+  const pairOptions = (select, entries, all) => {
+    const previous = select.value;
+    select.replaceChildren();
+    if (all !== undefined) select.append(new Option(all, ''));
+    for (const [key, label] of entries) select.append(new Option(label, key));
+    if ([...select.options].some(option => option.value === previous)) select.value = previous;
+    return select;
+  };
+  function simpleSelect(values) {
+    return pairOptions(node('select'), values.map(v => [v, words(v)]));
+  }
+  const meta = text => node('p', text, 'nd-meta');
+  const raw = (title, value) => {
+    const details = node('details');
+    details.append(node('summary', title), node('pre', JSON.stringify(value, null, 2)));
+    return details;
+  };
+  function compareId(a, b) {
+    const x = [...a], y = [...b];
+    for (let i = 0; i < Math.min(x.length, y.length); i++) {
+      const delta = x[i].codePointAt(0) - y[i].codePointAt(0);
+      if (delta) return delta;
+    }
+    return x.length - y.length;
+  }
+  function verifiedSpan(record, evidence) {
+    const source = evidence?.field === 'text' ? record.text :
+      evidence?.field === 'quoted_text' ? record.context?.quoted_text : null;
+    if (typeof source !== 'string' || typeof evidence.text !== 'string' || !evidence.text ||
+        !Number.isInteger(evidence.start) || !Number.isInteger(evidence.end) ||
+        evidence.start < 0 || evidence.end <= evidence.start) return false;
+    const chars = [...source];
+    return evidence.end <= chars.length && chars.slice(evidence.start, evidence.end).join('') === evidence.text;
+  }
+
+  try {
+    const records = new Map(run.records.map(r => [r.post_id, r]));
+    const groups = new Map(run.groups.map(g => [g.id, g]));
+    const originals = new Map((report.ingestion?.records || []).map(r => [r.post_id, r]));
+    const queue = run.queue;
+    const scores = new Map(queue.items.map(item => [item.post_id, item]));
+    if (!run.run_id || !run.dataset_fingerprint || records.size !== run.records.length ||
+        groups.size !== run.groups.length || !run.schema_version) throw Error('Invalid analysis identity or duplicate record IDs.');
+    for (const record of records.values()) {
+      const ids = new Set();
+      for (const item of [...record.claims, ...record.stances, ...record.frames]) {
+        if (!item.id || ids.has(item.id) || !verifiedSpan(record, item.evidence))
+          throw Error('Invalid annotation identifier or evidence span for ' + record.post_id);
+        ids.add(item.id);
+      }
+      if (record.group_ids.some(id => !groups.has(id))) throw Error('Unknown group reference.');
+    }
+    for (const g of groups.values()) {
+      if (!g.post_ids.every(id => records.has(id)) || !g.post_ids.includes(g.representative.post_id) ||
+          !verifiedSpan(records.get(g.representative.post_id), g.representative.evidence))
+        throw Error('Invalid group evidence for ' + g.id);
+    }
+
+    const STANCES = ['support','opposition','mixed_conditional','explicit_neutrality','no_explicit_author_stance','unclear'];
+    const FRAMES = ['problem','cause','evaluation','remedy'];
+    const states = ['unreviewed','reviewed','deferred'];
+    const storeKey = 'observatory-narrative-review:' + JSON.stringify([run.schema_version, run.dataset_fingerprint, run.run_id]);
+    const sessionType = 'influence-observatory/narrative-review/1';
+    const subjectKey = (kind, owner, item) => JSON.stringify([kind, owner, item]);
+    let events = [], latest = new Map(), weights = {...queue.weights}, validReview = true;
+    let order = 'priority', view = 'Overview', page = 0, selected = '', groupId = '', visible = [];
+    const pageSize = 15;
+    const defaultWorkflow = {status:'unreviewed', bookmarked:false, note:''};
+    const last = (kind, owner, item = '') => latest.get(subjectKey(kind, owner, item));
+    const workflow = id => last('workflow', id)?.value || defaultWorkflow;
+    const str = (s, max = 10000) => typeof s === 'string' && s.length <= max;
+    function validEvent(e) {
+      if (!e || !str(e.id, 128) || !e.id || !str(e.at, 64) || !Number.isFinite(Date.parse(e.at)) ||
+          !str(e.reviewer, 120) || !e.reviewer.trim() || typeof e.item !== 'string') return false;
+      if (e.kind === 'label') {
+        if (!groups.has(e.owner) || e.item !== '') return false;
+      } else if (!records.has(e.owner)) return false;
+      const record = records.get(e.owner);
+      if (e.kind === 'workflow') return e.item === '' && e.action === 'save' && e.value &&
+        states.includes(e.value.status) && typeof e.value.bookmarked === 'boolean' && str(e.value.note);
+      if (e.kind === 'manual') {
+        if (!/^[0-9a-f]{32}$/.test(e.item)) return false;
+        if (e.action === 'reject') return e.value === null;
+        const v = e.value;
+        return e.action === 'correct' && v && (v.kind === 'stance' ? STANCES.includes(v.label) :
+          v.kind === 'frame' && FRAMES.includes(v.label)) && str(v.target,1000) && !!v.target.trim() &&
+          str(v.speaker,1000) && !!v.speaker.trim() && ['author','attributed','unattributed'].includes(v.speaker_role) &&
+          verifiedSpan(record,v.evidence);
+      }
+      const lists = {stance:'stances', frame:'frames'};
+      if (Object.hasOwn(lists, e.kind)) {
+        if (!record[lists[e.kind]].some(a => a.id === e.item)) return false;
+      } else if (e.kind === 'target' || e.kind === 'speaker') {
+        if (![...record.claims,...record.stances,...record.frames].some(a => a.id === e.item)) return false;
+      } else if (e.kind === 'assignment') {
+        if (e.item && !record.group_ids.includes(e.item)) return false;
+      } else if (e.kind !== 'label') return false;
+      if (e.action === 'accept' || e.action === 'reject')
+        return e.value === null && (e.kind !== 'assignment' || !!e.item);
+      if (e.kind === 'speaker') return e.action === 'correct' && e.value && str(e.value.speaker,1000) &&
+        !!e.value.speaker.trim() && ['author','attributed','unattributed'].includes(e.value.speaker_role);
+      if (e.action !== 'correct' || !str(e.value, 1000) || !e.value.trim()) return false;
+      if (e.kind === 'stance') return STANCES.includes(e.value);
+      if (e.kind === 'frame') return FRAMES.includes(e.value);
+      if (e.kind === 'assignment') return groups.has(e.value);
+      return true;
+    }
+    function validateSession(s) {
+      if (s?.format !== sessionType || s.dataset_fingerprint !== run.dataset_fingerprint ||
+          s.run_id !== run.run_id || s.analysis_schema !== run.schema_version)
+        throw Error('Dataset, analysis run or review schema differs. Open the matching report.');
+      if (!Array.isArray(s.events)) throw Error('Missing review history.');
+      const ids = new Set();
+      for (const event of s.events) {
+        if (!validEvent(event) || ids.has(event.id)) throw Error('Invalid or duplicate review event. Existing history was preserved.');
+        ids.add(event.id);
+      }
+      return s.events;
+    }
+    function mergeHistories(local, incoming) {
+      const byId = new Map(local.map(e => [e.id, e]));
+      const bySubject = history => {
+        const map = new Map();
+        for (const e of history) {
+          const key = subjectKey(e.kind, e.owner, e.item);
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(e.id);
+        }
+        return map;
+      };
+      const current = bySubject(local);
+      for (const e of incoming) {
+        const old = byId.get(e.id);
+        if (old && JSON.stringify(old) !== JSON.stringify(e)) throw Error('An event ID contains conflicting values.');
+      }
+      for (const [key, ids] of bySubject(incoming)) {
+        const present = current.get(key) || [];
+        for (let i = 0; i < Math.min(ids.length, present.length); i++) {
+          if (ids[i] !== present[i]) throw Error('Divergent edits to the same item. No events were restored. Export each history for comparison.');
+        }
+      }
+      return [...local, ...incoming.filter(e => !byId.has(e.id))];
+    }
+    function setEvents(newEvents) {
+      events = newEvents;
+      latest = new Map(events.map(e => [subjectKey(e.kind, e.owner, e.item), e]));
+    }
+    function envelope(history = events) {
+      return {format:sessionType, analysis_schema:run.schema_version, dataset_fingerprint:run.dataset_fingerprint,
+        run_id:run.run_id, aggregate_basis:'original predictions', events:history};
+    }
+    function persist(next, message) {
+      let storage;
+      try { storage = window.localStorage; } catch { /* Portable export remains available. */ }
+      let saved;
+      try { saved = storage?.getItem(storeKey); } catch { storage = null; }
+      if (saved) next = mergeHistories(next, validateSession(JSON.parse(saved)));
+      setEvents(next);
+      validReview = true;
+      try {
+        if (!storage) throw Error();
+        storage.setItem(storeKey, JSON.stringify(envelope()));
+        say(message);
+      } catch { say('Changes are in this tab. Browser storage is unavailable. Export review history before closing.', true); }
+      document.dispatchEvent(new CustomEvent('observatory-narrative-review',{detail:{run_id:run.run_id}}));
+    }
+    function makeEvent(kind, owner, item, action, value) {
+      const random = crypto.getRandomValues(new Uint32Array(4));
+      return {id:[...random].map(x => x.toString(16).padStart(8,'0')).join(''), at:new Date().toISOString(),
+        reviewer:el('ndReviewer').value.trim() || 'local reviewer', kind, owner, item, action, value};
+    }
+    function change(kind, owner, item, action, value) {
+      try {
+        const added = [makeEvent(kind, owner, item, action, value)];
+        if (kind !== 'workflow' && kind !== 'label' && workflow(owner).status !== 'reviewed')
+          added.push(makeEvent('workflow', owner, '', 'save', {...workflow(owner), status:'reviewed'}));
+        if (!added.every(validEvent)) throw Error('Supply a valid correction before saving.');
+        persist([...events,...added], 'Review saved. The original prediction and earlier decisions remain in history.');
+        draw();
+      } catch (error) { say(error.message, true); }
+    }
+    try {
+      const saved = localStorage.getItem(storeKey);
+      if (saved) setEvents(validateSession(JSON.parse(saved)));
+    } catch (error) { validReview = false; say('Could not load browser review history. ' + error.message, true); }
+
+    function reviewControl(kind, owner, item, prediction, choices) {
+      const box = node('details');
+      const prior = last(kind, owner, item);
+      const replacement = prior?.action !== 'correct' ? '' : kind === 'assignment' ? groups.get(prior.value).label :
+        kind === 'speaker' ? prior.value.speaker+' ('+prior.value.speaker_role+')' : prior.value;
+      const summary = prior ? 'Reviewed ' + kind + ' · ' + words(prior.action) +
+        (prior.action === 'correct' ? ' → ' + replacement : '') : 'Review ' + kind;
+      box.append(node('summary', summary, prior ? 'nd-overrides' : ''));
+      const control = choices ? pairOptions(node('select'), choices) : node('input');
+      const initial = prior?.action === 'correct' ? prior.value : prediction;
+      if (initial != null) control.value = kind === 'speaker' ? initial.speaker : initial;
+      if (!choices) control.maxLength = 1000;
+      box.append(labeled('Corrected ' + words(kind), control));
+      const role = kind === 'speaker' ? simpleSelect(['author','attributed','unattributed']) : null;
+      if (role) { role.value = initial.speaker_role; box.append(labeled('Corrected speaker role',role)); }
+      const actions = node('div', null, 'nd-actions');
+      if (kind !== 'assignment' || item)
+        actions.append(btn('Accept', () => change(kind, owner, item, 'accept', null)),
+          btn('Reject', () => change(kind, owner, item, 'reject', null)));
+      if (!choices || choices.length) actions.append(btn('Save correction', () => change(kind, owner, item, 'correct',
+        role ? {speaker:control.value.trim(),speaker_role:role.value} : control.value.trim())));
+      box.append(actions);
+      if (prior) box.append(meta('Last edited by ' + prior.reviewer + ' · ' + prior.at));
+      return box;
+    }
+
+    const quoted = evidence => node('blockquote', evidence.text, 'nd-evidence');
+    function manualEditor(record, prior) {
+      const details = node('details',null,'nd-block');
+      const v = prior?.value;
+      details.append(node('summary',v ? 'Reviewer '+v.kind+' · '+words(v.label)+' · '+v.target : 'Add an evidence-grounded reviewer annotation'));
+      if (v) details.append(meta(v.speaker+' ('+words(v.speaker_role)+') · '+prior.reviewer+' · '+prior.at),quoted(v.evidence));
+      const fields = node('div',null,'nd-controls');
+      const kind = simpleSelect(['stance','frame']), label = node('select');
+      kind.value = v?.kind || 'stance';
+      function labels() {
+        pairOptions(label,(kind.value === 'stance' ? STANCES : FRAMES).map(s => [s,words(s)]));
+      }
+      labels(); if (v) label.value = v.label;
+      kind.onchange = labels;
+      const target = node('input'), speaker = node('input'), role = simpleSelect(['author','attributed','unattributed']);
+      target.maxLength = speaker.maxLength = 1000; target.value = v?.target || ''; speaker.value = v?.speaker || '';
+      role.value = v?.speaker_role || 'author';
+      fields.append(labeled('Annotation type',kind),labeled('Reviewer label',label),labeled('Target',target),labeled('Speaker',speaker),labeled('Speaker role',role));
+      const sources = ['text',...(record.context?.quoted_text ? ['quoted_text'] : [])], field = simpleSelect(sources);
+      field.value = v?.evidence.field || 'text';
+      const content = node('textarea');
+      content.readOnly = true; content.rows = 4;
+      const setContent = () => { content.value = field.value === 'text' ? record.text : record.context.quoted_text; };
+      setContent(); field.onchange = setContent;
+      // Textarea offsets are UTF-16; preserve original line endings when mapping back to the source field.
+      const original = () => field.value === 'text' ? record.text : record.context.quoted_text;
+      const prefixUnits = chars => chars.replace(/\r\n?/g,'\n').length;
+      if (v) {
+        const chars = [...original()];
+        content.setSelectionRange(prefixUnits(chars.slice(0,v.evidence.start).join('')),
+          prefixUnits(chars.slice(0,v.evidence.end).join('')));
+      }
+      details.append(fields,labeled('Evidence field',field),labeled('Select the supporting passage in this source text',content));
+      const save = btn('Save reviewer annotation', () => {
+        const sourceText = original(), chars = [...sourceText];
+        let start = -1, end = -1, units = 0;
+        for (let i = 0; i <= chars.length; ) {
+          if (units === content.selectionStart) start = i;
+          if (units === content.selectionEnd) end = i;
+          if (i === chars.length) break;
+          if (chars[i] === '\r' && chars[i+1] === '\n') { units++; i+=2; }
+          else { units+=chars[i].length; i++; }
+        }
+        if (start < 0 || end <= start || !target.value.trim() || !speaker.value.trim()) {
+          say('Supply a target and speaker, then select a nonempty passage in the evidence field.',true);
+          return;
+        }
+        const item = prior?.item || [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2,'0')).join('');
+        change('manual',record.post_id,item,'correct',{kind:kind.value,label:label.value,target:target.value.trim(),
+          speaker:speaker.value.trim(),speaker_role:role.value,
+          evidence:{field:field.value,start,end,text:chars.slice(start,end).join('')}});
+      });
+      details.append(save);
+      if (v) details.append(btn('Reject this reviewer annotation', () => change('manual',record.post_id,prior.item,'reject',null)));
+      return details;
+    }
+    const kindTitle = {stances:'Stance',frames:'Frame',claims:'Claim'};
+    function annotation(record, key, a, editable) {
+      const block = node('div', null, 'nd-block');
+      const term = key === 'claims' ? a.target : words(a.label);
+      block.append(node('strong', kindTitle[key] + ' · ' + (term || 'Unspecified')),
+        meta((key === 'claims' ? '' : 'Target · ' + (a.target || 'Unspecified') + '  |  ') +
+          'Speaker · ' + a.speaker + ' (' + words(a.speaker_role) + ')'), quoted(a.evidence),
+        meta(a.evidence.field + ' [' + a.evidence.start + ', ' + a.evidence.end + ') · Unicode code points'));
+      if (editable) {
+        const kind = {stances:'stance',frames:'frame',claims:'target'}[key];
+        const options = key === 'stances' ? STANCES : key === 'frames' ? FRAMES : null;
+        block.append(reviewControl(kind, record.post_id, a.id, key === 'claims' ? a.target : a.label,
+          options?.map(v => [v,words(v)])));
+        if (kind !== 'target') block.append(reviewControl('target',record.post_id,a.id,a.target));
+        block.append(reviewControl('speaker',record.post_id,a.id,{speaker:a.speaker,speaker_role:a.speaker_role}));
+      }
+      return block;
+    }
+    function source(record) {
+      const box = node('div');
+      box.append(node('h4', record.post_id), meta([record.account_id || 'Unknown account',record.timestamp || 'Missing timestamp',
+        record.language || 'Unknown language',words(record.post_type || 'unknown')].join(' · ')),
+        node('blockquote', record.text || '(No post text supplied)', 'nd-evidence'));
+      for (const [key,val] of Object.entries(record.context || {})) {
+        if (key === 'linked_context' && val && typeof val === 'object') {
+          for (const [relation, linked] of Object.entries(val)) {
+            const context = node('details');
+            context.append(node('summary', words(relation) + ' · ' + linked.post_id),
+              meta('Linked source record · ' + (linked.account_id || 'Unknown account')),
+              quoted({text:linked.text || '(No post text supplied)'}));
+            box.append(context);
+          }
+          continue;
+        }
+        if (!val || typeof val !== 'string') continue;
+        if (key === 'quoted_text' || key === 'parent_text') box.append(meta(words(key)), quoted({text:val}));
+        else box.append(meta(words(key) + ' · ' + val));
+      }
+      if (record.source_url) {
+        let url;
+        try { url = new URL(record.source_url); } catch { /* The raw field remains in provenance. */ }
+        if (url && ['http:','https:'].includes(url.protocol) && !url.username && !url.password) {
+          const link = node('a','Open original source'); link.href = url.href;
+          link.target = '_blank'; link.rel = 'noopener noreferrer'; box.append(link);
+        }
+      }
+      return box;
+    }
+    const allTargets = r => [...new Set([...r.claims,...r.stances,...r.frames].map(a => a.target).filter(Boolean))];
+    const uniq = values => [...new Set(values)].sort(compareId);
+    const fields = [
+      ['Topic',r => r.topics], ['Group',r => r.group_ids], ['Target',allTargets], ['Stance',r => r.stances.map(a => a.label)],
+      ['Frame',r => r.frames.map(a => a.label)], ['Language',r => [r.language || '(unknown)']], ['Analysis',r => [r.analysis_status]]
+    ];
+    for (const [name, values] of fields) {
+      const s = node('select'); s.id = 'ndFilter' + name;
+      const keys = uniq(run.records.flatMap(values));
+      pairOptions(s, keys.map(v => [v,name === 'Group' ? groups.get(v).label : words(v)]),'All');
+      el('ndFilterFields').append(labeled(name === 'Group' ? 'Narrative or claim group' : name, s));
+    }
+    for (const [id,title,type] of [['Start','From date (UTC)','date'],['End','Through date (UTC)','date'],['Search','Post, account or text','search']]) {
+      const input = node('input'); input.type = type; input.id = 'ndFilter' + id;
+      el('ndFilterFields').append(labeled(title, input));
+    }
+    function filtered(r) {
+      for (const [name, values] of fields) {
+        const filter = el('ndFilter' + name).value;
+        if (filter && !values(r).includes(filter)) return false;
+      }
+      const target = el('ndFilterTarget').value;
+      if (target) {
+        const stance = el('ndFilterStance').value, frame = el('ndFilterFrame').value;
+        if (stance && !r.stances.some(a => a.target === target && a.label === stance)) return false;
+        if (frame && !r.frames.some(a => a.target === target && a.label === frame)) return false;
+      }
+      const start = el('ndFilterStart').value, end = el('ndFilterEnd').value;
+      const date = r.timestamp?.slice(0,10);
+      if ((start || end) && !date || start && date < start || end && date > end) return false;
+      const search = el('ndFilterSearch').value.toLowerCase();
+      return !search || [r.post_id,r.account_id,r.text].join(' ').toLowerCase().includes(search);
+    }
+    const componentNames = Object.keys(queue.weights);
+    const defaultWeights = () => componentNames.every(name => weights[name] === queue.weights[name]);
+    function weighted(item) {
+      let sum = 0, total = 0;
+      for (const key of componentNames) { sum += weights[key] * item.components[key]; total += weights[key]; }
+      return sum / total;
+    }
+    function ranked() {
+      if (order !== 'priority' || defaultWeights()) return queue.orders[order];
+      const sorted = [...scores.values()].sort((a,b) => weighted(b)-weighted(a) || compareId(a.post_id,b.post_id));
+      const seen = new Map(), depths = new Map();
+      for (const item of sorted) {
+        const depth = seen.get(item.family_id) || 0;
+        depths.set(item.post_id, depth); seen.set(item.family_id, depth+1);
+      }
+      return sorted.sort((a,b) => depths.get(a.post_id)-depths.get(b.post_id) ||
+        weighted(b)-weighted(a) || compareId(a.post_id,b.post_id)).map(i => i.post_id);
+    }
+    const preview = (s, n=95) => [...s].length <= n ? s : [...s].slice(0,n).join('') + '…';
+    const postTitle = r => r.post_id + ' · ' + preview(r.text || '(No text)', 72);
+    function choosePost(id) {
+      selected = id; order = 'priority'; el('ndOrder').value = order; el('ndReviewFilter').value = '';
+      const shown = new Set(visible.map(r => r.post_id));
+      page = Math.max(0,Math.floor(ranked().filter(pid => shown.has(pid)).indexOf(id)/pageSize));
+      switchView('Review');
+    }
+    function drawOverview() {
+      const memberIds = new Set(visible.map(r => r.post_id));
+      const active = run.groups.filter(g => g.post_ids.some(id => memberIds.has(id)));
+      const topics = uniq(visible.flatMap(r => r.topics));
+      const list = el('ndGroupList');
+      list.replaceChildren(node('h3','Recurring propositions and candidate narratives'),
+        meta('Topics in this view · ' + (topics.join(', ') || 'None identified') +
+          '. Group labels and counts use original predictions. Reviewer decisions are displayed alongside them.'));
+      if (!active.some(g => g.id === groupId)) groupId = active[0]?.id || '';
+      for (const g of active) {
+        const item = btn(g.label, () => { groupId = g.id; drawOverview(); }, 'nd-row');
+        item.setAttribute('aria-pressed', String(g.id === groupId));
+        item.append(node('span', words(g.kind) + ' · ' + g.post_ids.filter(id => memberIds.has(id)).length + ' matching posts of ' + g.post_count));
+        list.append(item);
+      }
+      const detail = el('ndGroupDetail'); detail.replaceChildren();
+      if (!groupId) { detail.append(meta('No recurring group in this view. Open the review queue to inspect individual and unassigned posts.')); return; }
+      const g = groups.get(groupId), rep = records.get(g.representative.post_id);
+      detail.append(node('h4',g.label), meta('Topic · ' + g.topic + '  |  ' + words(g.kind) +
+        '  |  Full group · ' + g.post_count + ' posts · ' + g.account_count + ' known accounts'),
+        meta('First observed in this dataset · ' + (g.first_observed || 'Undated') + '  |  Last observed · ' + (g.last_observed || 'Undated')),
+        node('h4','Representative passage (full group)'), quoted(g.representative.evidence), meta(rep.post_id),
+        reviewControl('label',g.id,'',g.label), node('h4','Observed timeline (full group, UTC)'));
+      const time = node('div',null,'nd-chips');
+      for (const t of g.timeline) time.append(node('span',t.date + ' · ' + t.count));
+      if (!g.timeline.length) time.append(meta('No dated evidence.'));
+      detail.append(time, node('h4','Related posts matching filters'));
+      const listPosts = node('div',null,'nd-list');
+      const chron = g.post_ids.filter(id => memberIds.has(id)).map(id => records.get(id)).sort((a,b) =>
+        compareId(a.timestamp || '\uffff', b.timestamp || '\uffff') || compareId(a.post_id,b.post_id));
+      for (const r of chron) listPosts.append(btn((r.timestamp || 'Undated') + ' · ' + postTitle(r), () => choosePost(r.post_id), 'nd-row'));
+      detail.append(listPosts);
+    }
+
+    function drawDetail(record) {
+      const detail = el('ndPostDetail'); detail.replaceChildren();
+      if (!record) { detail.append(meta('Choose a matching post to inspect its evidence.')); return; }
+      const id = record.post_id, item = scores.get(id);
+      detail.append(node('h3','Post evidence'),source(record),
+        meta(words(record.analysis_status) + (record.abstention_reason ? ' · ' + words(record.abstention_reason) : '')));
+      if (item) {
+        detail.append(node('h4','Review priority · ' + weighted(item).toFixed(3)));
+        const parts = node('div',null,'nd-chips');
+        for (const key of componentNames) parts.append(node('span',key + ' ' + item.components[key] + ' × ' + weights[key]));
+        detail.append(parts,meta(item.explanation.join(' · ')));
+      }
+      detail.append(raw('Original record and provenance', originals.get(id) || record),node('h4','Predicted annotations'));
+      for (const key of ['claims','stances','frames'])
+        for (const a of record[key]) detail.append(annotation(record,key,a,true));
+      if (!record.claims.length && !record.frames.length && !record.stances.length)
+        detail.append(meta('No supported annotation for this post.'));
+      for (const e of latest.values()) {
+        if (e.kind === 'manual' && e.owner === id && e.action !== 'reject')
+          detail.append(manualEditor(record,e));
+      }
+      if (record.text || record.context?.quoted_text) detail.append(manualEditor(record,null));
+      detail.append(node('h4','Narrative and claim-group assignments'));
+      const choices = run.groups.map(g => [g.id,g.label]);
+      for (const gid of record.group_ids) detail.append(node('p',groups.get(gid).label),
+        reviewControl('assignment',id,gid,gid,choices));
+      if (!record.group_ids.length) {
+        detail.append(meta('Unassigned in the original analysis.'));
+        if (choices.length) detail.append(reviewControl('assignment',id,'',choices[0][0],choices));
+      }
+      detail.append(node('h4','Post review'));
+      const w = workflow(id), status = simpleSelect(states), bookmark = node('input'), notes = node('textarea');
+      status.id = 'ndPostStatus'; status.value = w.status; bookmark.type = 'checkbox'; bookmark.id = 'ndBookmark';
+      bookmark.checked = w.bookmarked; notes.id = 'ndNote'; notes.maxLength = 10000; notes.value = w.note;
+      const mark = node('label'); mark.append(bookmark,document.createTextNode(' Bookmark post'));
+      detail.append(labeled('Status',status),mark,labeled('Notes and alternative interpretations',notes),
+        btn('Save post review', () => change('workflow',id,'','save',{status:status.value,bookmarked:bookmark.checked,note:notes.value})),
+        raw('Review history for this post', events.filter(e => e.owner === id && e.kind !== 'label')));
+    }
+    function drawQueue() {
+      const matches = new Set(visible.map(r => r.post_id)), filter = el('ndReviewFilter').value;
+      const all = ranked().filter(id => matches.has(id) && (!filter || (filter === 'bookmarked' ? workflow(id).bookmarked : workflow(id).status === filter)));
+      page = Math.min(page,Math.max(0,Math.ceil(all.length/pageSize)-1));
+      const slice = all.slice(page*pageSize,(page+1)*pageSize);
+      if (!slice.includes(selected)) selected = slice[0] || '';
+      el('ndQueueCount').textContent = all.length + ' posts · page ' + (page+1) + ' of ' + Math.max(1,Math.ceil(all.length/pageSize)) +
+        (order === 'chronological' ? ' · Missing timestamps excluded.' : '') + (order === 'random' ? ' · Seed ' + queue.seed : '');
+      const list = el('ndQueueList'); list.replaceChildren();
+      for (const id of slice) {
+        const r = records.get(id), w = workflow(id);
+        const item = btn(preview(r.text || '(No post text)'), () => { selected = id; drawQueue(); }, 'nd-row');
+        item.dataset.postId = id; item.setAttribute('aria-pressed',String(selected === id));
+        item.append(node('span',r.post_id + ' · ' + w.status + (w.bookmarked ? ' · Bookmarked' : '') +
+          ' · Review priority ' + weighted(scores.get(id)).toFixed(3))); list.append(item);
+      }
+      if (!all.length) list.append(meta('No posts match this ordering and filters.'));
+      el('ndPrev').disabled = page === 0; el('ndNext').disabled = (page+1)*pageSize >= all.length;
+      drawDetail(records.get(selected));
+    }
+    function compareEvidence(target,id) {
+      target.replaceChildren();
+      if (!id) { target.append(meta('No matching post available for this comparison.')); return; }
+      const record = records.get(id); target.append(source(record));
+      if (!record.frames.length) target.append(meta('No frame component extracted · ' + words(record.analysis_status)));
+      for (const a of record.frames) target.append(annotation(record,'frames',a,false));
+      target.append(btn('Open post in review queue', () => choosePost(id)));
+    }
+    function drawCompare() {
+      const topic = el('ndCompareTopic');
+      pairOptions(topic,uniq(visible.flatMap(r => r.topics)).map(t => [t,t]));
+      const members = visible.filter(r => r.topics.includes(topic.value));
+      const left = el('ndLeft'), right = el('ndRight');
+      pairOptions(left,members.map(r => [r.post_id,postTitle(r)]));
+      const previousRight = right.value;
+      pairOptions(right,members.filter(r => r.post_id !== left.value).map(r => [r.post_id,postTitle(r)]));
+      if (left.value && right.value !== previousRight) {
+        const functions = r => uniq(r.frames.map(f => f.label)).join('|');
+        const first = functions(records.get(left.value));
+        const other = members.find(r => r.post_id !== left.value && r.frames.length && functions(r) !== first);
+        if (other) right.value = other.post_id;
+      }
+      el('ndCompareCount').textContent = members.length + ' matching posts in this topic · Source passages and original frame predictions';
+      compareEvidence(el('ndLeftEvidence'),left.value); compareEvidence(el('ndRightEvidence'),right.value);
+    }
+    function draw() {
+      visible = run.records.filter(filtered);
+      el('ndCount').textContent = visible.length + ' of ' + records.size + ' records match the evidence filters · Filters use original predictions.';
+      const reviewed = run.records.filter(r => workflow(r.post_id).status === 'reviewed').length;
+      const deferred = run.records.filter(r => workflow(r.post_id).status === 'deferred').length;
+      el('ndProgress').textContent = reviewed + ' reviewed · ' + deferred + ' deferred · ' + (records.size-reviewed-deferred) + ' unreviewed · full run';
+      if (view === 'Overview') drawOverview();
+      if (view === 'Review') drawQueue();
+      if (view === 'Compare') drawCompare();
+    }
+    function switchView(next) {
+      view = next;
+      for (const name of ['Overview','Review','Compare']) {
+        el('nd'+name).hidden = view !== name;
+        el('nd'+name+'Tab').setAttribute('aria-pressed',String(view === name));
+      }
+      draw();
+    }
+    for (const name of ['Overview','Review','Compare']) el('nd'+name+'Tab').onclick = () => switchView(name);
+    for (const element of el('ndFilterFields').querySelectorAll('input,select')) {
+      element.addEventListener(element.type === 'search' ? 'input' : 'change', () => {page = 0; draw();});
+    }
+    el('ndClear').onclick = () => {for (const f of el('ndFilterFields').querySelectorAll('input,select')) f.value=''; page=0; draw();};
+    el('ndOrder').onchange = () => {order = el('ndOrder').value; page = 0; draw();};
+    el('ndReviewFilter').onchange = () => {page = 0; draw();};
+    el('ndPrev').onclick = () => {page--; drawQueue();};
+    el('ndNext').onclick = () => {page++; drawQueue();};
+    for (const id of ['ndCompareTopic','ndLeft','ndRight']) el(id).onchange = drawCompare;
+    const reviewer = node('input'); reviewer.id = 'ndReviewer'; reviewer.maxLength = 120; reviewer.placeholder = 'local reviewer';
+    el('ndProgress').after(labeled('Reviewer name for new decisions',reviewer));
+    for (const key of componentNames) {
+      const input = node('input'); input.type = 'number'; input.step = 'any'; input.min = '0'; input.max = '100'; input.value = weights[key]; input.id = 'ndWeight'+key;
+      const label = labeled(words(key),input); label.append(meta(queue.definitions[key])); el('ndWeights').append(label);
+    }
+    el('ndApplyWeights').onclick = () => {
+      const values = Object.fromEntries(componentNames.map(k => [k,el('ndWeight'+k).valueAsNumber]));
+      if (Object.values(values).some(v => !Number.isFinite(v) || v<0 || v>100) || !Object.values(values).some(v => v>0))
+        return say('Use weights between 0 and 100, with at least one positive value.',true);
+      weights = values; order = 'priority'; el('ndOrder').value = order; page = 0; draw(); say('Updated review priority for the full run.');
+    };
+    function download(value, filename) {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));
+      const link = node('a'); link.href = url; link.download = filename; link.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+    }
+    el('ndExportReview').onclick = () => download(envelope(),'narrative-review.json');
+    el('ndExportEvidence').onclick = () => download({
+      format:'influence-observatory/narrative-evidence/1', export_scope:'all records, original predictions and complete review history',
+      aggregate_basis:'original predictions', review_view:{order, weights, seed:queue.seed, full_order:ranked()},
+      analysis:run, source_import:report.ingestion, review:envelope()
+    },'narrative-evidence.json');
+    el('ndRestore').onchange = async event => {
+      const input = event.target, file = input.files[0];
+      if (!file) return;
+      try {
+        const imported = validateSession(JSON.parse(await file.text()));
+        const next = mergeHistories(events, imported);
+        const added = next.length-events.length;
+        persist(next, 'Restored compatible history · ' + added + ' new events.'); draw();
+      } catch (error) { say('Restore failed. ' + error.message,true); }
+      input.value = '';
+    };
+    const card = report.ingestion?.manifest?.source_card;
+    el('ndScope').textContent = (card?.kind === 'fictional' ? 'Fictional fixture · ' : '') +
+      (card?.title || report.title || 'Imported dataset') + ' · ' + records.size + ' source records · ' + run.groups.length +
+      (run.groups.length === 1 ? ' recurring group. ' : ' recurring groups. ') +
+      'Local heuristic analysis of explicitly expressed English policy positions.';
+    el('ndProvenance').textContent = JSON.stringify({run_id:run.run_id,dataset_fingerprint:run.dataset_fingerprint,
+      schema_version:run.schema_version,backend:run.backend,codebook_version:run.codebook_version,config:run.config,
+      scope:run.scope,cache_stats:run.cache_stats},null,2);
+    globalThis.ObservatoryNarrativeDesk = {
+      getReview: () => validReview ? JSON.parse(JSON.stringify(envelope())) : null,
+      openPost(id) {
+        if (!records.has(id)) return false;
+        for (const f of el('ndFilterFields').querySelectorAll('input,select')) f.value = '';
+        visible = run.records; choosePost(id);
+        el('ndPostDetail').scrollIntoView({block:'start'}); return true;
+      }
+    };
+    draw();
+  } catch (error) {
+    el('ndContent').hidden = true;
+    say('Narrative analysis could not be opened. ' + error.message,true);
+  }
+}
+
+startNarrativeDesk(data);
+
+</script>
+</body></html>

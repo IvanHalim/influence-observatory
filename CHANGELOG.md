@@ -1,3 +1,51 @@
+# v0.6.2 — 12 December 2026
+
+- Added a ready-to-open UK Parliament case that connects account histories, narrative evidence and post comparisons in one offline report.
+- Included 249 publications from six accounts on Bluesky and Mastodon and 526 dated observations. The source card records the collection window, scope of follow lists and hashes of the frozen inputs.
+- Added a guide to real examples, including matching Commons Library research announcements, parliamentary agenda notices and institutional reposts.
+- Added a parliamentary business narrative profile with source-linked, curated readings of selected committee notices and summit statements.
+- Included frozen semantic embeddings from a pinned MiniLM model. The report can reproduce its semantic post comparisons offline from these vectors and the exact source text.
+- Added checks for byte-identical offline builds of both account workspaces and Chromium tests of the parliamentary case.
+
+# v0.6.1 — 12 December 2026
+
+- Added an offline [workspace guide](Workspace_Guide.html) with worked examples and a screenshot of the post-similarity controls.
+- Added an adjustable upper bound to post similarity in the offline explorers. The upper endpoint can be excluded to keep near matches while hiding perfect scores. Evidence, network counts, parameter sensitivity and CSV export use the same selection.
+- Included Jaccard and TF–IDF post comparisons in the fictional account demo.
+
+# v0.6.0 — 12 December 2026
+
+- Added a dedicated offline account workspace with scoped histories, evidence-grounded profiles, comparisons and portable review state.
+- Added optional observation imports for typed actions, dated count measurements and follow snapshots with coverage declarations.
+- Added independently computed content, sharing and timing groups, direct-follow views and two neighbor-overlap projections.
+- Added an opt-out experimental within-account comparison of published statements with separate contextual and reviewer outcomes.
+- Added a fictional account study, blind annotation packet, executed notebook, browser tests, benchmarks and a source release.
+
+# v0.5.0 — 12 December 2026
+
+- Added an offline English civic-proposal analysis with speaker-specific stances, exact evidence, four framing functions, recurring claim groups and candidate narratives.
+- Integrated a post review queue with configurable weights, same-issue comparison, persistent reviewer corrections, conflict-aware restore and full-run exports.
+- Added a fictional park debate, executed narrative notebook, independent target-recovery probe, blind annotation packet, reproducible benchmarks and browser interaction suite.
+- Preserved the report's relationship schema and previous evidence computations. Canonical imports now retain optional context and resolve supplied references within the same import.
+- See [v0.5 validation](V05_VALIDATION_REPORT.md) for exercised behavior and the measured scope of the baseline.
+
+# v0.4.0 — 2 December 2026
+
+- Added streaming canonical, FiveThirtyEight and Zenodo CSV/JSONL import adapters;
+  field mapping, explicit timezones, filters, provenance and visible quality issues.
+- Preserved raw records; separated review-only records from detector inputs; excluded
+  all conflicting ID versions and preserved repeated posts as distinct evidence.
+- Added a real-data review desk, normalized-text grouping, pagination, search/filters,
+  notes, bookmarks, statuses, local persistence, review restore and evidence exports.
+- Bundled a pinned, attributed 2,000-row Honduras convenience extract and an executed
+  14-cell real-data notebook, alongside the updated original 52-cell notebook.
+- Added selectable analysis methods, optional reference runs, bounded large-data UI,
+  and minimum-event metadata in CSV exports.
+- Preserved the two major v0.3 audit fixes. No GitHub push or pull request.
+- See V04_VALIDATION_REPORT.md for actual checks and environment limits.
+
+## Earlier history
+
 # Changelog
 
 ## 0.3.0 — 2026-12-02
