@@ -1,0 +1,33 @@
+{
+  "format": "influence-observatory/narrative-review/1",
+  "analysis_schema": "narrative/2",
+  "dataset_fingerprint": "10519231d9bc05ee1e4ded8193593837163775c02df0d05023967d5204ee89cd",
+  "run_id": "run-ef84a499c832539bb2eb0506390bea3d1d66dd9b1b290daee83a4ef00d715ecf",
+  "aggregate_basis": "original predictions",
+  "events": [
+    {
+      "id": "403eb51e3f7af86f4b89ffcc2dd79040",
+      "at": "2026-12-19T10:54:30.149Z",
+      "reviewer": "Automated walkthrough (example only)",
+      "kind": "target",
+      "owner": "hansard:12D5E956-1D21-450B-8DA1-9F7E32804365.6",
+      "item": "stance-523c67f341282c6e4bdafabb",
+      "action": "correct",
+      "value": "Sustainable Aviation Fuel Bill · new clause 1"
+    },
+    {
+      "id": "55bddfba0877681fc0aeccf37020ffdf",
+      "at": "2026-12-19T10:54:30.149Z",
+      "reviewer": "Automated walkthrough (example only)",
+      "kind": "workflow",
+      "owner": "hansard:12D5E956-1D21-450B-8DA1-9F7E32804365.6",
+      "item": "",
+      "action": "save",
+      "value": {
+        "status": "reviewed",
+        "bookmarked": false,
+        "note": ""
+      }
+    }
+  ]
+}

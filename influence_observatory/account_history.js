@@ -79,7 +79,7 @@ const AccountHistory = (() => {
     if (!session || session.format!=='influence-observatory/narrative-review/1' ||
         session.analysis_schema!==bundle.narrative.schema_version || session.run_id!==bundle.narrative.run_id ||
         session.dataset_fingerprint!==bundle.dataset_fingerprint || !Array.isArray(session.events))
-      throw Error('Narrative review belongs to a different source, analysis run or schema.');
+      throw Error('Reassessment required. Narrative review belongs to a different source, analysis run or schema.');
     const records=new Map(bundle.records.map(r=>[r.post_id,r])),groups=new Set(bundle.groups.map(g=>g.id));
     const seen=new Set();
     for(const e of session.events) {
@@ -122,17 +122,27 @@ const AccountHistory = (() => {
   function validVoice(v) {
     return v && typeof v.speaker==='string' && !!v.speaker.trim() && ['author','attributed','unattributed'].includes(v.speaker_role);
   }
-  function effective(r, events = []) {
+  function effective(r, events = [], openEnglish = false) {
     const a = r.analysis;
     const decisions = new Map(events.map(e=>[key(e.kind,e.item),e]));
     const decision = (kind,id)=>decisions.get(key(kind,id));
     function annotation(kind, pred) {
+      if (openEnglish) {
+        const t=pred.target_evidence, e=pred.evidence;
+        if (!validSpan(r,t) || !validSpan(r,e) || e.field!==t.field || t.start<e.start || t.end>e.end ||
+            (kind==='stance' && !guards.stance.has(pred.label)) || (kind==='claim' && pred.label!==e.text))
+          throw Error('Invalid English reading or target evidence on '+r.post_id);
+      }
       const label=decision(kind,pred.id), speaker=decision('speaker',pred.id), target=decision('target',pred.id);
       if ([label,speaker,target].some(d=>d?.action==='reject')) return null;
       const item={...pred};
       if (label?.action==='correct' && guards[kind]?.has(label.value)) item.label=label.value;
       if (target?.action==='correct' && typeof target.value==='string') {
         item.target=target.value; item.target_id='reviewed:'+target.value;
+        if (openEnglish) {
+          item.original_target_evidence=item.target_evidence;
+          delete item.target_evidence;
+        }
       }
       if (speaker?.action==='correct') Object.assign(item,{speaker:speaker.value.speaker,speaker_role:speaker.value.speaker_role});
       if (!validSpan(r,item.evidence)) throw Error('Invalid source evidence on '+r.post_id);
@@ -152,7 +162,9 @@ const AccountHistory = (() => {
       if (e.action==='reject' || e.action==='correct') assigned.delete(e.item);
       if (e.action==='correct') assigned.add(e.value);
     }
-    return {...output, group_ids:[...assigned], topics:a?.topics || []};
+    // In this profile the target index is derived from stance occurrences.
+    const topics=openEnglish ? [...new Set(output.stances.map(s=>s.target))].sort(byText) : a?.topics || [];
+    return {...output, group_ids:[...assigned], topics};
   }
   const prepared = new WeakMap();
   function inputs(bundle,h,opts={}) {
@@ -170,7 +182,8 @@ const AccountHistory = (() => {
     }
     const catalog=new Map((bundle.groups || []).map(g=>[g.id,g]));
     for (const r of h.records) {
-      const a=effective(r,byOwner.get(r.post_id)); values.set(r.post_id,a);
+      const a=effective(r,byOwner.get(r.post_id),bundle.narrative?.schema_version==='narrative/2');
+      values.set(r.post_id,a);
       for (const id of a.group_ids) {
         if (!catalog.has(id)) continue;
         if (!groups.has(id)) groups.set(id,{id,post_ids:[],wordings:new Set(),label:null});
@@ -233,7 +246,9 @@ const AccountHistory = (() => {
       for(const f of a.frames) add('frames',f.label+' · '+f.speaker_role,id);
       for(const s of a.stances) {
         const label=s.target+' · '+s.label;
-        if(s.speaker_role==='author' && type!=='repost') {
+        if (bundle.narrative?.schema_version==='narrative/2' && s.label==='no_explicit_author_stance') {
+          add('reported',label,id);
+        } else if(s.speaker_role==='author' && type!=='repost') {
           add('stances',label,id);
           sequence.push({...s,post_id:id,timestamp:r.timestamp,source_hash:r.source_hash,post_type:type});
         } else add('reported',label+' · '+s.speaker,id);

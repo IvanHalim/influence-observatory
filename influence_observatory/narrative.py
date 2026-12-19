@@ -248,7 +248,7 @@ def _signature(body, target, stance, role, speaker):
     return ["whole-passage", target, stance, voice, normalized]
 
 
-def _analyze_one(record, config, analyze_content=None):
+def _prepare(record, config, *, allow_missing=False, limit_status="abstained"):
     meta = record.get("metadata", {})
     post_type = meta.get("post_type") or "unknown"
     if post_type == "unspecified":
@@ -257,7 +257,7 @@ def _analyze_one(record, config, analyze_content=None):
                                      "reply_to", "quote_of", "repost_of", "linked_context") if meta.get(k)}
     row = {k: deepcopy(record.get(k)) for k in ("post_id", "source_post_id", "account_id", "timestamp", "text",
                                                  "url", "language", "origins", "metadata", "quality_flags")}
-    row.update(post_type=post_type, context=context, topics=[], claims=[], stances=[], frames=[], group_ids=[],
+    row.update(post_type=post_type, context=deepcopy(context), topics=[], claims=[], stances=[], frames=[], group_ids=[],
                analysis_status="analyzed", abstention_reason=None,
                missing={k: not bool(record.get(k)) for k in ("account_id", "timestamp", "language")},
                source_url=meta.get("source_url"), raw_record_ref=record["post_id"])
@@ -272,24 +272,37 @@ def _analyze_one(record, config, analyze_content=None):
             config["end"] and (not stamp or stamp > parse_timestamp(config["end"]))):
         return abstain("outside_date_scope", "The source timestamp falls outside the requested dates or is missing.")
     language = (row["language"] or "").casefold().replace("_", "-").split("-")[0]
-    if language not in {"en", "eng", "english"} and not (analyze_content and not language):
+    if language not in {"en", "eng", "english"} and not (allow_missing and not language):
         return abstain("unsupported_language", "The baseline requires explicit English language metadata.")
     text = row["text"] or ""
     sources = {"text": text}
     if context.get("quoted_text"):
         sources["quoted_text"] = context["quoted_text"]
     if any(len(s) > config["max_field_chars"] for s in sources.values()):
-        return abstain("abstained", "A source field exceeds the analysis character limit. No passage was truncated.")
+        return abstain(limit_status, "A source field exceeds the analysis character limit. No passage was truncated.")
+    return row
+
+
+def _analyze_one(record, config, analyze_content=None):
+    row = _prepare(record, config, allow_missing=analyze_content is not None)
+    if row["analysis_status"] != "analyzed":
+        return row
     if analyze_content is not None:
         result = analyze_content(row, _entry)
-        if not language:
+        if not row["language"]:
             if not result["claims"]:
                 row["topics"] = []
-                return abstain("unsupported_language", "Source language is missing and no registered English notice matched.")
+                row.update(analysis_status="unsupported_language",
+                           abstention_reason="Source language is missing and no registered English notice matched.")
+                return row
             result["analysis_language_basis"] = ("An English passage was reviewed in the saved case reading; source language was missing."
                                                  if result.get("reading_basis") else
                                                  "Matched an English notice template with a named Bill; source language was missing.")
         return result
+    text, context, post_type = row["text"] or "", row["context"], row["post_type"]
+    sources = {"text": text}
+    if context.get("quoted_text"):
+        sources["quoted_text"] = context["quoted_text"]
     context_keys = {key for source in sources.values() for key, pat in TARGET_PATTERNS.items() if pat.search(source)}
     other_closure = re.compile(r"\b(?!(?:park|the|this|that)\b)\w+ closure\b|\bclosure of (?!the park\b|our park\b)", re.I)
     if any(other_closure.search(source) for source in sources.values()):
@@ -468,9 +481,13 @@ def analyze_narratives(records, dataset_fingerprint, *, config=None, cache=None,
     """
     if not isinstance(dataset_fingerprint, str) or not dataset_fingerprint:
         raise ValueError("A nonempty dataset fingerprint is required")
-    if config is not None and (not isinstance(config, dict) or config.keys() - DEFAULT_CONFIG.keys()):
+    defaults = DEFAULT_CONFIG
+    if profile == "open-en":
+        from . import open_analysis
+        defaults = {**DEFAULT_CONFIG, **open_analysis.LIMITS}
+    if config is not None and (not isinstance(config, dict) or config.keys() - defaults.keys()):
         raise ValueError("Unknown analysis configuration")
-    settings = {**DEFAULT_CONFIG, **(config or {})}
+    settings = {**defaults, **(config or {})}
     for name, hard_limit in (("max_records", 100000), ("max_field_chars", 20000)):
         if type(settings[name]) is not int or not 1 <= settings[name] <= hard_limit:
             raise ValueError(f"{name} must be an integer in 1..{hard_limit}")
@@ -480,6 +497,8 @@ def analyze_narratives(records, dataset_fingerprint, *, config=None, cache=None,
         raise ValueError("start must not be after end")
     settings["start"] = first.isoformat() if first else None
     settings["end"] = last.isoformat() if last else None
+    if profile == "open-en":
+        return open_analysis.run(records, dataset_fingerprint, settings, cache)
     backend, version, targets = BACKEND, CODEBOOK_VERSION, TARGETS
     analyze_content = group_label = None
     analysis_language = "English, explicitly identified in source metadata"

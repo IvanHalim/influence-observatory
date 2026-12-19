@@ -1,4 +1,4 @@
-"""Verify the source ZIP and rebuild both account workspaces offline in a clean directory."""
+"""Verify the source ZIP and rebuild three account workspaces offline in a clean directory."""
 import argparse
 import hashlib
 import json
@@ -43,7 +43,7 @@ def verify(archive, *, run_tests=False, browser=False):
             bundle.extractall(temp)
 
         verify_parliament_sources(root)
-        # Use the extracted package and fail if either Python builder opens a network socket.
+        # Use the extracted package and fail if a Python builder opens a network socket.
         env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
         env["PYTHON"] = sys.executable
         guard = temp / "offline-build"
@@ -73,6 +73,15 @@ def verify(archive, *, run_tests=False, browser=False):
                        cwd=root, env=offline_env, check=True)
         if parliament.read_bytes() != (root / "UK_Parliament_Observatory.html").read_bytes():
             raise ValueError("Clean offline build differs from the ready-to-open Parliament report")
+        english = temp / "discovery.html"
+        subprocess.run([sys.executable, "tools/build_open_case.py", "--out", str(english)],
+                       cwd=root, env=offline_env, check=True)
+        if english.read_bytes() != (root / "Open_Narrative_Observatory.html").read_bytes():
+            raise ValueError("Clean offline build differs from the English discovery report")
+        results = json.loads((root / "benchmarks/open_evaluation.json").read_bytes())
+        for path, digest in {**results["protocol_sha256"], **results["source_sha256"]}.items():
+            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                raise ValueError("The release differs from the evaluated revision of " + path)
         if run_tests:
             subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=root, env=env, check=True)
         if browser:
@@ -80,14 +89,16 @@ def verify(archive, *, run_tests=False, browser=False):
                 env["NODE_PATH"] = os.pathsep.join(filter(None, (str(ROOT / "node_modules"), env.get("NODE_PATH"))))
             subprocess.run(["node", "tools/validate_account_browser.cjs", str(demo)], cwd=root, env=env, check=True)
             subprocess.run(["node", "tools/validate_real_account_browser.cjs", str(parliament)], cwd=root, env=env, check=True)
+            subprocess.run(["node", "tools/validate_open_browser.cjs", str(english)], cwd=root, env=env, check=True)
+            subprocess.run(["node", "tools/validate_narrative_browser.cjs"], cwd=root, env=env, check=True)
         print(f"Verified {len(entries)} manifest entries, {len(expected)} archive files, Parliament source hashes "
-              "and byte-identical offline builds of both account workspaces.")
+              "and byte-identical offline builds of the civic, Parliament and English discovery workspaces.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, nargs="?", default=ROOT / "dist" / f"Influence_Observatory_v{VERSION}.zip")
     parser.add_argument("--tests", action="store_true", help="Run the complete unittest suite from the extraction")
-    parser.add_argument("--browser", action="store_true", help="Run both Chromium suites on the rebuilt reports")
+    parser.add_argument("--browser", action="store_true", help="Run four Chromium suites on the extracted workspaces")
     args = parser.parse_args()
     verify(args.archive, run_tests=args.tests, browser=args.browser)

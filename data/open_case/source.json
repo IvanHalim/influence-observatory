@@ -1,0 +1,9 @@
+{
+  "title": "Commons debates and social notices · an unlabeled workflow demonstration",
+  "citation": "Contains Parliamentary information licensed under the Open Parliament Licence v3.0. UK Parliament, Commons Hansard and Parliament social sample. https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+  "limits": [
+    "Three English Commons debates enriched for explicit expressions of position plus six English-tagged Parliament social notices. See data/open_case/SOURCE.md.",
+    "Hansard rows are paragraphs, not social posts. Member IDs stand for speakers. The time is the contribution timecode where supplied, interpreted in Europe/London. A missing time stays undated. Paragraphs can share a timecode.",
+    "These sources are not representative. Inspect the full debate and source attribution. No independent gold labels or evidence of coordination."
+  ]
+}

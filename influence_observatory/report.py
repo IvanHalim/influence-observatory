@@ -119,6 +119,11 @@ def build_import_payload(result, title=None, *, include_narrative=True, narrativ
                                  config=settings, cache=narrative_cache, profile=narrative_profile)
         run["queue"] = build_queue(run, weights=review_weights, seed=review_seed)
         payload["narrative"] = run
+        if narrative_profile == "open-en":
+            from .narrative import DEFAULT_CONFIG
+            shared = {k: v for k, v in settings.items() if k in DEFAULT_CONFIG}
+            payload["narrative_baseline"] = analyze_narratives(
+                records, result.manifest["dataset_fingerprint"], config=shared, profile="civic")
     if include_accounts:
         from .accounts import account_bundle
         payload["accounts"] = account_bundle(result, payload.get("narrative"), observations, experimental=experimental)

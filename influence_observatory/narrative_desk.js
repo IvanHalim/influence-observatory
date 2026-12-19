@@ -2,6 +2,8 @@
 function startNarrativeDesk(report) {
   const run = report.narrative;
   if (!run) return;
+  const openEnglish = run.backend?.name === 'open-en';
+  const baseline = report.narrative_baseline;
   const el = id => document.getElementById(id);
   el('narrativeDesk').hidden = false;
   if (el('narrativeLink')) el('narrativeLink').hidden = false;
@@ -53,32 +55,54 @@ function startNarrativeDesk(report) {
     }
     return x.length - y.length;
   }
-  function verifiedSpan(record, evidence) {
+  function verifiedSpan(record, evidence, fields = {}) {
     const source = evidence?.field === 'text' ? record.text :
       evidence?.field === 'quoted_text' ? record.context?.quoted_text : null;
     if (typeof source !== 'string' || typeof evidence.text !== 'string' || !evidence.text ||
         !Number.isInteger(evidence.start) || !Number.isInteger(evidence.end) ||
         evidence.start < 0 || evidence.end <= evidence.start) return false;
-    const chars = [...source];
+    const chars = fields[evidence.field] ??= [...source];
     return evidence.end <= chars.length && chars.slice(evidence.start, evidence.end).join('') === evidence.text;
+  }
+  function validateAnnotations(record, checkTarget) {
+    const ids = new Set(), fields = {};
+    for (const item of [...record.claims, ...record.stances, ...record.frames]) {
+      if (!item.id || ids.has(item.id) || !verifiedSpan(record, item.evidence, fields))
+        throw Error('Invalid annotation identifier or evidence span for ' + record.post_id);
+      ids.add(item.id);
+      const t = item.target_evidence, e = item.evidence;
+      if (checkTarget && (!verifiedSpan(record,t,fields) || t.field !== e.field || t.start < e.start || t.end > e.end))
+        throw Error('Invalid target span for ' + record.post_id);
+    }
   }
 
   try {
     const records = new Map(run.records.map(r => [r.post_id, r]));
     const groups = new Map(run.groups.map(g => [g.id, g]));
     const originals = new Map((report.ingestion?.records || []).map(r => [r.post_id, r]));
+    const comparisons = new Map((baseline?.records || []).map(r => [r.post_id, r]));
     const queue = run.queue;
     const scores = new Map(queue.items.map(item => [item.post_id, item]));
     if (!run.run_id || !run.dataset_fingerprint || records.size !== run.records.length ||
         groups.size !== run.groups.length || !run.schema_version) throw Error('Invalid analysis identity or duplicate record IDs.');
+    if (openEnglish && (run.schema_version !== 'narrative/2' || baseline?.backend?.name !== 'civic-patterns' ||
+        baseline.dataset_fingerprint !== run.dataset_fingerprint || comparisons.size !== records.size ||
+        comparisons.size !== baseline.records.length))
+      throw Error('The comparison is missing or belongs to a different import.');
     for (const record of records.values()) {
-      const ids = new Set();
-      for (const item of [...record.claims, ...record.stances, ...record.frames]) {
-        if (!item.id || ids.has(item.id) || !verifiedSpan(record, item.evidence))
-          throw Error('Invalid annotation identifier or evidence span for ' + record.post_id);
-        ids.add(item.id);
+      validateAnnotations(record, openEnglish);
+      if (openEnglish) {
+        const old = comparisons.get(record.post_id), original = originals.get(record.post_id);
+        if (!old || !original || [old,record].some(r => r.text !== original.text ||
+            r.context.quoted_text !== (original.metadata.quoted_text || undefined)))
+          throw Error('The comparison source differs for ' + record.post_id);
+        validateAnnotations(old, false);
       }
       if (record.group_ids.some(id => !groups.has(id))) throw Error('Unknown group reference.');
+    }
+    for (const g of run.target_groups || []) {
+      if (!g.post_ids.every(id => records.get(id)?.stances.some(s => s.target_id === g.id && s.target === g.target)))
+        throw Error('Invalid target group for ' + g.id);
     }
     for (const g of groups.values()) {
       if (!g.post_ids.every(id => records.has(id)) || !g.post_ids.includes(g.representative.post_id) ||
@@ -138,11 +162,11 @@ function startNarrativeDesk(report) {
     function validateSession(s) {
       if (s?.format !== sessionType || s.dataset_fingerprint !== run.dataset_fingerprint ||
           s.run_id !== run.run_id || s.analysis_schema !== run.schema_version)
-        throw Error('Dataset, analysis run or review schema differs. Open the matching report.');
+        throw Error('Reassessment required. Dataset, analysis run or review schema differs. Open the matching report to inspect earlier decisions.');
       if (!Array.isArray(s.events)) throw Error('Missing review history.');
       const ids = new Set();
       for (const event of s.events) {
-        if (!validEvent(event) || ids.has(event.id)) throw Error('Invalid or duplicate review event. Existing history was preserved.');
+        if (!validEvent(event) || ids.has(event.id)) throw Error('Invalid or duplicate review event. Reassessment required. Existing history was preserved.');
         ids.add(event.id);
       }
       return s.events;
@@ -207,6 +231,10 @@ function startNarrativeDesk(report) {
         if (!added.every(validEvent)) throw Error('Supply a valid correction before saving.');
         persist([...events,...added], 'Review saved. The original prediction and earlier decisions remain in history.');
         draw();
+        // Redrawing replaces the active button. Keep the keyboard near the decision.
+        const editor = [...el('ndContent').querySelectorAll('[data-review-key]')]
+          .find(box => box.dataset.reviewKey === subjectKey(kind,owner,item));
+        editor?.querySelector('summary')?.focus();
       } catch (error) { say(error.message, true); }
     }
     try {
@@ -216,6 +244,7 @@ function startNarrativeDesk(report) {
 
     function reviewControl(kind, owner, item, prediction, choices) {
       const box = node('details');
+      box.dataset.reviewKey = subjectKey(kind,owner,item);
       const prior = last(kind, owner, item);
       const replacement = prior?.action !== 'correct' ? '' : kind === 'assignment' ? groups.get(prior.value).label :
         kind === 'speaker' ? prior.value.speaker+' ('+prior.value.speaker_role+')' : prior.value;
@@ -241,6 +270,15 @@ function startNarrativeDesk(report) {
     }
 
     const quoted = evidence => node('blockquote', evidence.text, 'nd-evidence');
+    const spanLabel = e => e.field + ' [' + e.start + ', ' + e.end + ')';
+    function passage(item) {
+      const e = item.evidence, t = item.target_evidence;
+      if (!t) return quoted(e);
+      const chars = [...e.text], text = node('blockquote',null,'nd-evidence');
+      text.append(chars.slice(0,t.start-e.start).join(''), node('mark',t.text,'nd-target'),
+        chars.slice(t.end-e.start).join(''));
+      return text;
+    }
     function manualEditor(record, prior) {
       const details = node('details',null,'nd-block');
       const v = prior?.value;
@@ -297,14 +335,22 @@ function startNarrativeDesk(report) {
       return details;
     }
     const kindTitle = {stances:'Stance',frames:'Frame',claims:'Claim'};
+    const speakerLabel = item => openEnglish && item.speaker === item.speaker_role ?
+      words(item.speaker_role) : item.speaker + ' (' + words(item.speaker_role) + ')';
     function annotation(record, key, a, editable) {
       const block = node('div', null, 'nd-block');
+      block.dataset.annotationId = a.id;
       const term = key === 'claims' ? a.target : words(a.label);
+      const reportedOnly = key === 'stances' && a.label === 'no_explicit_author_stance' &&
+        record.stances.some(s => s.speaker_role !== 'author' && s.target_id === a.target_id &&
+          s.evidence.field === a.evidence.field && s.evidence.start === a.evidence.start);
       block.append(node('strong', kindTitle[key] + ' · ' + (term || 'Unspecified')),
         meta((key === 'claims' && a.procedure ? [a.procedure.notice,a.procedure.stage].join(' · ') + '  |  ' : '') +
           (key === 'claims' ? '' : 'Target · ' + (a.target || 'Unspecified') + '  |  ') +
-          'Speaker · ' + a.speaker + ' (' + words(a.speaker_role) + ')'), quoted(a.evidence),
-        meta(a.evidence.field + ' [' + a.evidence.start + ', ' + a.evidence.end + ') · Unicode code points'));
+          (reportedOnly ? 'Reported passage shown for context. No separate author position found.' :
+            'Speaker · ' + speakerLabel(a))), passage(a),
+        meta((a.target_evidence ? 'Marked target ' + spanLabel(a.target_evidence) + ' · Passage ' : '') +
+          spanLabel(a.evidence) + ' · Unicode code points'));
       if (editable) {
         const kind = {stances:'stance',frames:'frame',claims:'target'}[key];
         const options = key === 'stances' ? STANCES : key === 'frames' ? FRAMES : null;
@@ -315,9 +361,15 @@ function startNarrativeDesk(report) {
       }
       return block;
     }
+    function account(record) {
+      const r = originals.get(record.post_id);
+      if (!openEnglish || !r?.source_account_id) return record.account_id || 'Unknown account';
+      const id = [r.platform_namespace,r.source_account_id].filter(Boolean).join(' / ');
+      return r.display_name ? r.display_name + ' · ' + id : id;
+    }
     function source(record) {
       const box = node('div');
-      box.append(node('h4', record.post_id), meta([record.account_id || 'Unknown account',record.timestamp || 'Missing timestamp',
+      box.append(node('h4', record.post_id), meta([account(record),record.timestamp || 'Missing timestamp',
         record.language || 'Unknown language',words(record.post_type || 'unknown')].join(' · ')),
         node('blockquote', record.text || '(No post text supplied)', 'nd-evidence'));
       if (record.analysis_language_basis) box.append(meta(record.analysis_language_basis));
@@ -351,11 +403,11 @@ function startNarrativeDesk(report) {
     const fields = [
       ['Topic',r => r.topics], ['Group',r => r.group_ids], ['Target',allTargets], ['Stance',r => r.stances.map(a => a.label)],
       ['Frame',r => r.frames.map(a => a.label)], ['Language',r => [r.language || '(unknown)']], ['Analysis',r => [r.analysis_status]]
-    ];
+    ].filter(([name]) => !openEnglish || !['Topic','Frame'].includes(name));
     for (const [name, values] of fields) {
       const s = node('select'); s.id = 'ndFilter' + name;
       const keys = uniq(run.records.flatMap(values));
-      pairOptions(s, keys.map(v => [v,name === 'Group' ? groups.get(v).label : words(v)]),'All');
+      pairOptions(s, keys.map(v => [v,name === 'Group' ? groups.get(v).label : name === 'Target' ? v : words(v)]),'All');
       el('ndFilterFields').append(labeled(name === 'Group' ? 'Narrative or claim group' : name, s));
     }
     for (const [id,title,type] of [['Start','From date (UTC)','date'],['End','Through date (UTC)','date'],['Search','Post, account or text','search']]) {
@@ -369,7 +421,7 @@ function startNarrativeDesk(report) {
       }
       const target = el('ndFilterTarget').value;
       if (target) {
-        const stance = el('ndFilterStance').value, frame = el('ndFilterFrame').value;
+        const stance = el('ndFilterStance').value, frame = el('ndFilterFrame')?.value;
         if (stance && !r.stances.some(a => a.target === target && a.label === stance)) return false;
         if (frame && !r.frames.some(a => a.target === target && a.label === frame)) return false;
       }
@@ -377,7 +429,7 @@ function startNarrativeDesk(report) {
       const date = r.timestamp?.slice(0,10);
       if ((start || end) && !date || start && date < start || end && date > end) return false;
       const search = el('ndFilterSearch').value.toLowerCase();
-      return !search || [r.post_id,r.account_id,r.text].join(' ').toLowerCase().includes(search);
+      return !search || [r.post_id,r.account_id,account(r),r.text].join(' ').toLowerCase().includes(search);
     }
     const componentNames = Object.keys(queue.weights);
     const defaultWeights = () => componentNames.every(name => weights[name] === queue.weights[name]);
@@ -399,19 +451,72 @@ function startNarrativeDesk(report) {
     }
     const preview = (s, n=95) => [...s].length <= n ? s : [...s].slice(0,n).join('') + '…';
     const postTitle = r => r.post_id + ' · ' + preview(r.text || '(No text)', 72);
+    function comparison(record) {
+      const pair = node('div',null,'nd-pair nd-comparison');
+      for (const analysis of [run,baseline]) {
+        const card = node('div');
+        card.append(node('h4',analysis.backend.name + (analysis === run ? ' · experimental' : ' · baseline')));
+        if (record) {
+          const r = analysis === run ? record : comparisons.get(record.post_id);
+          card.append(meta(words(r.analysis_status) + (r.abstention_reason ? ' · ' + r.abstention_reason : '')));
+          for (const s of r.stances)
+            card.append(node('div',s.target + ' · ' + words(s.label)),meta(speakerLabel(s) + ' · ' + spanLabel(s.evidence)));
+          if (r.stances.length) card.append(raw('Original predictions',{claims:r.claims,stances:r.stances,frames:r.frames}));
+        } else {
+          const n = analysis.records;
+          card.append(node('div',n.filter(r=>r.stances.length).length + ' of ' + n.length +
+            ' posts with a target · ' + n.filter(r=>r.claims.length).length + ' with a claim'),
+            meta(Object.entries(analysis.scope.status_counts).map(([k,v]) => words(k) + ' ' + v).join(' · ') || 'No records.'));
+        }
+        pair.append(card);
+      }
+      return pair;
+    }
     function choosePost(id) {
       selected = id; order = 'priority'; el('ndOrder').value = order; el('ndReviewFilter').value = '';
       const shown = new Set(visible.map(r => r.post_id));
       page = Math.max(0,Math.floor(ranked().filter(pid => shown.has(pid)).indexOf(id)/pageSize));
       switchView('Review');
+      el('ndPostDetail').focus();
+    }
+    let selectedTarget = '';
+    function selectTarget(control) {
+      const shown = new Set(visible.map(r => r.post_id));
+      const target = el('ndFilterTarget').value, stance = el('ndFilterStance').value;
+      const choices = run.target_groups.filter(g => !target || target === g.target).map(g => ({
+        ...g, members:g.post_ids.filter(id => shown.has(id)).map(id => records.get(id))
+          .filter(r => !stance || r.stances.some(s => s.target_id === g.id && s.label === stance))
+      })).filter(g => g.members.length)
+        .sort((a,b) => b.members.length - a.members.length || compareId(a.target,b.target));
+      pairOptions(control, choices.map(g => [g.id,g.target + ' · ' + g.members.length + (g.members.length===1?' post':' posts')]));
+      if (choices.some(g => g.id === selectedTarget)) control.value = selectedTarget;
+      selectedTarget = control.value;
+      control.disabled = choices.length === 0;
+      return choices.find(g => g.id === control.value)?.members || [];
+    }
+    function drawTargets() {
+      const target = el('ndTarget'), rows = selectTarget(target);
+      const list = el('ndTargetList');
+      list.replaceChildren();
+      if (!rows.length) list.append(meta('No matching target. Check analysis status in the review queue for missing context, language or processing limits.'));
+      for (const r of rows) {
+        const item = btn(account(r) + ' · ' + r.post_id + ' · ' + (r.timestamp || 'Undated'),
+          () => choosePost(r.post_id),'nd-row');
+        item.dataset.postId = r.post_id;
+        for (const s of r.stances.filter(s => s.target_id === target.value))
+          item.append(node('span',s.label === 'no_explicit_author_stance' ? words(s.label) :
+            speakerLabel(s) + ' · ' + words(s.label) + ' · ' + preview(s.evidence.text)));
+        list.append(item);
+      }
     }
     function drawOverview() {
+      if (openEnglish) drawTargets();
       const memberIds = new Set(visible.map(r => r.post_id));
       const active = run.groups.filter(g => g.post_ids.some(id => memberIds.has(id)));
-      const topics = uniq(visible.flatMap(r => r.topics));
       const list = el('ndGroupList');
-      list.replaceChildren(node('h3','Recurring propositions and candidate narratives'),
-        meta('Topics in this view · ' + (topics.join(', ') || 'None identified') +
+      list.replaceChildren(node('h3',openEnglish ? 'Recurring claims across filtered posts' : 'Recurring propositions and candidate narratives'),
+        meta(openEnglish ? 'Claim groups compare whole passages and their context. Labels and counts use original predictions.' :
+          'Topics in this view · ' + (uniq(visible.flatMap(r => r.topics)).join(', ') || 'None identified') +
           (run.backend?.name === 'parliament-business'
             ? '. The baseline includes bill-notice rules and curated case readings. Reviewer decisions appear alongside them.'
             : '. Group labels and counts use original predictions. Reviewer decisions are displayed alongside them.')));
@@ -446,8 +551,9 @@ function startNarrativeDesk(report) {
       const detail = el('ndPostDetail'); detail.replaceChildren();
       if (!record) { detail.append(meta('Choose a matching post to inspect its evidence.')); return; }
       const id = record.post_id, item = scores.get(id);
-      detail.append(node('h3','Post evidence'),source(record),
-        meta(words(record.analysis_status) + (record.abstention_reason ? ' · ' + words(record.abstention_reason) : '')));
+      detail.append(node('h3','Post evidence'),source(record));
+      if (openEnglish) detail.append(comparison(record));
+      else detail.append(meta(words(record.analysis_status) + (record.abstention_reason ? ' · ' + words(record.abstention_reason) : '')));
       if (record.reading_basis) detail.append(meta(record.reading_basis));
       if (item) {
         detail.append(node('h4','Review priority · ' + weighted(item).toFixed(3)));
@@ -455,7 +561,11 @@ function startNarrativeDesk(report) {
         for (const key of componentNames) parts.append(node('span',key + ' ' + item.components[key] + ' × ' + weights[key]));
         detail.append(parts,meta(item.explanation.join(' · ')));
       }
-      detail.append(raw('Original record and provenance', originals.get(id) || record),node('h4','Predicted annotations'));
+      detail.append(raw('Original record and provenance', originals.get(id) || record),
+        node('h4',openEnglish ? 'Review open-en annotations' : 'Predicted annotations'));
+      if (openEnglish && record.stances.length)
+        detail.append(meta('Target names are normalized. Highlights locate the original words. Check their meaning and speaker in context. Review claims and stances separately.' +
+          (report.accounts ? ' Edit a stance to update the reviewed account timeline.' : '')));
       for (const key of ['claims','stances','frames'])
         for (const a of record[key]) detail.append(annotation(record,key,a,true));
       if (!record.claims.length && !record.frames.length && !record.stances.length)
@@ -493,7 +603,7 @@ function startNarrativeDesk(report) {
       const list = el('ndQueueList'); list.replaceChildren();
       for (const id of slice) {
         const r = records.get(id), w = workflow(id);
-        const item = btn(preview(r.text || '(No post text)'), () => { selected = id; drawQueue(); }, 'nd-row');
+        const item = btn(preview(r.text || '(No post text)'), () => { selected = id; drawQueue(); el('ndPostDetail').focus(); }, 'nd-row');
         item.dataset.postId = id; item.setAttribute('aria-pressed',String(selected === id));
         item.append(node('span',r.post_id + ' · ' + w.status + (w.bookmarked ? ' · Bookmarked' : '') +
           ' · Review priority ' + weighted(scores.get(id)).toFixed(3))); list.append(item);
@@ -506,25 +616,33 @@ function startNarrativeDesk(report) {
       target.replaceChildren();
       if (!id) { target.append(meta('No matching post available for this comparison.')); return; }
       const record = records.get(id); target.append(source(record));
-      if (!record.frames.length) target.append(meta('No frame component extracted · ' + words(record.analysis_status)));
-      for (const a of record.frames) target.append(annotation(record,'frames',a,false));
+      if (openEnglish) {
+        for (const s of record.stances.filter(s => s.target_id === el('ndCompareTopic').value))
+          target.append(annotation(record,'stances',s,false));
+      } else {
+        if (!record.frames.length) target.append(meta('No frame component extracted · ' + words(record.analysis_status)));
+        for (const a of record.frames) target.append(annotation(record,'frames',a,false));
+      }
       target.append(btn('Open post in review queue', () => choosePost(id)));
     }
     function drawCompare() {
       const topic = el('ndCompareTopic');
-      pairOptions(topic,uniq(visible.flatMap(r => r.topics)).map(t => [t,t]));
-      const members = visible.filter(r => r.topics.includes(topic.value));
+      if (!openEnglish) pairOptions(topic,uniq(visible.flatMap(r => r.topics)).map(t => [t,t]));
+      const members = openEnglish ? selectTarget(topic) : visible.filter(r => r.topics.includes(topic.value));
       const left = el('ndLeft'), right = el('ndRight');
       pairOptions(left,members.map(r => [r.post_id,postTitle(r)]));
       const previousRight = right.value;
       pairOptions(right,members.filter(r => r.post_id !== left.value).map(r => [r.post_id,postTitle(r)]));
       if (left.value && right.value !== previousRight) {
-        const functions = r => uniq(r.frames.map(f => f.label)).join('|');
-        const first = functions(records.get(left.value));
-        const other = members.find(r => r.post_id !== left.value && r.frames.length && functions(r) !== first);
+        const labels = r => uniq((openEnglish ? r.stances.filter(s=>s.target_id===topic.value) : r.frames).map(f => f.label)).join('|');
+        const first = labels(records.get(left.value));
+        const other = members.find(r => r.post_id !== left.value && labels(r) && labels(r) !== first);
         if (other) right.value = other.post_id;
       }
-      el('ndCompareCount').textContent = members.length + ' matching posts in this topic · Source passages and original frame predictions';
+      el('ndCompareCount').textContent = members.length + (openEnglish ?
+        (members.length === 1 ? ' matching post · Select a target with multiple posts or widen the filters.' :
+        ' matching posts · Compare speaker, date and conditions before interpreting a difference.') :
+        ' matching posts in this topic · Source passages and original frame predictions');
       compareEvidence(el('ndLeftEvidence'),left.value); compareEvidence(el('ndRightEvidence'),right.value);
     }
     function draw() {
@@ -554,7 +672,10 @@ function startNarrativeDesk(report) {
     el('ndReviewFilter').onchange = () => {page = 0; draw();};
     el('ndPrev').onclick = () => {page--; drawQueue();};
     el('ndNext').onclick = () => {page++; drawQueue();};
-    for (const id of ['ndCompareTopic','ndLeft','ndRight']) el(id).onchange = drawCompare;
+    for (const id of ['ndCompareTopic','ndLeft','ndRight']) el(id).onchange = () => {
+      if (openEnglish) selectedTarget = el('ndCompareTopic').value;
+      drawCompare();
+    };
     const reviewer = node('input'); reviewer.id = 'ndReviewer'; reviewer.maxLength = 120; reviewer.placeholder = 'local reviewer';
     el('ndProgress').after(labeled('Reviewer name for new decisions',reviewer));
     for (const key of componentNames) {
@@ -575,7 +696,7 @@ function startNarrativeDesk(report) {
     el('ndExportEvidence').onclick = () => download({
       format:'influence-observatory/narrative-evidence/1', export_scope:'all records, original predictions and complete review history',
       aggregate_basis:'original predictions', review_view:{order, weights, seed:queue.seed, full_order:ranked()},
-      analysis:run, source_import:report.ingestion, review:envelope()
+      analysis:run, narrative_baseline:baseline, source_import:report.ingestion, review:envelope()
     },'narrative-evidence.json');
     el('ndRestore').onchange = async event => {
       const input = event.target, file = input.files[0];
@@ -593,9 +714,19 @@ function startNarrativeDesk(report) {
       (card?.title || report.title || 'Imported dataset') + ' · ' + records.size + ' source records · ' + run.groups.length +
       (run.groups.length === 1 ? ' recurring group. ' : ' recurring groups. ') +
       (run.backend?.scope || 'Local heuristic analysis of explicitly expressed English policy positions.');
-    el('ndProvenance').textContent = JSON.stringify({run_id:run.run_id,dataset_fingerprint:run.dataset_fingerprint,
-      schema_version:run.schema_version,backend:run.backend,codebook_version:run.codebook_version,config:run.config,
-      scope:run.scope,cache_stats:run.cache_stats},null,2);
+    const provenance = a => ({run_id:a.run_id,dataset_fingerprint:a.dataset_fingerprint,schema_version:a.schema_version,
+      backend:a.backend,codebook_version:a.codebook_version,config:a.config,scope:a.scope,cache_stats:a.cache_stats});
+    el('ndProvenance').textContent = JSON.stringify({...provenance(run),baseline:baseline && provenance(baseline)},null,2);
+    if (openEnglish) {
+      el('ndCoverage').hidden = false;
+      el('ndCoverage').append(comparison(),meta('Full import · Coverage includes uncertain targets. These counts do not measure accuracy. Open the review queue to inspect status and evidence for any post. The experimental rules skip frame extraction.'));
+      el('ndOverviewTab').textContent = 'Targets and claims';
+      el('ndCompareTab').textContent = 'Compare positions';
+      el('ndCompareTitle').textContent = 'Positions on the same target';
+      el('ndCompareLabel').textContent = 'Shared target';
+      el('ndTargets').hidden = false;
+      el('ndTarget').onchange = () => { selectedTarget = el('ndTarget').value; drawTargets(); };
+    }
     globalThis.ObservatoryNarrativeDesk = {
       getReview: () => validReview ? JSON.parse(JSON.stringify(envelope())) : null,
       openGroup(id) {

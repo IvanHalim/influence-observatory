@@ -1,5 +1,31 @@
 # Influence Observatory v0.6
 
+## Discover English issues outside the civic catalogue · v0.6.3
+
+Open [the offline English comparison](Open_Narrative_Observatory.html) and choose **Narrative → Compare positions → new clause 29**. Read one member's endorsement next to another member's description of the same proposal. Under **Targets and claims**, select **new clause 1**, open the Tom Collins record and compare the two extractions with the original. The [walkthrough](IMPROVEMENT_REPORT.md#walkthrough) shows how to correct the target and restore a portable review.
+
+For your own English CSV or JSONL, supply `post_id`, `text` and a `language` such as `en`. Add `account_id` and an offset-aware `timestamp` for dated account comparisons. Include `quoted_text`, `quoted_speaker`, post type and reply/repost references where available. Missing language is unsupported. Missing time stays outside the dated analysis. [Input and review contract](OBSERVATION_SCHEMA.md#english-discovery-and-review-compatibility)
+
+```sh
+python -m influence_observatory --input my_posts.jsonl --accounts --narrative-profile open-en --methods normalized jaccard --out outputs/issues.html
+python tools/build_open_case.py --out outputs/commons.html
+python tools/evaluate_open.py --output outputs/open
+```
+
+Use Python 3.10+ from the project root. Report generation needs no model, hosted service or API key. For the Commons rebuild use a system time-zone database or install `tzdata` if Europe/London is unavailable. The standard installation includes tzdata on Windows. The HTML and imported sources stay local. Share reports and review exports only with people permitted to read the underlying material.
+
+**Keep the civic baseline for the original workflow.** Omitting the profile or selecting `--narrative-profile civic` uses the original five-proposal extractor. The experimental `open-en` report includes both passes. It found 420 of 1,170 independently marked IBM targets across 28 reserved motions. Its 61.9% exact precision fell below the promotion threshold. Neither backend found an exact topic together with an author direction on the 1,914 eligible VAST pairs. Use the new path for candidate discovery and inspect every interpretation.
+
+[Executed lesson](Discovering_English_Issues.ipynb) · [Results and reproduction](OPEN_EVALUATION.md) · [Design, costs and limitations](IMPROVEMENT_REPORT.md)
+
+```sh
+python -m pip install ".[notebook]"
+jupyter lab Discovering_English_Issues.ipynb
+python tools/validate_narrative_notebook.py --open-en
+```
+
+## Existing account and Parliament examples
+
 Open [UK_Parliament_Observatory.html](UK_Parliament_Observatory.html) for a real, offline example of the **Account**, **Narrative** and **Influence** workspaces together. The tour uses 249 public posts from six Bluesky and Mastodon accounts over 1–11 December 2026. Compare the two chambers, inspect which words support an education committee’s proposed remedy, and see two feeds announce the same research briefing 6.951 seconds apart. [Case walkthrough and rebuild command](UK_PARLIAMENT_CASE_STUDY.md) · [Dataset and collection limits](data/parliament_bluesky/SOURCE.md)
 
 The [offline workspace guide](Workspace_Guide.html) walks through the fictional demo, including account histories, post similarity filters, engagement, network evidence and portable reviews.

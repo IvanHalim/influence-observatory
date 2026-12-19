@@ -1,3 +1,10 @@
+# v0.6.3 English discovery
+
+The [plan and starting results](OPEN_PLAN.md), [independent evaluation](OPEN_EVALUATION.md)
+and [implementation report](IMPROVEMENT_REPORT.md) cover the experimental `open-en` profile.
+The [offline comparison](Open_Narrative_Observatory.html) includes a 22-record walkthrough.
+This increment stays in the v0.6 series. The v0.7 and later research scope is unchanged.
+
 # Influence Observatory v0.6
 
 The [checkpoint record](V06_CHECKPOINTS.md) tracks the four implemented increments. The [validation report](V06_VALIDATION_REPORT.md) records release verification and evidence limits.

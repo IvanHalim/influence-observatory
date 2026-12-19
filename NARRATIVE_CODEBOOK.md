@@ -1,3 +1,31 @@
+# English issue discovery addendum · open-en/1
+
+Use the same stance vocabulary below for the open grammar. Use the new
+[blind packet and adjudication instructions](OPEN_EVALUATION.md#blind-annotation-and-continuation)
+for this increment. The older civic procedure and its original packet remain available.
+
+The `open-en` profile expresses a **target** as a normalized, locally recoverable
+object or subject. A **claim** is the extractive passage for one speaker and target.
+A **stance** is a separate reading of that occurrence. A multi-object sentence
+may license more than one occurrence with the same passage. Shared target text
+does not establish that references resolve to the same entity or motion.
+Preserve the original clause, including qualifiers and the source context.
+
+* “I support a rent ceiling” locates the object. “A rent ceiling would raise costs”
+  locates the subject. Only the first has a directional author predicate.
+* In this codebook a negated endorsement counts as opposition. Rejecting a claim
+  of opposition does not establish endorsement. Readers can dispute either the
+  chosen convention or its application. Conditions retain a mixed/conditional
+  reading. A question, unresolved speaker or sarcasm marker can leave an unclear
+  target occurrence with no claim.
+* A named third-party position remains with its speaker. An additional
+  `no_explicit_author_stance` marker on reported material is absence of an explicit
+  author predicate in the analyzed text. Do not turn it into neutrality. Check
+  the full post for responses that the grammar may have missed.
+* The experimental grammar produces no frame predictions. Reviewer-added evidence
+  and original predictions remain separately inspectable. See the
+  [record and migration contract](OBSERVATION_SCHEMA.md#english-discovery-and-review-compatibility).
+
 # Annotating expressed positions, frames and recurring claims
 
 This release studies short English civic-policy passages. The production system is a bounded, hand-written baseline. Treat every output as a proposed reading to check against its cited text. The fictional park fixture is a development example. The separate market-hours and river-toll packet has no labels or pipeline predictions.

@@ -13,8 +13,37 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.2"
+VERSION = "0.6.3"
 RELEASE_FILES = (
+    'IMPROVEMENT_REPORT.md',
+    'OPEN_PLAN.md',
+    'OPEN_PROTOCOL.md',
+    'OPEN_STANCE_PROTOCOL.md',
+    'OPEN_EVALUATION.md',
+    'Discovering_English_Issues.ipynb',
+    'Open_Narrative_Observatory.html',
+    'influence_observatory/open_analysis.py',
+    'influence_observatory/open_english.py',
+    'tests/test_open_english.py',
+    'tests/test_open_evaluation.py',
+    'tests/test_open_workflow.py',
+    'tools/build_open_case.py',
+    'tools/prepare_open_case.py',
+    'tools/evaluate_open.py',
+    'tools/validate_open_browser.cjs',
+    'data/open_case/posts.jsonl',
+    'data/open_case/context.jsonl',
+    'data/open_case/source.json',
+    'data/open_case/SOURCE.md',
+    'data/open_case/example_review.json',
+    'data/open_review/blind.jsonl',
+    'data/open_review/challenges.json',
+    'benchmarks/civic_baseline_319c.json',
+    'benchmarks/open_evaluation.json',
+    'benchmarks/open_targets.jsonl',
+    'benchmarks/open_case_cost.json',
+    'benchmarks/open_browser.json',
+    'benchmarks/open_notebook_validation.json',
     'UK_Parliament_Observatory.html',
     'UK_PARLIAMENT_CASE_STUDY.md',
     'data/parliament_bluesky/posts.jsonl',
@@ -204,7 +233,7 @@ def build_release(root=ROOT):
     destination.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
         for name, data in sorted(contents.items()):
-            entry = zipfile.ZipInfo("influence-observatory/" + name, date_time=(2026, 12, 12, 0, 0, 0))
+            entry = zipfile.ZipInfo("influence-observatory/" + name, date_time=(2026, 12, 19, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o644 << 16
             bundle.writestr(entry, data)

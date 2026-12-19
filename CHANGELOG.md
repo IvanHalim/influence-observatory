@@ -1,3 +1,9 @@
+# v0.6.3 — 19 December 2026
+
+- Added opt-in English issue discovery with separate target and claim groups, source highlights and an embedded civic comparison.
+- Integrated the versioned predictions with narrative review, account timelines and experimental statement pairs. Incompatible reviews require reassessment.
+- Added an attributed offline Commons walkthrough, an executed lesson and a frozen evaluation. Exact target recovery improved on IBM. The joint VAST test produced no directional answers. The civic profile stays the default.
+
 # v0.6.2 — 12 December 2026
 
 - Added a ready-to-open UK Parliament case that connects account histories, narrative evidence and post comparisons in one offline report.

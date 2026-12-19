@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "browser": "Chromium 158.0.8127.109",
+  "browser": "Chromium 158.0.8127.110",
   "checks": [
     "Civic post explorer retains eight Jaccard account pairs at 70 ≤ score < 100 with one matching event.",
     "History selection, namespace separation, pagination, UTC day boundaries, chronology, out-of-period context, boundary nodes, raw observation sources and measurement cutoff.",

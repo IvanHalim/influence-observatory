@@ -58,7 +58,7 @@ const AccountContradictions = (() => {
       lookback:options.lookback??8,max_pairs:options.max_pairs??150,basis:options.basis||'predicted'};
     if(!Number.isInteger(cfg.lookback)||cfg.lookback<1||cfg.lookback>32 || !Number.isInteger(cfg.max_pairs)||cfg.max_pairs<1||cfg.max_pairs>500)
       throw Error('Experimental retrieval allows lookback 1–32 and 1–500 evaluated pairs.');
-    const coverage={period_posts:0,posts_with_target:0,without_target:0,unattributed_or_shared:0,undated_excluded:0,
+    const coverage={period_posts:0,posts_with_target:0,without_target:0,analysis_unavailable:0,unattributed_or_shared:0,undated_excluded:0,
       target_occurrences:0,possible_within_target:0,within_lookback:0,evaluated:0,outside_lookback:0,over_budget:0};
     const out={schema_version:version,experimental:true,maturity:'Experimental',backend:'local contextual grammar '+revision,
       status:cfg.enabled?'ready':'disabled',account_key:accountKey,scope:h.scope,config:cfg,pairs:[],coverage,
@@ -77,7 +77,11 @@ const AccountContradictions = (() => {
         const id=normalize(s.target); if(!byTarget.has(id)) byTarget.set(id,[]);
         byTarget.get(id).push(s);
       }
-      if(!byTarget.size) {coverage.without_target++;continue;}
+      if(!byTarget.size) {
+        if (['analyzed','partial','abstained'].includes(r.analysis?.analysis_status)) coverage.without_target++;
+        else coverage.analysis_unavailable++;
+        continue;
+      }
       coverage.posts_with_target++;
       for(const [id,readings] of byTarget) {
         const authored=readings.filter(s=>s.speaker_role==='author' && s.label!=='no_explicit_author_stance' && s.evidence.field==='text');

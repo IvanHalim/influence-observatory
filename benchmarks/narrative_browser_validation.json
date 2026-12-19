@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "engine": "Chromium 158.0.8127.109 via Playwright",
+  "engine": "Chromium 158.0.8127.110 via Playwright",
   "checks": [
     "Fictional scope, full predicted group timeline, chronological evidence links and separate reviewer label.",
     "Original support, counter-quotation, opposing reported speakers, budget, sarcasm, paraphrase, bare share and multiple targets remain inspectable.",

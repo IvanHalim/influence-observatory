@@ -218,7 +218,8 @@ function startAccountDesk(report) {
   }
   function refreshBasis() {
     const review = globalThis.ObservatoryNarrativeDesk?.getReview();
-    const valid = !!review && review.run_id === bundle.narrative?.run_id && review.dataset_fingerprint === bundle.dataset_fingerprint;
+    const valid = !!review && review.run_id === bundle.narrative?.run_id &&
+      review.analysis_schema === bundle.narrative?.schema_version && review.dataset_fingerprint === bundle.dataset_fingerprint;
     basisAvailable = view.basis === 'predicted' || valid;
     narrativeEvents = view.basis === 'reviewed' && valid ? review.events.filter(e=>e.kind!=='workflow') : [];
     annotationRevision = view.basis === 'predicted' ? 'predicted' : 'reviewed/'+engine.fingerprint(narrativeEvents);
@@ -285,7 +286,8 @@ function startAccountDesk(report) {
     const analyzed=selectedPosts.filter(r=>r.analysis);
     const counts=new Map();for(const r of analyzed){const k=r.analysis.analysis_status;counts.set(k,(counts.get(k)||0)+1);}
     dest.append(heading('Available content annotation'),description(analyzed.length+' of '+selectedPosts.length+
-      ' dated posts have a v0.5 analysis record. '+[...counts].map(([k,c])=>human(k)+' '+c).join(' · ')));
+      ' dated posts have a narrative record. '+(bundle.narrative?.backend?.name || 'No backend')+' · '+
+      [...counts].map(([k,c])=>human(k)+' '+c).join(' · ')));
   }
   function observationLinks(ids,namespace) {
     const wrap=node('span',null,'ac-actions');
@@ -355,9 +357,13 @@ function startAccountDesk(report) {
   }
   function distributions(dest,profile) {
     const kinds={types:'Known and unknown publication types',topics:'Topics',claims:'Extracted propositions',narratives:'Recurring groups',
-      stances:'Author stances by target',reported:'Other attributed or reported stances',frames:'Frame functions',sources:'Shared sources',
+      stances:'Author stances by target',reported:'Reporting and attributed positions',frames:'Frame functions',sources:'Shared sources',
       objects:'Specific shared objects',texts:'Repeated material'};
     for (const [field,title] of Object.entries(kinds)) {
+      if (bundle.narrative?.schema_version==='narrative/2' && field==='frames' && !profile.frames.length) {
+        dest.append(description('The English discovery grammar does not extract frames.'));
+        continue;
+      }
       const rows=profile[field];
       if (!Array.isArray(rows)) continue;
       const details=node('details');details.append(node('summary',title+' · '+rows.length),
@@ -721,6 +727,8 @@ function startAccountDesk(report) {
       currentDecisions.length+' reviewed · '+currentDecisions.filter(e=>e.value.outcome==='confirmed_textual_inconsistency').length+
       ' reviewer-confirmed textual inconsistencies in this selection.'));
     if(past.length)dest.append(jsonDetail('Archived assessments from other scopes or annotation revisions ('+past.length+')',past));
+    if(result.coverage.analysis_unavailable)dest.append(description(
+      result.coverage.analysis_unavailable+' posts lacked usable analysis. Check the narrative status for each source.'));
     if(!pairs.length){dest.append(description('No comparable pairs retrieved within this search.'));return;}
     const filter=selectOptions([['all','All assessed pairs'],['candidate','Potential incompatibilities'],['unreviewed','Unreviewed'],['reviewed','Reviewed']],view.pairFilter);
     filter.id='acPairFilter';filter.onchange=()=>{view.pairFilter=filter.value;redraw();};dest.append(labeled('Comparison filter',filter));
