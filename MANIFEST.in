@@ -27,7 +27,7 @@ include UK_Parliament_Observatory.html UK_PARLIAMENT_CASE_STUDY.md
 include influence_observatory/parliament_readings.json
 recursive-include data/parliament_bluesky *.jsonl *.json *.md
 
-include IMPROVEMENT_REPORT.md OPEN_PLAN.md OPEN_PROTOCOL.md OPEN_STANCE_PROTOCOL.md OPEN_EVALUATION.md
+include IMPROVEMENT_REPORT.md OPEN_PLAN.md OPEN_PROTOCOL.md OPEN_STANCE_PROTOCOL.md OPEN_EZ_PROTOCOL.md OPEN_EVALUATION.md
 include Discovering_English_Issues.ipynb Open_Narrative_Observatory.html benchmarks/open_targets.jsonl
 recursive-include data/open_case *.jsonl *.md
 include data/open_review/blind.jsonl

@@ -1,7 +1,7 @@
 {
   "outcome": "pass",
   "execution": "fresh external Jupyter Python kernel via nbclient",
-  "code_cells": 12,
+  "code_cells": 13,
   "schema": "4.5",
   "kernel_python": "3.12.16",
   "runner_python": "3.12.16",

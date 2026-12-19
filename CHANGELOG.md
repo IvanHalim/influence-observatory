@@ -1,3 +1,9 @@
+# v0.6.4 — 19 December 2026
+
+- Kept manual judgments based on quoted fields out of account authors' position changes. Quoted readings remain available as reported speech.
+- Matched Node account exports to the browser's annotation history. Notes, bookmarks and review status no longer change analysis identifiers.
+- Reproduced IBM, VAST and the Commons sample from fresh downloads. Added [EZ-STANCE results](OPEN_EVALUATION.md#ez-stance-social-posts), a reproducible evaluator and an executed lesson on abstention. The grammar and default profile are unchanged.
+
 # v0.6.3 — 19 December 2026
 
 - Added opt-in English issue discovery with separate target and claim groups, source highlights and an embedded civic comparison.

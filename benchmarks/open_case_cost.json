@@ -14,9 +14,9 @@
   },
   "civic": {
     "cold": {
-      "seconds": 0.090219,
-      "peak_traced_bytes": 4768249,
-      "html_bytes": 497711,
+      "seconds": 0.08492,
+      "peak_traced_bytes": 4769723,
+      "html_bytes": 497928,
       "cache": {
         "enabled": true,
         "hits": 0,
@@ -29,9 +29,9 @@
       "truncated": false
     },
     "warm": {
-      "seconds": 0.040089,
-      "peak_traced_bytes": 4473948,
-      "html_bytes": 497711,
+      "seconds": 0.03821,
+      "peak_traced_bytes": 4475515,
+      "html_bytes": 497928,
       "cache": {
         "enabled": true,
         "hits": 22,
@@ -46,9 +46,9 @@
   },
   "open-en": {
     "cold": {
-      "seconds": 0.146406,
-      "peak_traced_bytes": 5560563,
-      "html_bytes": 588312,
+      "seconds": 0.105866,
+      "peak_traced_bytes": 5563898,
+      "html_bytes": 588529,
       "cache": {
         "enabled": true,
         "hits": 0,
@@ -62,9 +62,9 @@
       "truncated": false
     },
     "warm": {
-      "seconds": 0.0662,
-      "peak_traced_bytes": 5361136,
-      "html_bytes": 588312,
+      "seconds": 0.064451,
+      "peak_traced_bytes": 5362963,
+      "html_bytes": 588529,
       "cache": {
         "enabled": true,
         "hits": 22,

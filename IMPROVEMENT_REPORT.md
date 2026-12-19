@@ -1,10 +1,39 @@
-# English issue discovery and review · v0.6.3
+# English issue discovery and review · v0.6.4
 
 **Use the experimental profile to find passages worth reading. Keep the civic profile as default.** The new grammar recovered 420 exact focal targets on 1,170 eligible encyclopedia claims. It missed the precision threshold. In an independent comment test neither profile recovered an exact topic with a directional author position on any of 1,914 judged pairs.
 
 [Open the offline comparison](Open_Narrative_Observatory.html) · [Run the lesson](Discovering_English_Issues.ipynb) · [Check the evaluation](OPEN_EVALUATION.md) · [Read the plan and baseline](OPEN_PLAN.md)
 
-## What changed
+## Reproduction and review fixes
+
+On 19 December 2026 we extracted clean archives of the pre-change commit
+`319c202` and merged commit `66cca08`. The former passed 143 tests and
+reproduced the baseline apart from environment and cost measurements.
+The latter passed 168 tests and four Chromium suites. Its 175-file v0.6.3
+ZIP matched the previous archive byte for byte (SHA-256
+`9f5e7abed96635581419b615560dc26661a83eef7f71f6c1d66ecaaa83d40bbc`).
+Fresh downloads of IBM, VAST and three Hansard responses matched the pinned
+hashes. The environmental probe, both English sample files and all 1,286 IBM
+audit rows reproduced byte for byte. Only timings and memory peaks changed
+in the full English evaluation. These runs replicate previously seen results.
+
+The [additional social post test](OPEN_EVALUATION.md#ez-stance-social-posts)
+became possible when the EZ-STANCE archive downloaded successfully. We froze
+a [separate protocol](OPEN_EZ_PROTOCOL.md) before evaluation and kept the
+inference code fixed. Open-en recovered 122 of 2,663 reference topics. Neither
+profile recovered an exact topic together with an author direction on any of
+1,721 directional pairs. Keep the tool for locating passages and check the
+speaker and direction manually.
+
+The v0.6.4 update corrects two issues after extraction. A reviewer can tag a
+quote as the author's stance. That evidence now stays under reported speech
+and cannot create an apparent reversal in the author's timeline. Adding a
+workflow note, bookmark or status now leaves Node account and pair analysis
+identifiers unchanged, as in the browser. The complete portable history still
+retains those events. The saved correction remains compatible. The extractor
+revision stays at `0.6.3-r1`.
+
+## Original discovery implementation
 
 At clean commit `319c202159c9224236d104397ae04d4e6b2bb748`, the five-target `civic-patterns` registry passed 15/15 exposed stance examples and emitted no targets on 116 usable external records. Both results reproduced. This release retains that comparator at revision `0.5.0-r3`. The checkout was already at package version 0.6.2. This opt-in extension uses 0.6.3 and leaves [v0.7](ROADMAP.md) for the planned cross-community work.
 
@@ -72,9 +101,9 @@ Tested on Apple M1, eight CPU cores, 16 GiB RAM, arm64 macOS 13.4, Python 3.12.1
 | One observed pass | Civic cold / warm | Open cold / warm | Open peak traced MiB cold / warm |
 | --- | ---: | ---: | ---: |
 | 512 development records, inference through grouping | 140 / 51 ms | 556 / 389 ms | 3.68 / 1.98 |
-| 22-row import through saved HTML | 90 / 40 ms | 146 / 66 ms | 5.30 / 5.11 |
+| 22-row import through saved HTML | 85 / 38 ms | 106 / 64 ms | 5.31 / 5.11 |
 
-The second row includes both profiles on the open path and recomputes the civic comparison. Warm hits still require validation and regrouping. Python allocation tracing omits the populated cache and process overhead. Latencies exclude browser display and startup. Fresh interpreter plus grammar imports took a separate median 36.5 ms. These are single-machine observations. [End-to-end record](benchmarks/open_case_cost.json)
+The first row is from the original study. The v0.6.4 rebuild in the second row includes both profiles on the open path and recomputes the civic comparison. Warm hits still require validation and regrouping. Python allocation tracing omits the populated cache and process overhead. Latencies exclude browser display and startup. Fresh interpreter plus grammar imports took a separate median 36.5 ms. These are single-machine observations. [End-to-end record](benchmarks/open_case_cost.json)
 
 The importer defaults to 10,000 retained records (100,000 hard ceiling) and a million scanned rows. Oversized primary text above 20,000 code points is an import issue. Record limits stop the import explicitly. The open profile accepts at most 20,000 code points per source field, 20,000 total context characters by default, 64 target occurrences per row and 160 code points or 16 words per candidate. Additional reported-only markers can accompany those occurrences. The batch deadline is 30 seconds. Set `max_context_chars` up to 80,000 and `timeout_ms` up to 300,000 in the Python config. The deadline is cooperative between extraction steps. It cannot preempt a running expression and excludes regrouping, the civic comparator and report construction. Timed-out and unfinished rows carry an explicit reason. No truncation or fallback is used. Timing near the limit can vary. No resource failures occurred in the measured comparisons.
 
@@ -94,7 +123,7 @@ python tools/package_release.py
 python tools/validate_release.py --tests --browser
 ```
 
-The [baseline note](OPEN_PLAN.md) records the initial missing-Node errors. With Node on PATH all 143 original tests passed. Git warns about a synthetic attributes file during packaging tests. Python 3.15 also reported pre-existing SQLite resource warnings. The main verification used Python 3.12. All 168 tests passed, including controlled invalid output, missing-module and clock failures alongside real grammar runs. Full external reruns produced identical non-cost fields and byte-identical row audits. The [lesson](benchmarks/open_notebook_validation.json) executed all 12 code cells in a fresh local kernel. The sandbox initially blocked Jupyter's loopback socket. The external kernel ran with loopback access.
+The [baseline note](OPEN_PLAN.md) records the initial missing-Node errors. With Node on PATH all 143 original tests passed. Git warns about a synthetic attributes file during packaging tests. Python 3.15 also reported pre-existing SQLite resource warnings. The main verification used Python 3.12. All 175 tests passed, including controlled invalid output, missing-module and clock failures, both review regressions and five social diagnostic tests. Full external reruns produced identical non-cost fields and byte-identical IBM row audits. The [updated lesson](benchmarks/open_notebook_validation.json) executed all 13 code cells in a fresh local kernel. The sandbox initially blocked Jupyter's loopback socket. The external kernel ran with loopback access.
 
 [Discovery](benchmarks/open_browser.json), [civic Narrative](benchmarks/narrative_browser_validation.json), [Account](benchmarks/account_browser_validation.json) and [Parliament](benchmarks/parliament_browser_validation.json) browser checks passed without automatic HTTP requests or JavaScript errors. These cover keyboard operation, 390-pixel layouts, duplicate restore, stale histories and source validation. The archive verifier checks manifest hashes, frozen code identities and byte-identical offline rebuilds. Browser event timestamps and IDs vary when a reviewer makes a new decision.
 

@@ -78,10 +78,11 @@ def verify(archive, *, run_tests=False, browser=False):
                        cwd=root, env=offline_env, check=True)
         if english.read_bytes() != (root / "Open_Narrative_Observatory.html").read_bytes():
             raise ValueError("Clean offline build differs from the English discovery report")
-        results = json.loads((root / "benchmarks/open_evaluation.json").read_bytes())
-        for path, digest in {**results["protocol_sha256"], **results["source_sha256"]}.items():
-            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
-                raise ValueError("The release differs from the evaluated revision of " + path)
+        for name in ("open_evaluation.json", "ez_stance.json"):
+            results = json.loads((root / "benchmarks" / name).read_bytes())
+            for path, digest in {**results["protocol_sha256"], **results["source_sha256"]}.items():
+                if path not in RELEASE_FILES or hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                    raise ValueError("The release differs from the evaluated revision of " + path)
         if run_tests:
             subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=root, env=env, check=True)
         if browser:

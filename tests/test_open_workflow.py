@@ -32,6 +32,12 @@ def payload(posts):
                                     run_references=False, narrative_profile="open-en")
 
 
+def review_session(bundle, events):
+    return {"format": "influence-observatory/narrative-review/1", "analysis_schema": "narrative/2",
+            "dataset_fingerprint": bundle["dataset_fingerprint"], "run_id": bundle["narrative"]["run_id"],
+            "events": events}
+
+
 class OpenWorkflow(unittest.TestCase):
     def test_groups_are_conservative_and_order_independent(self):
         src = [post("a"), post("b", "I support the HARBOR  BOND!"), post("c", "I oppose the harbor bond."),
@@ -132,6 +138,46 @@ class OpenWorkflow(unittest.TestCase):
         self.assertNotIn(hostile["text"], render_html(report))
         self.assertEqual(new["scope"]["record_count"], 3)
 
+    def test_quoted_review_cannot_reverse_an_author_position(self):
+        quote = "A definite no."
+        bundle = payload([post("a"), post("b", "A response arrived.", post_type="quote", quoted_text=quote,
+                                          timestamp="2026-04-03T03:00:00Z")])["accounts"]
+        event = {"id": "1", "kind": "manual", "reviewer": "Test", "at": "2026-05-01T02:15:00Z",
+                 "owner": "import:b", "item": "b" * 32, "action": "correct",
+                 "value": {"kind": "stance", "label": "opposition", "target": "harbor bond",
+                           "speaker": "author", "speaker_role": "author",
+                           "evidence": {"field": "quoted_text", "start": 0, "end": len(quote), "text": quote}}}
+        view = analyze_account_view(bundle, {"account": ["import", "A"], "experimental": True, "basis": "reviewed",
+                                             "review": review_session(bundle, [event])})
+        profile = view["profile"]
+        self.assertEqual([s["post_id"] for s in profile["sequence"]], ["import:a"])
+        self.assertEqual([s["post_ids"] for s in profile["stances"]], [["import:a"]])
+        self.assertEqual([s["post_ids"] for s in profile["reported"]], [["import:b"]])
+        self.assertEqual(profile["transitions"][0]["changes"], 0)
+        self.assertEqual(view["contradictions"]["pairs"][0]["relation"], "insufficient_context")
+
+    def test_workflow_notes_do_not_change_account_annotations(self):
+        bundle = payload([post("a"), post("b", "I oppose the harbor bond.")])["accounts"]
+        stance = bundle["records"][1]["analysis"]["stances"][0]
+        decision = {"id": "1", "kind": "stance", "reviewer": "Test", "at": "2026-05-01T02:15:00Z",
+                    "owner": "import:b", "item": stance["id"], "action": "correct", "value": "support"}
+        workflow = {"id": "2", "kind": "workflow", "reviewer": "Test", "at": "2026-05-01T02:15:01Z",
+                    "owner": "import:b", "item": "", "action": "save",
+                    "value": {"status": "reviewed", "bookmarked": False, "note": "Checked the source"}}
+        query = {"account": ["import", "A"], "experimental": True, "basis": "reviewed"}
+
+        def reviewed(*events):
+            return analyze_account_view(bundle, {**query, "review": review_session(bundle, events)})
+
+        annotations = reviewed(decision)
+        with_note = reviewed(decision, workflow)
+        self.assertEqual(with_note["reviewer_annotation_events"], [decision])
+        self.assertEqual(with_note["annotation_revision"], annotations["annotation_revision"])
+        self.assertEqual(with_note["profile"], annotations["profile"])
+        self.assertEqual(with_note["contradictions"], annotations["contradictions"])
+        with self.assertRaisesRegex(ValueError, "workflow"):
+            reviewed(decision, {**workflow, "action": "invalid"})
+
     def test_node_pair_review_and_unavailable_coverage(self):
         rows = [post("a", "I support Ordinance 31."), post("b", "I oppose Ordinance 31.", timestamp="2026-04-03T09:00:00Z"),
                 post("c", "Rae said, “I support Ordinance 31.”"), post("d", "I agree."),
@@ -148,11 +194,9 @@ class OpenWorkflow(unittest.TestCase):
         self.assertEqual(pairs["coverage"]["without_target"], 1)
         candidate, = [p for p in pairs["pairs"] if p["relation"] == "comparable_opposition"]
         self.assertEqual(candidate["right"]["post_id"], "import:b")
-        session = {"format": "influence-observatory/narrative-review/1", "analysis_schema": "narrative/2",
-                   "dataset_fingerprint": bundle["dataset_fingerprint"], "run_id": bundle["narrative"]["run_id"],
-                   "events": [{"id": "1", "kind": "stance", "reviewer": "Test", "at": "2026-05-01T02:15:00Z",
-                               "owner": "import:b", "item": candidate["right"]["annotation_id"],
-                               "action": "correct", "value": "support"}]}
+        session = review_session(bundle, [{"id": "1", "kind": "stance", "reviewer": "Test", "at": "2026-05-01T02:15:00Z",
+                                          "owner": "import:b", "item": candidate["right"]["annotation_id"],
+                                          "action": "correct", "value": "support"}])
         def reviewed(s):
             return analyze_account_view(bundle, {**query, "basis": "reviewed", "review": s})
         corrected = reviewed(session)["contradictions"]["pairs"]

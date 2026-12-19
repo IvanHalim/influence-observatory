@@ -1,3 +1,10 @@
+# v0.6.4 evaluation supplement
+
+The [EZ-STANCE evaluation](OPEN_EVALUATION.md#ez-stance-social-posts) uses
+the published noun-phrase test split for a joint topic and author-direction
+check. The release includes [aggregate counts and hashes](benchmarks/ez_stance.json).
+The archive, tweets, per-row annotations and predictions stay outside the release.
+
 # v0.6.3 additions
 
 [Commons and social sample](data/open_case/SOURCE.md) describes a 21-row primary

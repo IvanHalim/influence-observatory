@@ -1,0 +1,175 @@
+{
+  "protocol_sha256": {
+    "OPEN_EZ_PROTOCOL.md": "2a3f4c15153252404c427be133ca07a3a3351ffdeb459fbb894fa89d68ab0b10"
+  },
+  "source_sha256": {
+    "data/open_review/challenges.json": "686c71b0d26cc04c34b9e46f250dacb0f4f955d51e1efeaf25ec5c1e2b907830",
+    "data/target_probe/environment.jsonl": "5b4281563376ab0fff552b56d3693a32dc7004f77cb7649009471935fffb21a4",
+    "data/park_policy.jsonl": "1f64b2649ac50954e00dcfc8b8f9c9e737bca111b033830b61cea7059ad06ddc",
+    "data/open_case/posts.jsonl": "33d9395572f3d19f3c70dd3ce4ec851fa3c3a452f7591a56beaefe44644f1134",
+    "tools/evaluate_open.py": "1ddebb7a3ead65b83cbef1a1d11199b1bb296104706aee7063f012688b0c0a2b",
+    "tools/prepare_target_probe.py": "5b5ea9e6b9cb4a4e39ae474cbfb9f8d2d9c509257c18222d7bdb91cb4d8dd6e7",
+    "influence_observatory/narrative.py": "cacaee27067a107c5eb3ddd3e441b04fa55dd8e3f9a1a47ba07ba43a852a351d",
+    "influence_observatory/open_english.py": "fdbb5e37cf4cd2cfb9701b5f112a6fcbd1a86aa54534f09b3a92da13846cf828",
+    "influence_observatory/open_analysis.py": "390c07bf545ff524adc8b192131da1bd5820dce3f75d893c43d7a26954dcbc96",
+    "tools/evaluate_ez_stance.py": "32c78b8184b60fc96ead53e4cf9a4c7cff97f67cab3833b2d417a24d8e795718",
+    "data/open_case/context.jsonl": "5ba46c47fa6e17d1d28d9742509623c98dbca538b5ece2a13566a8a85fe00368",
+    "data/open_review/blind.jsonl": "600dc4cdca47ed01b2183689f535966ffcf3dcfc84182cb214c593ba37240be5",
+    "data/account_demo/posts.jsonl": "44dd5ef4b12d7a52e18baf7fb1d8399c5fd40f67625cd88763ace9253077e3d2",
+    "data/parliament_bluesky/posts.jsonl": "509d07c6f94202e2abc95262fb9a3cf5ed6d470910be6c97b881ae4049aa0922"
+  },
+  "external_sha256": {
+    "archive": "4683d124c8c8dde1b1282c3f534efa6c0b92e22335a8821249ef1d63cb26455b",
+    "subtaskA/noun_phrase/raw_test_all_onecol.csv": "c7a3ab039ec9084c4233deb3e7085b4f59c230e7f4c8d7b36b5b6ea5e2034e86",
+    "ibm": "15d385d505b763eaea7461fcdaa0d00ac687d298701fc17bb8a7513bde8a0aed",
+    "vast": "32931d3390c5bf71fcfbb98e517ae38a11388d4258afbb5b0d612a6211335cec"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit"
+  },
+  "overlap_reference_texts": 4756,
+  "records": 2663,
+  "excluded": {},
+  "eligible": 2663,
+  "texts": 1561,
+  "topics": 2609,
+  "normalized_substrings": 2606,
+  "labels": {
+    "opposition": 764,
+    "support": 957,
+    "NONE": 942
+  },
+  "civic": {
+    "backend": {
+      "name": "civic-patterns",
+      "revision": "0.5.0-r3",
+      "kind": "local deterministic heuristic",
+      "score_semantics": "categorical pattern match; no probability or numeric confidence"
+    },
+    "config": {
+      "max_records": 10000,
+      "max_field_chars": 20000,
+      "start": null,
+      "end": null
+    },
+    "schema": "narrative/1",
+    "input_hash": "dd77488801143b68f5fdb4d52887f9dc7909a4661a7f4574fe6a11f2be123e32",
+    "run_id": "run-923506b0b9756a4cf53a7a890f49d240ef9db7700e3947d5446c7c0b0f64d014",
+    "prediction_hash": "4e0aeef611ea13f0168becf39f95a907ddc9e932fe6f96bb91c091e9ea11cf4b",
+    "span_checks": 0,
+    "status": {
+      "abstained": 1561
+    },
+    "truncated": false,
+    "seconds_uncached_with_input_hash": 0.146899,
+    "utf8_input_bytes": 446185,
+    "emitting_texts": 0,
+    "text_coverage": 0.0,
+    "emitted_targets": 0,
+    "exact_topics": 0,
+    "matches_per_emission": null,
+    "pair_recall": 0.0,
+    "directional": {
+      "n": 1721,
+      "answered": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "conditional_accuracy": null,
+      "confusion": {
+        "opposition": {
+          "[abstain]": 764
+        },
+        "support": {
+          "[abstain]": 957
+        }
+      },
+      "classes": {
+        "opposition": {
+          "n": 764,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "support": {
+          "n": 957,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.0,
+      "exact_topics": 0
+    },
+    "directional_on_none": 0,
+    "directional_on_unjudged": 0
+  },
+  "open-en": {
+    "backend": {
+      "name": "open-en",
+      "revision": "0.6.3-r1",
+      "kind": "local deterministic English clause grammar",
+      "score_semantics": "categorical rule match, no probability of correctness"
+    },
+    "config": {
+      "max_records": 10000,
+      "max_field_chars": 20000,
+      "start": null,
+      "end": null,
+      "max_context_chars": 20000,
+      "timeout_ms": 30000
+    },
+    "schema": "narrative/2",
+    "input_hash": "dd77488801143b68f5fdb4d52887f9dc7909a4661a7f4574fe6a11f2be123e32",
+    "run_id": "run-7e4cf09da56b755f9914f1f3d7d86e69faf08989798322314adac002a8a92b39",
+    "prediction_hash": "efc9752b4a65140ee79ecbccd1fc5f434fdc82f2ff1a3b36575e50e570e47189",
+    "span_checks": 2694,
+    "status": {
+      "abstained": 1021,
+      "analyzed": 97,
+      "partial": 443
+    },
+    "truncated": false,
+    "seconds_uncached_with_input_hash": 0.252277,
+    "utf8_input_bytes": 446185,
+    "emitting_texts": 561,
+    "text_coverage": 0.35938500960922487,
+    "emitted_targets": 679,
+    "exact_topics": 122,
+    "matches_per_emission": 0.1796759941089838,
+    "pair_recall": 0.04581299286518964,
+    "directional": {
+      "n": 1721,
+      "answered": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "conditional_accuracy": null,
+      "confusion": {
+        "opposition": {
+          "[abstain]": 764
+        },
+        "support": {
+          "[abstain]": 957
+        }
+      },
+      "classes": {
+        "opposition": {
+          "n": 764,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "support": {
+          "n": 957,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.0,
+      "exact_topics": 88
+    },
+    "directional_on_none": 0,
+    "directional_on_unjudged": 1
+  }
+}
