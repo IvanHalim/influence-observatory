@@ -63,7 +63,9 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 if(data.narrative){
  document.querySelector('.intro .eyebrow').textContent='Narrative intelligence';
  document.querySelector('.intro h1').textContent='Claims and their evidence';
- document.querySelector('.intro p').textContent='Inspect who said what, compare how a proposal is framed and record your review.';
+ document.querySelector('.intro p').textContent=data.narrative.backend?.name==='open-en'
+   ? 'Explore targets, compare positions and check each reading against its source.'
+   : 'Inspect who said what, compare how a proposal is framed and record your review.';
  $('narrativeLink').hidden=false;
 }
 if(data.accounts){

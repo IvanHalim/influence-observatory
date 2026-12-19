@@ -37,8 +37,8 @@ def main():
     parser.add_argument("--observations", nargs="+", type=Path, help="Optional typed CSV/JSONL interaction, metric or relationship observations")
     parser.add_argument("--no-contradictions", action="store_true", help="Disable experimental within-account comparison")
     parser.add_argument("--skip-narrative", action="store_true", help="Build an import report with only the original review and relationship views")
-    parser.add_argument("--narrative-profile", choices=["civic", "parliament-business"],
-                        help="English extraction rules for civic proposals (default) or UK parliamentary business")
+    parser.add_argument("--narrative-profile", choices=["civic", "open-en", "parliament-business"],
+                        help="Use civic proposals (default), experimental English issue discovery with civic comparison, or UK parliamentary business")
     parser.add_argument("--review-weights", type=Path, help="JSON object of ambiguity, attribution and coverage weights for the post queue")
     parser.add_argument("--permutations", type=int, default=31)
     parser.add_argument("--title")

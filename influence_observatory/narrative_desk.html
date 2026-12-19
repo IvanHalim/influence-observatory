@@ -16,6 +16,12 @@
 #narrativeDesk .nd-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:5px 12px;margin-top:9px}
 #narrativeDesk .nd-grid{display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.65fr);gap:24px}
 #narrativeDesk .nd-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#narrativeDesk .nd-pair>*,#narrativeDesk .nd-grid>*,#narrativeDesk .nd-actions>*{min-width:0}
+#narrativeDesk .nd-comparison{background:#f4f7f1;border-radius:8px;padding:10px 14px;margin:10px 0}
+#narrativeDesk .nd-comparison h4{margin:0}
+#narrativeDesk .nd-target{background:#ffe5ac;color:var(--ink)}
+#narrativeDesk #ndTargets{padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+#narrativeDesk #ndTargetList{max-height:280px}
 #narrativeDesk .nd-block{border:1px solid var(--line);border-radius:8px;padding:13px;margin:10px 0;min-width:0}
 #narrativeDesk .nd-evidence{border-left:3px solid var(--teal);padding:7px 12px;background:#f1f6f1;white-space:pre-wrap;margin:7px 0}
 #narrativeDesk .nd-chips{display:flex;gap:7px;flex-wrap:wrap}
@@ -33,6 +39,7 @@
   <div class="nd-wrap">
     <h2>Narrative intelligence</h2>
     <p id="ndScope"></p>
+    <div id="ndCoverage" hidden></div>
     <details><summary>Analysis scope and provenance</summary><pre id="ndProvenance"></pre></details>
   </div>
   <div id="ndContent">
@@ -48,6 +55,12 @@
       </details>
       <p id="ndCount" class="nd-meta"></p>
       <div id="ndOverview">
+        <section id="ndTargets" hidden>
+          <h3>Targets and positions</h3>
+          <p class="nd-meta">A shared target can carry opposing positions. Select a post to compare both readings and check the original passage.</p>
+          <label>Normalized target<select id="ndTarget"></select></label>
+          <div id="ndTargetList" class="nd-list"></div>
+        </section>
         <div id="ndGroupList" class="nd-list"></div>
         <article id="ndGroupDetail"></article>
       </div>
@@ -67,12 +80,12 @@
         <p id="ndQueueCount" class="nd-meta"></p>
         <div class="nd-grid">
           <div><div id="ndQueueList"></div><div class="nd-actions"><button id="ndPrev">Previous page</button><button id="ndNext">Next page</button></div></div>
-          <article id="ndPostDetail"></article>
+          <article id="ndPostDetail" tabindex="-1" aria-label="Post evidence"></article>
         </div>
       </div>
       <div id="ndCompare" hidden>
-        <h3>Compare framing within a topic</h3>
-        <label>Shared topic<select id="ndCompareTopic"></select></label>
+        <h3 id="ndCompareTitle">Compare framing within a topic</h3>
+        <label><span id="ndCompareLabel">Shared topic</span><select id="ndCompareTopic"></select></label>
         <p id="ndCompareCount" class="nd-meta"></p>
         <div class="nd-pair">
           <div><label>First post<select id="ndLeft"></select></label><article id="ndLeftEvidence"></article></div>

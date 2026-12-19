@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "engine": "Chromium 158.0.8127.110 via Playwright",
+  "checks": [
+    "Full-run coverage, filtered target groups and per-post baseline. Desktop layout at 1300 CSS pixels and keyboard navigation at 390 pixels.",
+    "Exact quoted field, emoji and combining character offsets. Inert source text. Reviewed stance, original predictions, baseline, portable reload and stale annotation rejection.",
+    "Account timeline and experimental pair evidence, original versus reviewed stance. Influence pair from matching text.",
+    "Changing quoted speaker invalidates restoration. Malformed source offsets stop the narrative desk.",
+    "Two Railways Bill passages share a target. A description and an endorsement stay separate.",
+    "Hansard source, side-by-side comparison, target correction, portable export and reload into a fresh history. Corrected target visible with reviewer decisions applied in the account timeline."
+  ],
+  "walkthrough": {
+    "run_id": "run-ef84a499c832539bb2eb0506390bea3d1d66dd9b1b290daee83a4ef00d715ecf",
+    "post_id": "hansard:12D5E956-1D21-450B-8DA1-9F7E32804365.6",
+    "original_target": "new clause 1",
+    "corrected_target": "Sustainable Aviation Fuel Bill · new clause 1",
+    "reviewer": "Automated walkthrough (example only)"
+  },
+  "automatic_http_requests": [],
+  "javascript_errors": []
+}

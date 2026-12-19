@@ -1,0 +1,1286 @@
+{"source":"known:0","id":"r00000","motion":"683","gold":[0,16],"civic":[],"open-en":[[0,16,"renewable energy"]]}
+{"source":"known:1","id":"r00001","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:2","id":"r00002","motion":"683","gold":[0,45],"civic":[],"open-en":[[0,45,"integrating wind energy into the utility grid"]]}
+{"source":"known:3","id":"r00003","motion":"683","gold":[0,37],"civic":[],"open-en":[[0,37,"electricity generated from wind power"]]}
+{"source":"known:4","id":"r00004","motion":"683","gold":[0,35],"civic":[],"open-en":[]}
+{"source":"known:5","id":"r00005","motion":"683","gold":[0,53],"civic":[],"open-en":[[4,53,"non-dispatchable nature of wind energy production"]]}
+{"source":"known:6","id":"r00006","motion":"683","gold":[0,16],"civic":[],"open-en":[[0,16,"peak wind speeds"]]}
+{"source":"known:7","id":"r00007","motion":"683","gold":[0,58],"civic":[],"open-en":[[4,58,"production of zero carbon electricity at the wind farm"]]}
+{"source":"known:8","id":"r00008","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:9","id":"r00009","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:10","id":"r00010","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind farms"]]}
+{"source":"known:11","id":"r00011","motion":"683","gold":[68,106],"civic":[],"open-en":[]}
+{"source":"known:12","id":"r00012","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:13","id":"r00013","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:14","id":"r00014","motion":"683","gold":[0,31],"civic":[],"open-en":[[0,31,"producing electricity from wind"]]}
+{"source":"known:15","id":"r00015","motion":"683","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"known:16","id":"r00016","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind farms"]]}
+{"source":"known:17","id":"r00017","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind farms"]]}
+{"source":"known:18","id":"r00018","motion":"683","gold":[0,13],"civic":[],"open-en":[[0,13,"wind turbines"]]}
+{"source":"known:19","id":"r00019","motion":"683","gold":[19,40],"civic":[],"open-en":[[0,40,"people living near wind power facilities"]]}
+{"source":"known:20","id":"r00020","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind farms"]]}
+{"source":"known:21","id":"r00021","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:22","id":"r00022","motion":"683","gold":[0,21],"civic":[],"open-en":[[4,21,"use of wind power"]]}
+{"source":"known:23","id":"r00023","motion":"683","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"known:24","id":"r00024","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:25","id":"r00025","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:26","id":"r00026","motion":"683","gold":[0,39],"civic":[],"open-en":[[4,39,"environmental effects of wind power"]]}
+{"source":"known:27","id":"r00027","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:28","id":"r00028","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:29","id":"r00029","motion":"683","gold":[0,11],"civic":[],"open-en":[[0,11,"wind energy"]]}
+{"source":"known:30","id":"r00030","motion":"683","gold":[0,11],"civic":[],"open-en":[]}
+{"source":"known:31","id":"r00031","motion":"683","gold":[10,23],"civic":[],"open-en":[]}
+{"source":"known:32","id":"r00032","motion":"683","gold":[0,13],"civic":[],"open-en":[[0,13,"wind turbines"]]}
+{"source":"known:33","id":"r00033","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:34","id":"r00034","motion":"683","gold":[45,79],"civic":[],"open-en":[[4,19,"operating costs"]]}
+{"source":"known:35","id":"r00035","motion":"683","gold":[0,11],"civic":[],"open-en":[[0,11,"wind energy"]]}
+{"source":"known:36","id":"r00036","motion":"683","gold":[0,11],"civic":[],"open-en":[[2,11,"wind farm"]]}
+{"source":"known:37","id":"r00037","motion":"683","gold":[55,78],"civic":[],"open-en":[]}
+{"source":"known:38","id":"r00038","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,25,"wind power produces a net"]]}
+{"source":"known:39","id":"r00039","motion":"683","gold":[32,42],"civic":[],"open-en":[[3,42,"important limiting factor of wind power"]]}
+{"source":"known:40","id":"r00040","motion":"683","gold":[0,38],"civic":[],"open-en":[[4,38,"environmental impact of wind power"]]}
+{"source":"known:41","id":"r00041","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind farms"]]}
+{"source":"known:42","id":"r00042","motion":"683","gold":[0,20],"civic":[],"open-en":[[0,20,"wind-generated power"]]}
+{"source":"known:43","id":"r00043","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:44","id":"r00044","motion":"683","gold":[0,11],"civic":[],"open-en":[[2,11,"wind farm"]]}
+{"source":"known:45","id":"r00045","motion":"683","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"known:46","id":"r00046","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:47","id":"r00047","motion":"683","gold":[0,4],"civic":[],"open-en":[]}
+{"source":"known:48","id":"r00048","motion":"683","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"known:49","id":"r00049","motion":"683","gold":[0,49],"civic":[],"open-en":[[4,49,"total amount of available power from the wind"]]}
+{"source":"known:50","id":"r00050","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:51","id":"r00051","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:52","id":"r00052","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:53","id":"r00053","motion":"683","gold":[0,46],"civic":[],"open-en":[[0,46,"any effects on the environment from wind power"]]}
+{"source":"known:54","id":"r00054","motion":"683","gold":[0,74],"civic":[],"open-en":[[4,74,"total amount of economically extractable power available from the wind"]]}
+{"source":"known:55","id":"r00055","motion":"683","gold":[50,91],"civic":[],"open-en":[[0,11,"variability"]]}
+{"source":"known:56","id":"r00056","motion":"683","gold":[0,53],"civic":[],"open-en":[[4,53,"non-dispatchable nature of wind energy production"]]}
+{"source":"known:57","id":"r00057","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:58","id":"r00058","motion":"683","gold":[0,4],"civic":[],"open-en":[[0,4,"wind"]]}
+{"source":"known:59","id":"r00059","motion":"683","gold":[0,27],"civic":[],"open-en":[[4,27,"presence of wind energy"]]}
+{"source":"known:60","id":"r00060","motion":"683","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"known:61","id":"r00061","motion":"683","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"known:62","id":"r00062","motion":"683","gold":[55,64],"civic":[],"open-en":[]}
+{"source":"known:63","id":"r00063","motion":"683","gold":[0,18],"civic":[],"open-en":[[2,18,"modern wind farm"]]}
+{"source":"known:64","id":"r00064","motion":"683","gold":[48,78],"civic":[],"open-en":[]}
+{"source":"known:65","id":"r00065","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:66","id":"r00066","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:67","id":"r00067","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:68","id":"r00068","motion":"683","gold":[0,10],"civic":[],"open-en":[[0,10,"wind power"]]}
+{"source":"known:69","id":"r00069","motion":"683","gold":[0,22],"civic":[],"open-en":[]}
+{"source":"known:70","id":"r00070","motion":"683","gold":[0,22],"civic":[],"open-en":[[0,22,"wind power development"]]}
+{"source":"known:71","id":"r00071","motion":"683","gold":[0,15],"civic":[],"open-en":[]}
+{"source":"known:72","id":"r00072","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:73","id":"r00073","motion":"701","gold":[0,18],"civic":[],"open-en":[[0,18,"diverse ecosystems"]]}
+{"source":"known:74","id":"r00074","motion":"701","gold":[50,68],"civic":[],"open-en":[[0,27,"human economic productivity"]]}
+{"source":"known:75","id":"r00075","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:77","id":"r00076","motion":"701","gold":[0,77],"civic":[],"open-en":[]}
+{"source":"known:78","id":"r00077","motion":"701","gold":[0,11],"civic":[],"open-en":[[0,11,"all species"]]}
+{"source":"known:79","id":"r00078","motion":"701","gold":[0,13],"civic":[],"open-en":[[0,13,"each organism"]]}
+{"source":"known:80","id":"r00079","motion":"701","gold":[78,119],"civic":[],"open-en":[[4,40,"cost of repairing damaged ecosystems"]]}
+{"source":"known:81","id":"r00080","motion":"701","gold":[39,70],"civic":[],"open-en":[]}
+{"source":"known:82","id":"r00081","motion":"701","gold":[0,26],"civic":[],"open-en":[[4,26,"loss of native species"]]}
+{"source":"known:83","id":"r00082","motion":"701","gold":[52,104],"civic":[],"open-en":[]}
+{"source":"known:85","id":"r00083","motion":"701","gold":[44,75],"civic":[],"open-en":[[48,75,"disappearance of a few more"]]}
+{"source":"known:86","id":"r00084","motion":"701","gold":[0,6],"civic":[],"open-en":[[0,6,"nature"]]}
+{"source":"known:87","id":"r00085","motion":"701","gold":[0,32],"civic":[],"open-en":[[0,32,"rapid rates of biodiversity loss"]]}
+{"source":"known:88","id":"r00086","motion":"701","gold":[0,7],"civic":[],"open-en":[[0,7,"species"]]}
+{"source":"known:89","id":"r00087","motion":"701","gold":[0,41],"civic":[],"open-en":[]}
+{"source":"known:90","id":"r00088","motion":"701","gold":[0,22],"civic":[],"open-en":[[0,22,"wealth of biodiversity"]]}
+{"source":"known:91","id":"r00089","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"conservation"]]}
+{"source":"known:92","id":"r00090","motion":"701","gold":[0,19],"civic":[],"open-en":[[0,19,"biological richness"]]}
+{"source":"known:93","id":"r00091","motion":"701","gold":[48,101],"civic":[],"open-en":[[0,29,"research on natural processes"]]}
+{"source":"known:94","id":"r00092","motion":"701","gold":[0,40],"civic":[],"open-en":[[4,40,"conservation of biological diversity"]]}
+{"source":"known:95","id":"r00093","motion":"701","gold":[21,74],"civic":[],"open-en":[]}
+{"source":"known:96","id":"r00094","motion":"701","gold":[15,48],"civic":[],"open-en":[]}
+{"source":"known:97","id":"r00095","motion":"701","gold":[0,40],"civic":[],"open-en":[[4,40,"right of all forms [of life] to live"]]}
+{"source":"known:98","id":"r00096","motion":"701","gold":[0,8],"civic":[],"open-en":[[0,8,"all life"]]}
+{"source":"known:99","id":"r00097","motion":"701","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"known:100","id":"r00098","motion":"701","gold":[25,56],"civic":[],"open-en":[]}
+{"source":"known:101","id":"r00099","motion":"701","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"known:102","id":"r00100","motion":"701","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"known:103","id":"r00101","motion":"701","gold":[42,108],"civic":[],"open-en":[]}
+{"source":"known:104","id":"r00102","motion":"701","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"known:105","id":"r00103","motion":"701","gold":[24,93],"civic":[],"open-en":[[4,93,"indirect effects of losing many species as well as the diversity of ecosystems in general"]]}
+{"source":"known:106","id":"r00104","motion":"701","gold":[0,25],"civic":[],"open-en":[]}
+{"source":"known:107","id":"r00105","motion":"701","gold":[48,60],"civic":[],"open-en":[]}
+{"source":"known:109","id":"r00106","motion":"701","gold":[0,77],"civic":[],"open-en":[]}
+{"source":"known:110","id":"r00107","motion":"701","gold":[0,30],"civic":[],"open-en":[[0,30,"earth's surviving biodiversity"]]}
+{"source":"known:111","id":"r00108","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:112","id":"r00109","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:113","id":"r00110","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:114","id":"r00111","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:115","id":"r00112","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:116","id":"r00113","motion":"701","gold":[0,12],"civic":[],"open-en":[[22,45,"many ecosystem services"]]}
+{"source":"known:117","id":"r00114","motion":"701","gold":[0,12],"civic":[],"open-en":[[0,12,"biodiversity"]]}
+{"source":"known:118","id":"r00115","motion":"701","gold":[0,20],"civic":[],"open-en":[[0,20,"loss of biodiversity"]]}
+{"source":"test:0","id":"r00000","motion":"1","gold":[0,31],"civic":[],"open-en":[[0,31,"exposure to violent video games"]]}
+{"source":"test:1","id":"r00001","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"video game violence"]]}
+{"source":"test:2","id":"r00002","motion":"1","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:3","id":"r00003","motion":"1","gold":[0,31],"civic":[],"open-en":[[0,31,"exposure to violent video games"]]}
+{"source":"test:4","id":"r00004","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"violent video games"]]}
+{"source":"test:5","id":"r00005","motion":"1","gold":[37,53],"civic":[],"open-en":[[3,18,"conclusive link"]]}
+{"source":"test:6","id":"r00006","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"violent video games"]]}
+{"source":"test:7","id":"r00007","motion":"1","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:8","id":"r00008","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"violent video games"]]}
+{"source":"test:9","id":"r00009","motion":"1","gold":[0,31],"civic":[],"open-en":[[0,31,"exposure to violent video games"]]}
+{"source":"test:10","id":"r00010","motion":"1","gold":[44,70],"civic":[],"open-en":[[3,25,"long-term relationship"]]}
+{"source":"test:12","id":"r00011","motion":"1","gold":[27,40],"civic":[],"open-en":[[3,11,"evidence"]]}
+{"source":"test:13","id":"r00012","motion":"1","gold":[0,46],"civic":[],"open-en":[]}
+{"source":"test:14","id":"r00013","motion":"1","gold":[0,15],"civic":[],"open-en":[[0,15,"video game play"]]}
+{"source":"test:15","id":"r00014","motion":"1","gold":[74,108],"civic":[],"open-en":[[0,46,"biological theories of aggression and violence"]]}
+{"source":"test:16","id":"r00015","motion":"1","gold":[69,88],"civic":[],"open-en":[[0,35,"reinforcement of sexist stereotypes"]]}
+{"source":"test:17","id":"r00016","motion":"1","gold":[32,68],"civic":[],"open-en":[[2,13,"correlation"]]}
+{"source":"test:18","id":"r00017","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"violent video games"]]}
+{"source":"test:19","id":"r00018","motion":"1","gold":[0,16],"civic":[],"open-en":[[0,16,"media influences"]]}
+{"source":"test:20","id":"r00019","motion":"1","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:21","id":"r00020","motion":"1","gold":[0,65],"civic":[],"open-en":[[0,65,"excessive exposure to violent video games and other violent media"]]}
+{"source":"test:22","id":"r00021","motion":"1","gold":[36,63],"civic":[],"open-en":[[0,17,"neurological link"]]}
+{"source":"test:23","id":"r00022","motion":"1","gold":[32,51],"civic":[],"open-en":[]}
+{"source":"test:24","id":"r00023","motion":"1","gold":[0,11],"civic":[],"open-en":[]}
+{"source":"test:25","id":"r00024","motion":"1","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:26","id":"r00025","motion":"1","gold":[0,13],"civic":[],"open-en":[[0,13,"violent games"]]}
+{"source":"test:27","id":"r00026","motion":"1","gold":[32,53],"civic":[],"open-en":[[0,11,"many skills"]]}
+{"source":"test:28","id":"r00027","motion":"1","gold":[0,5],"civic":[],"open-en":[[0,5,"media"]]}
+{"source":"test:29","id":"r00028","motion":"1","gold":[0,11],"civic":[],"open-en":[[0,11,"video games"]]}
+{"source":"test:30","id":"r00029","motion":"1","gold":[0,11],"civic":[],"open-en":[[0,11,"video games"]]}
+{"source":"test:31","id":"r00030","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"violent video games"]]}
+{"source":"test:32","id":"r00031","motion":"1","gold":[0,13],"civic":[],"open-en":[[0,13,"various games"]]}
+{"source":"test:33","id":"r00032","motion":"1","gold":[0,28],"civic":[],"open-en":[[0,28,"exposure to graphic violence"]]}
+{"source":"test:34","id":"r00033","motion":"1","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:35","id":"r00034","motion":"1","gold":[21,60],"civic":[],"open-en":[[0,8,"children"]]}
+{"source":"test:37","id":"r00035","motion":"1","gold":[0,26],"civic":[],"open-en":[[0,50,"societal media consumption and violent crime rates"]]}
+{"source":"test:38","id":"r00036","motion":"1","gold":[0,14],"civic":[],"open-en":[[0,14,"media violence"]]}
+{"source":"test:40","id":"r00037","motion":"1","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:41","id":"r00038","motion":"1","gold":[0,11],"civic":[],"open-en":[]}
+{"source":"test:42","id":"r00039","motion":"1","gold":[0,23],"civic":[],"open-en":[[0,23,"violence in video games"]]}
+{"source":"test:43","id":"r00040","motion":"1","gold":[21,37],"civic":[],"open-en":[[0,73,"correlations between violent gameplay and some comming childhood problems"]]}
+{"source":"test:44","id":"r00041","motion":"1","gold":[0,36],"civic":[],"open-en":[]}
+{"source":"test:45","id":"r00042","motion":"1","gold":[50,65],"civic":[],"open-en":[]}
+{"source":"test:46","id":"r00043","motion":"1","gold":[8,30],"civic":[],"open-en":[]}
+{"source":"test:47","id":"r00044","motion":"1","gold":[31,57],"civic":[],"open-en":[]}
+{"source":"test:48","id":"r00045","motion":"1","gold":[0,32],"civic":[],"open-en":[[0,32,"heavy exposure to media violence"]]}
+{"source":"test:49","id":"r00046","motion":"1","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:50","id":"r00047","motion":"1","gold":[48,62],"civic":[],"open-en":[]}
+{"source":"test:51","id":"r00048","motion":"1","gold":[0,31],"civic":[],"open-en":[[0,36,"exposure to violent video games[ref]"]]}
+{"source":"test:52","id":"r00049","motion":"1","gold":[65,76],"civic":[],"open-en":[[0,20,"numerous researchers"]]}
+{"source":"test:53","id":"r00050","motion":"1","gold":[0,14],"civic":[],"open-en":[[0,14,"computer games"]]}
+{"source":"test:54","id":"r00051","motion":"1","gold":[22,83],"civic":[],"open-en":[]}
+{"source":"test:55","id":"r00052","motion":"1","gold":[60,102],"civic":[],"open-en":[]}
+{"source":"test:56","id":"r00053","motion":"1","gold":[0,11],"civic":[],"open-en":[[0,11,"video games"]]}
+{"source":"test:57","id":"r00054","motion":"1","gold":[30,41],"civic":[],"open-en":[]}
+{"source":"test:58","id":"r00055","motion":"1","gold":[0,25],"civic":[],"open-en":[[0,25,"content-based regulations"]]}
+{"source":"test:59","id":"r00056","motion":"1","gold":[18,29],"civic":[],"open-en":[]}
+{"source":"test:60","id":"r00057","motion":"1","gold":[36,55],"civic":[],"open-en":[]}
+{"source":"test:61","id":"r00058","motion":"1","gold":[0,35],"civic":[],"open-en":[[0,35,"content-based restrictions on games"]]}
+{"source":"test:63","id":"r00059","motion":"1","gold":[19,84],"civic":[],"open-en":[]}
+{"source":"test:66","id":"r00060","motion":"1","gold":[0,13],"civic":[],"open-en":[[0,13,"violent games"]]}
+{"source":"test:67","id":"r00061","motion":"1","gold":[38,51],"civic":[],"open-en":[[2,70,"high degree of relationship between violent games and youth violence"]]}
+{"source":"test:68","id":"r00062","motion":"1","gold":[0,19],"civic":[],"open-en":[[0,19,"video game violence"]]}
+{"source":"test:69","id":"r00063","motion":"1","gold":[0,18],"civic":[],"open-en":[[0,18,"video game content"]]}
+{"source":"test:70","id":"r00064","motion":"1","gold":[27,76],"civic":[],"open-en":[]}
+{"source":"test:71","id":"r00065","motion":"1","gold":[31,48],"civic":[],"open-en":[]}
+{"source":"test:72","id":"r00066","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:73","id":"r00067","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:74","id":"r00068","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:75","id":"r00069","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:76","id":"r00070","motion":"21","gold":[0,62],"civic":[],"open-en":[[4,62,"reduction in the fertility rate and thus population growth"]]}
+{"source":"test:77","id":"r00071","motion":"21","gold":[0,40],"civic":[],"open-en":[[4,46,"focus of china on population control helps"]]}
+{"source":"test:78","id":"r00072","motion":"21","gold":[48,68],"civic":[],"open-en":[[4,27,"individual savings rate"]]}
+{"source":"test:79","id":"r00073","motion":"21","gold":[0,83],"civic":[],"open-en":[]}
+{"source":"test:80","id":"r00074","motion":"21","gold":[0,18],"civic":[],"open-en":[[0,18,"t]he policy itself"]]}
+{"source":"test:81","id":"r00075","motion":"21","gold":[112,146],"civic":[],"open-en":[[0,5,"china"]]}
+{"source":"test:82","id":"r00076","motion":"21","gold":[0,20],"civic":[],"open-en":[[4,20,"one-child policy"]]}
+{"source":"test:83","id":"r00077","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:85","id":"r00078","motion":"21","gold":[36,46],"civic":[],"open-en":[]}
+{"source":"test:86","id":"r00079","motion":"21","gold":[0,20],"civic":[],"open-en":[[4,20,"one child policy"]]}
+{"source":"test:87","id":"r00080","motion":"21","gold":[0,19],"civic":[],"open-en":[[4,19,"one-child limit"]]}
+{"source":"test:88","id":"r00081","motion":"21","gold":[0,51],"civic":[],"open-en":[[4,51,"social pressure exerted by the one-child policy"]]}
+{"source":"test:89","id":"r00082","motion":"21","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:90","id":"r00083","motion":"21","gold":[0,14],"civic":[],"open-en":[[2,14,"single child"]]}
+{"source":"test:91","id":"r00084","motion":"21","gold":[34,54],"civic":[],"open-en":[[0,54,"coercive sterilization to enforce the one child policy"]]}
+{"source":"test:92","id":"r00085","motion":"21","gold":[15,35],"civic":[],"open-en":[]}
+{"source":"test:93","id":"r00086","motion":"21","gold":[0,23],"civic":[],"open-en":[[0,23,"rapid population growth"]]}
+{"source":"test:94","id":"r00087","motion":"21","gold":[0,18],"civic":[],"open-en":[[0,18,"population control"]]}
+{"source":"test:95","id":"r00088","motion":"21","gold":[62,82],"civic":[],"open-en":[[0,17,"coercive measures"]]}
+{"source":"test:96","id":"r00089","motion":"21","gold":[0,62],"civic":[],"open-en":[[0,62,"rapid fertility reduction associated with the one-child policy"]]}
+{"source":"test:97","id":"r00090","motion":"21","gold":[0,34],"civic":[],"open-en":[[2,34,"decrease in the human population"]]}
+{"source":"test:98","id":"r00091","motion":"21","gold":[0,69],"civic":[],"open-en":[]}
+{"source":"test:99","id":"r00092","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:100","id":"r00093","motion":"21","gold":[0,28],"civic":[],"open-en":[[0,28,"implementation of the policy"]]}
+{"source":"test:101","id":"r00094","motion":"21","gold":[49,69],"civic":[],"open-en":[[0,24,"china's gender imbalance"]]}
+{"source":"test:102","id":"r00095","motion":"21","gold":[0,28],"civic":[],"open-en":[]}
+{"source":"test:103","id":"r00096","motion":"21","gold":[0,28],"civic":[],"open-en":[[0,28,"china's birth control policy"]]}
+{"source":"test:104","id":"r00097","motion":"21","gold":[0,20],"civic":[],"open-en":[[4,20,"one-child policy"]]}
+{"source":"test:105","id":"r00098","motion":"21","gold":[58,69],"civic":[],"open-en":[[4,12,"dramatic"]]}
+{"source":"test:106","id":"r00099","motion":"21","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:107","id":"r00100","motion":"21","gold":[0,30],"civic":[],"open-en":[[2,7,"large"]]}
+{"source":"test:108","id":"r00101","motion":"21","gold":[0,27],"civic":[],"open-en":[[0,27,"excessive population growth"]]}
+{"source":"test:109","id":"r00102","motion":"21","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:110","id":"r00103","motion":"21","gold":[0,14],"civic":[],"open-en":[[0,14,"overpopulation"]]}
+{"source":"test:111","id":"r00104","motion":"21","gold":[0,27],"civic":[],"open-en":[[0,27,"reduction of the population"]]}
+{"source":"test:112","id":"r00105","motion":"21","gold":[44,64],"civic":[],"open-en":[]}
+{"source":"test:113","id":"r00106","motion":"21","gold":[82,96],"civic":[],"open-en":[[0,18,"poverty and famine"]]}
+{"source":"test:114","id":"r00107","motion":"21","gold":[0,25],"civic":[],"open-en":[[0,25,"higher population density"]]}
+{"source":"test:116","id":"r00108","motion":"21","gold":[32,50],"civic":[],"open-en":[]}
+{"source":"test:117","id":"r00109","motion":"21","gold":[47,61],"civic":[],"open-en":[]}
+{"source":"test:118","id":"r00110","motion":"21","gold":[0,25],"civic":[],"open-en":[[4,25,"success of the policy"]]}
+{"source":"test:119","id":"r00111","motion":"21","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:120","id":"r00112","motion":"21","gold":[33,113],"civic":[],"open-en":[[0,7,"parents"]]}
+{"source":"test:121","id":"r00113","motion":"21","gold":[27,103],"civic":[],"open-en":[[0,7,"parents"]]}
+{"source":"test:122","id":"r00114","motion":"21","gold":[33,109],"civic":[],"open-en":[[0,7,"parents"]]}
+{"source":"test:123","id":"r00115","motion":"21","gold":[34,73],"civic":[],"open-en":[]}
+{"source":"test:124","id":"r00116","motion":"21","gold":[34,138],"civic":[],"open-en":[]}
+{"source":"test:126","id":"r00117","motion":"21","gold":[0,61],"civic":[],"open-en":[]}
+{"source":"test:127","id":"r00118","motion":"21","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"test:128","id":"r00119","motion":"21","gold":[0,59],"civic":[],"open-en":[]}
+{"source":"test:129","id":"r00120","motion":"21","gold":[0,13],"civic":[],"open-en":[[0,13,"only children"]]}
+{"source":"test:130","id":"r00121","motion":"21","gold":[0,13],"civic":[],"open-en":[[0,13,"only children"]]}
+{"source":"test:131","id":"r00122","motion":"21","gold":[0,16],"civic":[],"open-en":[[0,16,"lack of siblings"]]}
+{"source":"test:132","id":"r00123","motion":"21","gold":[0,20],"civic":[],"open-en":[[4,20,"one child policy"]]}
+{"source":"test:133","id":"r00124","motion":"21","gold":[25,38],"civic":[],"open-en":[]}
+{"source":"test:134","id":"r00125","motion":"21","gold":[0,13],"civic":[],"open-en":[[0,13,"only children"]]}
+{"source":"test:135","id":"r00126","motion":"21","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:136","id":"r00127","motion":"21","gold":[0,13],"civic":[],"open-en":[[0,13,"only children"]]}
+{"source":"test:137","id":"r00128","motion":"21","gold":[0,23],"civic":[],"open-en":[]}
+{"source":"test:138","id":"r00129","motion":"21","gold":[0,14],"civic":[],"open-en":[[0,14,"overpopulation"]]}
+{"source":"test:139","id":"r00130","motion":"61","gold":[0,39],"civic":[],"open-en":[[4,39,"use of drugs to enhance performance"]]}
+{"source":"test:140","id":"r00131","motion":"61","gold":[0,38],"civic":[],"open-en":[[4,38,"use of performance-enhancing drugs"]]}
+{"source":"test:141","id":"r00132","motion":"61","gold":[0,28],"civic":[],"open-en":[[4,28,"use of anabolic steroids"]]}
+{"source":"test:142","id":"r00133","motion":"61","gold":[0,12],"civic":[],"open-en":[[0,12,"drug testing"]]}
+{"source":"test:143","id":"r00134","motion":"61","gold":[28,37],"civic":[],"open-en":[]}
+{"source":"test:144","id":"r00135","motion":"61","gold":[40,67],"civic":[],"open-en":[[4,67,"extremely dangerous side-effects of performance-enhancing drugs"]]}
+{"source":"test:145","id":"r00136","motion":"61","gold":[7,13],"civic":[],"open-en":[]}
+{"source":"test:146","id":"r00137","motion":"61","gold":[68,87],"civic":[],"open-en":[]}
+{"source":"test:147","id":"r00138","motion":"61","gold":[0,30],"civic":[],"open-en":[[4,30,"pursuit of doping athletes"]]}
+{"source":"test:148","id":"r00139","motion":"61","gold":[38,76],"civic":[],"open-en":[[0,25,"many sports organizations"]]}
+{"source":"test:149","id":"r00140","motion":"61","gold":[54,64],"civic":[],"open-en":[[0,32,"as outright prevention of doping"]]}
+{"source":"test:150","id":"r00141","motion":"61","gold":[39,57],"civic":[],"open-en":[]}
+{"source":"test:152","id":"r00142","motion":"61","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:153","id":"r00143","motion":"61","gold":[0,6],"civic":[],"open-en":[[0,6,"doping"]]}
+{"source":"test:156","id":"r00144","motion":"61","gold":[0,15],"civic":[],"open-en":[[0,15,"substance abuse"]]}
+{"source":"test:157","id":"r00145","motion":"61","gold":[0,54],"civic":[],"open-en":[]}
+{"source":"test:158","id":"r00146","motion":"61","gold":[45,71],"civic":[],"open-en":[]}
+{"source":"test:159","id":"r00147","motion":"61","gold":[60,79],"civic":[],"open-en":[]}
+{"source":"test:160","id":"r00148","motion":"61","gold":[42,51],"civic":[],"open-en":[[4,51,"extremely dangerous side-effects from anabolica"]]}
+{"source":"test:161","id":"r00149","motion":"61","gold":[54,73],"civic":[],"open-en":[]}
+{"source":"test:162","id":"r00150","motion":"61","gold":[32,85],"civic":[],"open-en":[[0,12,"health risks"]]}
+{"source":"test:163","id":"r00151","motion":"81","gold":[0,38],"civic":[],"open-en":[]}
+{"source":"test:164","id":"r00152","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,23,"physical exercise helps"]]}
+{"source":"test:165","id":"r00153","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"physical exercise"]]}
+{"source":"test:166","id":"r00154","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"physical exercise"]]}
+{"source":"test:167","id":"r00155","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"physical exercise"]]}
+{"source":"test:168","id":"r00156","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"physical exercise"]]}
+{"source":"test:169","id":"r00157","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"physical exercise"]]}
+{"source":"test:170","id":"r00158","motion":"81","gold":[0,37],"civic":[],"open-en":[[0,37,"frequent and regular aerobic exercise"]]}
+{"source":"test:172","id":"r00159","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"moderate exercise"]]}
+{"source":"test:173","id":"r00160","motion":"81","gold":[0,14],"civic":[],"open-en":[[0,14,"exercise alone"]]}
+{"source":"test:174","id":"r00161","motion":"81","gold":[0,17],"civic":[],"open-en":[[0,17,"too much exercise"]]}
+{"source":"test:175","id":"r00162","motion":"81","gold":[0,22],"civic":[],"open-en":[[0,22,"inappropriate exercise"]]}
+{"source":"test:176","id":"r00163","motion":"81","gold":[0,91],"civic":[],"open-en":[]}
+{"source":"test:177","id":"r00164","motion":"81","gold":[0,43],"civic":[],"open-en":[[0,43,"teaching non-traditional sports to students"]]}
+{"source":"test:178","id":"r00165","motion":"81","gold":[0,56],"civic":[],"open-en":[]}
+{"source":"test:179","id":"r00166","motion":"81","gold":[36,44],"civic":[],"open-en":[[0,6,"people"]]}
+{"source":"test:180","id":"r00167","motion":"81","gold":[0,4],"civic":[],"open-en":[[5,13,"actually"]]}
+{"source":"test:181","id":"r00168","motion":"81","gold":[21,36],"civic":[],"open-en":[]}
+{"source":"test:182","id":"r00169","motion":"81","gold":[0,13],"civic":[],"open-en":[[0,13,"excess weight"]]}
+{"source":"test:183","id":"r00170","motion":"81","gold":[0,16],"civic":[],"open-en":[[0,16,"physical fitness"]]}
+{"source":"test:184","id":"r00171","motion":"81","gold":[45,62],"civic":[],"open-en":[[0,18,"to stay healthy it"]]}
+{"source":"test:185","id":"r00172","motion":"81","gold":[0,27],"civic":[],"open-en":[[2,27,"lack of physical activity"]]}
+{"source":"test:186","id":"r00173","motion":"81","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:189","id":"r00174","motion":"81","gold":[26,45],"civic":[],"open-en":[]}
+{"source":"test:190","id":"r00175","motion":"81","gold":[0,10],"civic":[],"open-en":[[0,10,"inactivity"]]}
+{"source":"test:192","id":"r00176","motion":"81","gold":[25,46],"civic":[],"open-en":[]}
+{"source":"test:194","id":"r00177","motion":"81","gold":[42,65],"civic":[],"open-en":[]}
+{"source":"test:195","id":"r00178","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:196","id":"r00179","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:197","id":"r00180","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:198","id":"r00181","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:199","id":"r00182","motion":"101","gold":[68,86],"civic":[],"open-en":[[4,35,"principle of equality sometimes"]]}
+{"source":"test:200","id":"r00183","motion":"101","gold":[54,72],"civic":[],"open-en":[]}
+{"source":"test:201","id":"r00184","motion":"101","gold":[0,23],"civic":[],"open-en":[[0,23,"affirmative action laws"]]}
+{"source":"test:202","id":"r00185","motion":"101","gold":[17,34],"civic":[],"open-en":[]}
+{"source":"test:203","id":"r00186","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:204","id":"r00187","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:205","id":"r00188","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:206","id":"r00189","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:207","id":"r00190","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:208","id":"r00191","motion":"101","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:209","id":"r00192","motion":"101","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:210","id":"r00193","motion":"101","gold":[0,27],"civic":[],"open-en":[[0,27,"affirmative action policies"]]}
+{"source":"test:211","id":"r00194","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:212","id":"r00195","motion":"101","gold":[0,5],"civic":[],"open-en":[]}
+{"source":"test:213","id":"r00196","motion":"101","gold":[10,28],"civic":[],"open-en":[]}
+{"source":"test:214","id":"r00197","motion":"101","gold":[0,30],"civic":[],"open-en":[[0,30,"attempts at antidiscrimination"]]}
+{"source":"test:215","id":"r00198","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:216","id":"r00199","motion":"101","gold":[65,107],"civic":[],"open-en":[]}
+{"source":"test:217","id":"r00200","motion":"101","gold":[26,57],"civic":[],"open-en":[]}
+{"source":"test:218","id":"r00201","motion":"101","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:220","id":"r00202","motion":"101","gold":[0,38],"civic":[],"open-en":[[0,38,"policies adopted as affirmative action"]]}
+{"source":"test:221","id":"r00203","motion":"101","gold":[15,42],"civic":[],"open-en":[[0,42,"motivation for affirmative action policies"]]}
+{"source":"test:222","id":"r00204","motion":"101","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:223","id":"r00205","motion":"101","gold":[64,69],"civic":[],"open-en":[]}
+{"source":"test:224","id":"r00206","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:225","id":"r00207","motion":"101","gold":[0,39],"civic":[],"open-en":[[0,39,"differential treatment of racial groups"]]}
+{"source":"test:226","id":"r00208","motion":"101","gold":[0,50],"civic":[],"open-en":[[0,50,"recognition and rights accorded to specific groups"]]}
+{"source":"test:228","id":"r00209","motion":"101","gold":[0,27],"civic":[],"open-en":[[0,27,"affirmative action policies"]]}
+{"source":"test:230","id":"r00210","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:231","id":"r00211","motion":"101","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:232","id":"r00212","motion":"101","gold":[0,54],"civic":[],"open-en":[]}
+{"source":"test:233","id":"r00213","motion":"101","gold":[30,57],"civic":[],"open-en":[[0,14,"discrimination"]]}
+{"source":"test:234","id":"r00214","motion":"101","gold":[0,19],"civic":[],"open-en":[[0,19,"identical treatment"]]}
+{"source":"test:236","id":"r00215","motion":"101","gold":[18,39],"civic":[],"open-en":[]}
+{"source":"test:237","id":"r00216","motion":"101","gold":[45,83],"civic":[],"open-en":[]}
+{"source":"test:238","id":"r00217","motion":"101","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:239","id":"r00218","motion":"101","gold":[52,93],"civic":[],"open-en":[]}
+{"source":"test:240","id":"r00219","motion":"101","gold":[0,38],"civic":[],"open-en":[[4,38,"overall idea of affirmitive action"]]}
+{"source":"test:241","id":"r00220","motion":"101","gold":[0,30],"civic":[],"open-en":[[4,30,"idea of affirmative action"]]}
+{"source":"test:242","id":"r00221","motion":"101","gold":[0,23],"civic":[],"open-en":[[0,23,"any equalities achieved"]]}
+{"source":"test:244","id":"r00222","motion":"101","gold":[0,38],"civic":[],"open-en":[[4,38,"impetus towards affirmative action"]]}
+{"source":"test:245","id":"r00223","motion":"101","gold":[0,38],"civic":[],"open-en":[[0,38,"policies adopted as affirmative action"]]}
+{"source":"test:246","id":"r00224","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:247","id":"r00225","motion":"101","gold":[11,124],"civic":[],"open-en":[]}
+{"source":"test:248","id":"r00226","motion":"101","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:249","id":"r00227","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:250","id":"r00228","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,54,"affirmative action requires the very discrimination it"]]}
+{"source":"test:251","id":"r00229","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:252","id":"r00230","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:253","id":"r00231","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:254","id":"r00232","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:255","id":"r00233","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:256","id":"r00234","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:257","id":"r00235","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:258","id":"r00236","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:259","id":"r00237","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:260","id":"r00238","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:261","id":"r00239","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:262","id":"r00240","motion":"101","gold":[0,27],"civic":[],"open-en":[[0,27,"affirmative action policies"]]}
+{"source":"test:263","id":"r00241","motion":"101","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:264","id":"r00242","motion":"101","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:265","id":"r00243","motion":"101","gold":[47,74],"civic":[],"open-en":[[0,9,"one group"]]}
+{"source":"test:266","id":"r00244","motion":"101","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:267","id":"r00245","motion":"101","gold":[0,14],"civic":[],"open-en":[]}
+{"source":"test:268","id":"r00246","motion":"101","gold":[0,100],"civic":[],"open-en":[]}
+{"source":"test:269","id":"r00247","motion":"101","gold":[35,101],"civic":[],"open-en":[[0,23,"social inequality today"]]}
+{"source":"test:270","id":"r00248","motion":"101","gold":[17,72],"civic":[],"open-en":[]}
+{"source":"test:271","id":"r00249","motion":"101","gold":[0,27],"civic":[],"open-en":[[0,27,"affirmative action programs"]]}
+{"source":"test:272","id":"r00250","motion":"101","gold":[0,19],"civic":[],"open-en":[[0,19,"preference policies"]]}
+{"source":"test:273","id":"r00251","motion":"101","gold":[0,67],"civic":[],"open-en":[[0,67,"direct intervention in the distribution of assets and opportunities"]]}
+{"source":"test:274","id":"r00252","motion":"101","gold":[0,18],"civic":[],"open-en":[[0,18,"affirmative action"]]}
+{"source":"test:275","id":"r00253","motion":"101","gold":[0,39],"civic":[],"open-en":[[4,39,"identification of oppressed classes"]]}
+{"source":"test:281","id":"r00254","motion":"121","gold":[0,56],"civic":[],"open-en":[]}
+{"source":"test:282","id":"r00255","motion":"121","gold":[35,75],"civic":[],"open-en":[]}
+{"source":"test:283","id":"r00256","motion":"121","gold":[85,110],"civic":[],"open-en":[]}
+{"source":"test:284","id":"r00257","motion":"121","gold":[0,6],"civic":[],"open-en":[[0,6,"boxing"]]}
+{"source":"test:285","id":"r00258","motion":"121","gold":[45,51],"civic":[],"open-en":[[0,20,"medical associations"]]}
+{"source":"test:286","id":"r00259","motion":"121","gold":[0,6],"civic":[],"open-en":[[0,6,"boxing"]]}
+{"source":"test:287","id":"r00260","motion":"121","gold":[0,6],"civic":[],"open-en":[[0,6,"boxing"]]}
+{"source":"test:289","id":"r00261","motion":"121","gold":[0,14],"civic":[],"open-en":[]}
+{"source":"test:292","id":"r00262","motion":"121","gold":[0,21],"civic":[],"open-en":[[4,21,"typical knock out"]]}
+{"source":"test:293","id":"r00263","motion":"121","gold":[0,26],"civic":[],"open-en":[[0,26,"repeated blows to the head"]]}
+{"source":"test:294","id":"r00264","motion":"121","gold":[16,22],"civic":[],"open-en":[[0,22,"in severe cases boxing"]]}
+{"source":"test:295","id":"r00265","motion":"121","gold":[31,57],"civic":[],"open-en":[]}
+{"source":"test:296","id":"r00266","motion":"121","gold":[23,42],"civic":[],"open-en":[[0,10,"fatalities"]]}
+{"source":"test:298","id":"r00267","motion":"121","gold":[0,6],"civic":[],"open-en":[]}
+{"source":"test:299","id":"r00268","motion":"121","gold":[0,31],"civic":[],"open-en":[[0,31,"sports related to combat skills"]]}
+{"source":"test:300","id":"r00269","motion":"121","gold":[0,14],"civic":[],"open-en":[[0,14,"contact sports"]]}
+{"source":"test:301","id":"r00270","motion":"121","gold":[0,19],"civic":[],"open-en":[[0,19,"full-contact sports"]]}
+{"source":"test:302","id":"r00271","motion":"121","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:303","id":"r00272","motion":"121","gold":[0,6],"civic":[],"open-en":[[0,6,"boxing"]]}
+{"source":"test:304","id":"r00273","motion":"121","gold":[0,6],"civic":[],"open-en":[[0,6,"boxing"]]}
+{"source":"test:305","id":"r00274","motion":"121","gold":[0,12],"civic":[],"open-en":[[2,12,"powerpunch"]]}
+{"source":"test:307","id":"r00275","motion":"181","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:308","id":"r00276","motion":"181","gold":[0,11],"civic":[],"open-en":[[0,11,"differences"]]}
+{"source":"test:309","id":"r00277","motion":"181","gold":[0,23],"civic":[],"open-en":[[2,23,"multicultural society"]]}
+{"source":"test:310","id":"r00278","motion":"181","gold":[0,28],"civic":[],"open-en":[[0,28,"many multicultural societies"]]}
+{"source":"test:311","id":"r00279","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:312","id":"r00280","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:313","id":"r00281","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:314","id":"r00282","motion":"181","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"test:315","id":"r00283","motion":"181","gold":[0,47],"civic":[],"open-en":[[0,47,"promotion and maintenance of cultural diversity"]]}
+{"source":"test:316","id":"r00284","motion":"181","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:317","id":"r00285","motion":"181","gold":[0,18],"civic":[],"open-en":[[0,18,"cultural diversity"]]}
+{"source":"test:318","id":"r00286","motion":"181","gold":[0,18],"civic":[],"open-en":[[0,18,"cultural diversity"]]}
+{"source":"test:319","id":"r00287","motion":"181","gold":[0,18],"civic":[],"open-en":[[0,18,"cultural diversity"]]}
+{"source":"test:320","id":"r00288","motion":"181","gold":[0,18],"civic":[],"open-en":[[0,18,"cultural diversity"]]}
+{"source":"test:321","id":"r00289","motion":"181","gold":[16,52],"civic":[],"open-en":[]}
+{"source":"test:322","id":"r00290","motion":"181","gold":[75,124],"civic":[],"open-en":[]}
+{"source":"test:323","id":"r00291","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:324","id":"r00292","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:325","id":"r00293","motion":"181","gold":[0,28],"civic":[],"open-en":[[4,28,"idea of multiculturalism"]]}
+{"source":"test:327","id":"r00294","motion":"181","gold":[0,35],"civic":[],"open-en":[[0,35,"cultural differences within society"]]}
+{"source":"test:329","id":"r00295","motion":"181","gold":[18,57],"civic":[],"open-en":[]}
+{"source":"test:330","id":"r00296","motion":"181","gold":[0,12],"civic":[],"open-en":[[0,12,"assimilation"]]}
+{"source":"test:331","id":"r00297","motion":"181","gold":[0,91],"civic":[],"open-en":[[93,122,"can harm the very groups they"]]}
+{"source":"test:332","id":"r00298","motion":"181","gold":[0,48],"civic":[],"open-en":[[4,48,"multiculturalist policy of freer immigration"]]}
+{"source":"test:333","id":"r00299","motion":"181","gold":[32,60],"civic":[],"open-en":[]}
+{"source":"test:334","id":"r00300","motion":"181","gold":[63,133],"civic":[],"open-en":[]}
+{"source":"test:335","id":"r00301","motion":"181","gold":[13,69],"civic":[],"open-en":[[0,7,"peoples"]]}
+{"source":"test:336","id":"r00302","motion":"181","gold":[0,84],"civic":[],"open-en":[]}
+{"source":"test:337","id":"r00303","motion":"181","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:338","id":"r00304","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:339","id":"r00305","motion":"181","gold":[0,23],"civic":[],"open-en":[[0,23,"multicultural education"]]}
+{"source":"test:340","id":"r00306","motion":"181","gold":[0,23],"civic":[],"open-en":[[0,23,"multicultural education"]]}
+{"source":"test:341","id":"r00307","motion":"181","gold":[0,9],"civic":[],"open-en":[[0,9,"diversity"]]}
+{"source":"test:342","id":"r00308","motion":"181","gold":[0,45],"civic":[],"open-en":[[2,45,"homogeneous community grounded on consensus"]]}
+{"source":"test:343","id":"r00309","motion":"181","gold":[46,75],"civic":[],"open-en":[]}
+{"source":"test:344","id":"r00310","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:345","id":"r00311","motion":"181","gold":[0,41],"civic":[],"open-en":[[0,41,"multicultural education in public schools"]]}
+{"source":"test:346","id":"r00312","motion":"181","gold":[56,109],"civic":[],"open-en":[]}
+{"source":"test:347","id":"r00313","motion":"181","gold":[0,23],"civic":[],"open-en":[[0,23,"unity without diversity"]]}
+{"source":"test:348","id":"r00314","motion":"181","gold":[52,77],"civic":[],"open-en":[[4,21,"strongest nations"]]}
+{"source":"test:349","id":"r00315","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:350","id":"r00316","motion":"181","gold":[0,25],"civic":[],"open-en":[]}
+{"source":"test:351","id":"r00317","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:352","id":"r00318","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:353","id":"r00319","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:354","id":"r00320","motion":"181","gold":[0,9],"civic":[],"open-en":[[0,9,"diversity"]]}
+{"source":"test:355","id":"r00321","motion":"181","gold":[0,9],"civic":[],"open-en":[[0,9,"diversity"]]}
+{"source":"test:356","id":"r00322","motion":"181","gold":[45,116],"civic":[],"open-en":[]}
+{"source":"test:357","id":"r00323","motion":"181","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:358","id":"r00324","motion":"181","gold":[0,32],"civic":[],"open-en":[[2,32,"community of separate cultures"]]}
+{"source":"test:359","id":"r00325","motion":"181","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:360","id":"r00326","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,36,"multiculturalism obscures the social"]]}
+{"source":"test:361","id":"r00327","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:362","id":"r00328","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:363","id":"r00329","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:364","id":"r00330","motion":"181","gold":[0,30],"civic":[],"open-en":[]}
+{"source":"test:365","id":"r00331","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:366","id":"r00332","motion":"181","gold":[0,30],"civic":[],"open-en":[[0,30,"all cultures and civilizations"]]}
+{"source":"test:367","id":"r00333","motion":"181","gold":[0,30],"civic":[],"open-en":[]}
+{"source":"test:368","id":"r00334","motion":"181","gold":[12,72],"civic":[],"open-en":[[0,6,"people"]]}
+{"source":"test:369","id":"r00335","motion":"181","gold":[29,47],"civic":[],"open-en":[[4,13,"community"]]}
+{"source":"test:370","id":"r00336","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:371","id":"r00337","motion":"181","gold":[0,16],"civic":[],"open-en":[[0,16,"multiculturalism"]]}
+{"source":"test:372","id":"r00338","motion":"181","gold":[0,27],"civic":[],"open-en":[[0,27,"homogeneity and integration"]]}
+{"source":"test:373","id":"r00339","motion":"181","gold":[0,32],"civic":[],"open-en":[[0,32,"multiculturalism and immigration"]]}
+{"source":"test:375","id":"r00340","motion":"181","gold":[0,19],"civic":[],"open-en":[[0,19,"lack of integration"]]}
+{"source":"test:376","id":"r00341","motion":"181","gold":[27,43],"civic":[],"open-en":[[2,19,"liberal democracy"]]}
+{"source":"test:377","id":"r00342","motion":"181","gold":[65,81],"civic":[],"open-en":[[0,29,"democracy and the rule of law"]]}
+{"source":"test:378","id":"r00343","motion":"181","gold":[0,47],"civic":[],"open-en":[]}
+{"source":"test:380","id":"r00344","motion":"181","gold":[0,22],"civic":[],"open-en":[]}
+{"source":"test:381","id":"r00345","motion":"181","gold":[0,5],"civic":[],"open-en":[[0,5,"unity"]]}
+{"source":"test:382","id":"r00346","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:383","id":"r00347","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:384","id":"r00348","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:385","id":"r00349","motion":"181","gold":[0,16],"civic":[],"open-en":[]}
+{"source":"test:386","id":"r00350","motion":"181","gold":[0,40],"civic":[],"open-en":[]}
+{"source":"test:387","id":"r00351","motion":"181","gold":[0,50],"civic":[],"open-en":[[0,50,"recognition and rights accorded to specific groups"]]}
+{"source":"test:388","id":"r00352","motion":"181","gold":[0,110],"civic":[],"open-en":[]}
+{"source":"test:389","id":"r00353","motion":"181","gold":[46,97],"civic":[],"open-en":[[4,32,"political function of rights"]]}
+{"source":"test:390","id":"r00354","motion":"181","gold":[0,55],"civic":[],"open-en":[]}
+{"source":"test:391","id":"r00355","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:392","id":"r00356","motion":"221","gold":[60,68],"civic":[],"open-en":[[0,30,"catholic and jewish traditions"]]}
+{"source":"test:393","id":"r00357","motion":"221","gold":[46,54],"civic":[],"open-en":[]}
+{"source":"test:394","id":"r00358","motion":"221","gold":[32,40],"civic":[],"open-en":[]}
+{"source":"test:395","id":"r00359","motion":"221","gold":[31,39],"civic":[],"open-en":[]}
+{"source":"test:396","id":"r00360","motion":"221","gold":[58,66],"civic":[],"open-en":[]}
+{"source":"test:397","id":"r00361","motion":"221","gold":[0,10],"civic":[],"open-en":[[0,20,"regulation generally"]]}
+{"source":"test:398","id":"r00362","motion":"221","gold":[0,14],"civic":[],"open-en":[[0,14,"legal gambling"]]}
+{"source":"test:400","id":"r00363","motion":"221","gold":[0,22],"civic":[],"open-en":[[0,22,"betting on team sports"]]}
+{"source":"test:401","id":"r00364","motion":"221","gold":[27,35],"civic":[],"open-en":[]}
+{"source":"test:402","id":"r00365","motion":"221","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:403","id":"r00366","motion":"221","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:404","id":"r00367","motion":"221","gold":[40,55],"civic":[],"open-en":[]}
+{"source":"test:405","id":"r00368","motion":"221","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:406","id":"r00369","motion":"221","gold":[0,31],"civic":[],"open-en":[[0,31,"most games played in the casino"]]}
+{"source":"test:407","id":"r00370","motion":"221","gold":[0,12],"civic":[],"open-en":[[0,12,"slot machine"]]}
+{"source":"test:408","id":"r00371","motion":"221","gold":[6,59],"civic":[],"open-en":[]}
+{"source":"test:409","id":"r00372","motion":"221","gold":[36,43],"civic":[],"open-en":[[0,43,"one area of controversy surrounding casinos"]]}
+{"source":"test:410","id":"r00373","motion":"221","gold":[41,48],"civic":[],"open-en":[]}
+{"source":"test:411","id":"r00374","motion":"221","gold":[3,19],"civic":[],"open-en":[]}
+{"source":"test:412","id":"r00375","motion":"221","gold":[0,16],"civic":[],"open-en":[[0,16,"problem gambling"]]}
+{"source":"test:413","id":"r00376","motion":"221","gold":[15,23],"civic":[],"open-en":[]}
+{"source":"test:414","id":"r00377","motion":"221","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:415","id":"r00378","motion":"221","gold":[0,17],"civic":[],"open-en":[[0,17,"addicted gamblers"]]}
+{"source":"test:416","id":"r00379","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gamblers"]]}
+{"source":"test:417","id":"r00380","motion":"221","gold":[20,28],"civic":[],"open-en":[[4,39,"social costs of gambling to society"]]}
+{"source":"test:418","id":"r00381","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:419","id":"r00382","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:420","id":"r00383","motion":"221","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:421","id":"r00384","motion":"221","gold":[42,84],"civic":[],"open-en":[]}
+{"source":"test:422","id":"r00385","motion":"221","gold":[0,21],"civic":[],"open-en":[[0,21,"pathological gambling"]]}
+{"source":"test:423","id":"r00386","motion":"221","gold":[0,16],"civic":[],"open-en":[[0,16,"problem gambling"]]}
+{"source":"test:424","id":"r00387","motion":"221","gold":[0,21],"civic":[],"open-en":[[0,21,"pathological gambling"]]}
+{"source":"test:425","id":"r00388","motion":"221","gold":[0,16],"civic":[],"open-en":[[0,16,"problem gamblers"]]}
+{"source":"test:426","id":"r00389","motion":"221","gold":[0,21],"civic":[],"open-en":[[0,21,"pathological gambling"]]}
+{"source":"test:427","id":"r00390","motion":"221","gold":[3,17],"civic":[],"open-en":[]}
+{"source":"test:428","id":"r00391","motion":"221","gold":[0,19],"civic":[],"open-en":[[0,19,"compulsive gambling"]]}
+{"source":"test:429","id":"r00392","motion":"221","gold":[31,52],"civic":[],"open-en":[[0,5,"abuse"]]}
+{"source":"test:430","id":"r00393","motion":"221","gold":[0,16],"civic":[],"open-en":[[0,16,"problem gambling"]]}
+{"source":"test:431","id":"r00394","motion":"221","gold":[0,16],"civic":[],"open-en":[[0,16,"problem gambling"]]}
+{"source":"test:432","id":"r00395","motion":"221","gold":[0,17],"civic":[],"open-en":[[0,17,"internet gambling"]]}
+{"source":"test:433","id":"r00396","motion":"221","gold":[0,29],"civic":[],"open-en":[[0,29,"regulation of online gambling"]]}
+{"source":"test:434","id":"r00397","motion":"221","gold":[0,17],"civic":[],"open-en":[[0,17,"internet gambling"]]}
+{"source":"test:435","id":"r00398","motion":"221","gold":[0,17],"civic":[],"open-en":[[0,17,"internet gambling"]]}
+{"source":"test:436","id":"r00399","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:437","id":"r00400","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:438","id":"r00401","motion":"221","gold":[0,32],"civic":[],"open-en":[[0,32,"various forms of online gambling"]]}
+{"source":"test:439","id":"r00402","motion":"221","gold":[0,95],"civic":[],"open-en":[[4,95,"high-speed instant gratification of internet games and the high level of privacy they offer"]]}
+{"source":"test:440","id":"r00403","motion":"221","gold":[0,54],"civic":[],"open-en":[[0,54,"electronic funds transfers inherent in online gambling"]]}
+{"source":"test:441","id":"r00404","motion":"221","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:442","id":"r00405","motion":"221","gold":[43,68],"civic":[],"open-en":[]}
+{"source":"test:443","id":"r00406","motion":"221","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:444","id":"r00407","motion":"221","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:445","id":"r00408","motion":"221","gold":[0,58],"civic":[],"open-en":[]}
+{"source":"test:446","id":"r00409","motion":"221","gold":[0,20],"civic":[],"open-en":[[0,20,"any form of gambling"]]}
+{"source":"test:447","id":"r00410","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:448","id":"r00411","motion":"221","gold":[0,8],"civic":[],"open-en":[[0,8,"gambling"]]}
+{"source":"test:449","id":"r00412","motion":"221","gold":[52,60],"civic":[],"open-en":[]}
+{"source":"test:450","id":"r00413","motion":"221","gold":[31,51],"civic":[],"open-en":[]}
+{"source":"test:451","id":"r00414","motion":"323","gold":[0,10],"civic":[],"open-en":[[0,10,"immigrants"]]}
+{"source":"test:452","id":"r00415","motion":"323","gold":[0,10],"civic":[],"open-en":[[0,10,"immigrants"]]}
+{"source":"test:453","id":"r00416","motion":"323","gold":[0,11],"civic":[],"open-en":[[0,11,"immigration"]]}
+{"source":"test:454","id":"r00417","motion":"323","gold":[0,19],"civic":[],"open-en":[[0,19,"freedom of movement"]]}
+{"source":"test:455","id":"r00418","motion":"323","gold":[13,81],"civic":[],"open-en":[]}
+{"source":"test:456","id":"r00419","motion":"323","gold":[23,92],"civic":[],"open-en":[]}
+{"source":"test:457","id":"r00420","motion":"323","gold":[0,57],"civic":[],"open-en":[[4,57,"freedom of movement both within and between countries"]]}
+{"source":"test:458","id":"r00421","motion":"323","gold":[13,86],"civic":[],"open-en":[]}
+{"source":"test:459","id":"r00422","motion":"323","gold":[0,18],"civic":[],"open-en":[[0,18,"political refugees"]]}
+{"source":"test:461","id":"r00423","motion":"323","gold":[0,30],"civic":[],"open-en":[[0,30,"prohibition of forcible return"]]}
+{"source":"test:463","id":"r00424","motion":"323","gold":[15,54],"civic":[],"open-en":[]}
+{"source":"test:464","id":"r00425","motion":"323","gold":[0,18],"civic":[],"open-en":[[0,18,"illegal immigrants"]]}
+{"source":"test:465","id":"r00426","motion":"323","gold":[0,10],"civic":[],"open-en":[[0,10,"immigrants"]]}
+{"source":"test:466","id":"r00427","motion":"323","gold":[0,63],"civic":[],"open-en":[[0,63,"failing to stop the illegal immigration waves at an early stage"]]}
+{"source":"test:467","id":"r00428","motion":"323","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:468","id":"r00429","motion":"323","gold":[0,45],"civic":[],"open-en":[[0,45,"repression and intolerance against immigrants"]]}
+{"source":"test:469","id":"r00430","motion":"323","gold":[36,76],"civic":[],"open-en":[]}
+{"source":"test:470","id":"r00431","motion":"323","gold":[0,8],"civic":[],"open-en":[[0,8,"refugees"]]}
+{"source":"test:471","id":"r00432","motion":"323","gold":[90,117],"civic":[],"open-en":[]}
+{"source":"test:472","id":"r00433","motion":"323","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:475","id":"r00434","motion":"323","gold":[0,14],"civic":[],"open-en":[[0,14,"asylum seekers"]]}
+{"source":"test:476","id":"r00435","motion":"323","gold":[0,9],"civic":[],"open-en":[[0,9,"migration"]]}
+{"source":"test:477","id":"r00436","motion":"323","gold":[0,56],"civic":[],"open-en":[[4,56,"opposition to high levels of immigration by refugees"]]}
+{"source":"test:478","id":"r00437","motion":"323","gold":[0,10],"civic":[],"open-en":[[0,10,"immigrants"]]}
+{"source":"test:479","id":"r00438","motion":"323","gold":[0,14],"civic":[],"open-en":[[4,14,"immigrants"]]}
+{"source":"test:480","id":"r00439","motion":"323","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:481","id":"r00440","motion":"323","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:482","id":"r00441","motion":"323","gold":[0,10],"civic":[],"open-en":[[0,10,"immigrants"]]}
+{"source":"test:483","id":"r00442","motion":"323","gold":[0,10],"civic":[],"open-en":[[0,10,"immigrants"]]}
+{"source":"test:484","id":"r00443","motion":"323","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:485","id":"r00444","motion":"323","gold":[22,84],"civic":[],"open-en":[]}
+{"source":"test:486","id":"r00445","motion":"381","gold":[0,22],"civic":[],"open-en":[[4,38,"system of monarchy since antiquity"]]}
+{"source":"test:487","id":"r00446","motion":"381","gold":[0,11],"civic":[],"open-en":[]}
+{"source":"test:488","id":"r00447","motion":"381","gold":[0,34],"civic":[],"open-en":[]}
+{"source":"test:489","id":"r00448","motion":"381","gold":[0,37],"civic":[],"open-en":[[4,37,"hereditary nature of the monarchy"]]}
+{"source":"test:490","id":"r00449","motion":"381","gold":[0,22],"civic":[],"open-en":[[4,22,"laws of succession"]]}
+{"source":"test:492","id":"r00450","motion":"381","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:493","id":"r00451","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:494","id":"r00452","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:495","id":"r00453","motion":"381","gold":[0,11],"civic":[],"open-en":[[4,11,"monarch"]]}
+{"source":"test:496","id":"r00454","motion":"381","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:497","id":"r00455","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:498","id":"r00456","motion":"381","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:499","id":"r00457","motion":"381","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:500","id":"r00458","motion":"381","gold":[0,12],"civic":[],"open-en":[[4,12,"monarchy"]]}
+{"source":"test:501","id":"r00459","motion":"381","gold":[0,6],"civic":[],"open-en":[[0,6,"royals"]]}
+{"source":"test:502","id":"r00460","motion":"381","gold":[0,23],"civic":[],"open-en":[[0,23,"constitutional monarchy"]]}
+{"source":"test:503","id":"r00461","motion":"381","gold":[0,13],"civic":[],"open-en":[[0,13,"republicanism"]]}
+{"source":"test:504","id":"r00462","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:505","id":"r00463","motion":"381","gold":[61,108],"civic":[],"open-en":[]}
+{"source":"test:506","id":"r00464","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:507","id":"r00465","motion":"381","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"test:508","id":"r00466","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:510","id":"r00467","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:511","id":"r00468","motion":"381","gold":[61,89],"civic":[],"open-en":[]}
+{"source":"test:512","id":"r00469","motion":"381","gold":[0,30],"civic":[],"open-en":[[0,30,"monarchical prerogative powers"]]}
+{"source":"test:513","id":"r00470","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:514","id":"r00471","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:515","id":"r00472","motion":"381","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:516","id":"r00473","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:517","id":"r00474","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:518","id":"r00475","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:519","id":"r00476","motion":"381","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:520","id":"r00477","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:521","id":"r00478","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchs"]]}
+{"source":"test:522","id":"r00479","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchs"]]}
+{"source":"test:523","id":"r00480","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:524","id":"r00481","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:525","id":"r00482","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:526","id":"r00483","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:527","id":"r00484","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:528","id":"r00485","motion":"381","gold":[0,9],"civic":[],"open-en":[[2,9,"monarch"]]}
+{"source":"test:529","id":"r00486","motion":"381","gold":[0,9],"civic":[],"open-en":[[4,9,"crown"]]}
+{"source":"test:530","id":"r00487","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:531","id":"r00488","motion":"381","gold":[0,68],"civic":[],"open-en":[[2,68,"constitutional monarch with limited powers and non-partisan nature"]]}
+{"source":"test:532","id":"r00489","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:533","id":"r00490","motion":"381","gold":[0,29],"civic":[],"open-en":[[0,29,"having a long serving monarch"]]}
+{"source":"test:534","id":"r00491","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:535","id":"r00492","motion":"381","gold":[0,12],"civic":[],"open-en":[[4,12,"monarchy"]]}
+{"source":"test:536","id":"r00493","motion":"381","gold":[32,44],"civic":[],"open-en":[[0,14,"national pride"]]}
+{"source":"test:537","id":"r00494","motion":"381","gold":[0,10],"civic":[],"open-en":[[0,10,"monarchies"]]}
+{"source":"test:538","id":"r00495","motion":"381","gold":[38,66],"civic":[],"open-en":[[0,6,"people"]]}
+{"source":"test:539","id":"r00496","motion":"381","gold":[0,21],"civic":[],"open-en":[[0,21,"hereditary succession"]]}
+{"source":"test:541","id":"r00497","motion":"381","gold":[0,8],"civic":[],"open-en":[[0,8,"monarchy"]]}
+{"source":"test:542","id":"r00498","motion":"381","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:543","id":"r00499","motion":"381","gold":[27,46],"civic":[],"open-en":[[4,46,"principal advantage of hereditary monarchy"]]}
+{"source":"test:544","id":"r00500","motion":"381","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:545","id":"r00501","motion":"381","gold":[0,11],"civic":[],"open-en":[[4,11,"monarch"]]}
+{"source":"test:546","id":"r00502","motion":"381","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:547","id":"r00503","motion":"641","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:548","id":"r00504","motion":"641","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:549","id":"r00505","motion":"641","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:550","id":"r00506","motion":"641","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:551","id":"r00507","motion":"641","gold":[0,6],"civic":[],"open-en":[]}
+{"source":"test:552","id":"r00508","motion":"641","gold":[0,51],"civic":[],"open-en":[[4,51,"effect of union activities to influence pricing"]]}
+{"source":"test:553","id":"r00509","motion":"641","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:554","id":"r00510","motion":"641","gold":[0,6],"civic":[],"open-en":[]}
+{"source":"test:555","id":"r00511","motion":"641","gold":[0,17],"civic":[],"open-en":[[0,17,"unionized workers"]]}
+{"source":"test:556","id":"r00512","motion":"641","gold":[0,6],"civic":[],"open-en":[[0,6,"unions"]]}
+{"source":"test:557","id":"r00513","motion":"641","gold":[30,51],"civic":[],"open-en":[]}
+{"source":"test:558","id":"r00514","motion":"641","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:559","id":"r00515","motion":"641","gold":[21,65],"civic":[],"open-en":[[3,13,"individual"]]}
+{"source":"test:560","id":"r00516","motion":"641","gold":[0,33],"civic":[],"open-en":[[4,33,"right to collectively bargain"]]}
+{"source":"test:561","id":"r00517","motion":"641","gold":[0,94],"civic":[],"open-en":[[4,94,"freedom of association and the effective recognition of the right to collective bargaining"]]}
+{"source":"test:562","id":"r00518","motion":"641","gold":[0,21],"civic":[],"open-en":[[0,21,"collective bargaining"]]}
+{"source":"test:563","id":"r00519","motion":"641","gold":[0,50],"civic":[],"open-en":[]}
+{"source":"test:564","id":"r00520","motion":"641","gold":[0,21],"civic":[],"open-en":[[0,21,"collective bargaining"]]}
+{"source":"test:565","id":"r00521","motion":"641","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:566","id":"r00522","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:567","id":"r00523","motion":"642","gold":[29,50],"civic":[],"open-en":[]}
+{"source":"test:568","id":"r00524","motion":"642","gold":[0,30],"civic":[],"open-en":[[0,30,"intact dilation and extraction"]]}
+{"source":"test:569","id":"r00525","motion":"642","gold":[0,22],"civic":[],"open-en":[]}
+{"source":"test:570","id":"r00526","motion":"642","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:571","id":"r00527","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:572","id":"r00528","motion":"642","gold":[39,60],"civic":[],"open-en":[]}
+{"source":"test:573","id":"r00529","motion":"642","gold":[53,80],"civic":[],"open-en":[]}
+{"source":"test:574","id":"r00530","motion":"642","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:575","id":"r00531","motion":"642","gold":[0,15],"civic":[],"open-en":[[0,15,"unborn children"]]}
+{"source":"test:576","id":"r00532","motion":"642","gold":[0,43],"civic":[],"open-en":[]}
+{"source":"test:577","id":"r00533","motion":"642","gold":[17,34],"civic":[],"open-en":[]}
+{"source":"test:578","id":"r00534","motion":"642","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:579","id":"r00535","motion":"642","gold":[41,78],"civic":[],"open-en":[]}
+{"source":"test:580","id":"r00536","motion":"642","gold":[0,15],"civic":[],"open-en":[[4,15,"human fetus"]]}
+{"source":"test:582","id":"r00537","motion":"642","gold":[0,52],"civic":[],"open-en":[[0,52,"legal abortion under medically controlled conditions"]]}
+{"source":"test:583","id":"r00538","motion":"642","gold":[0,32],"civic":[],"open-en":[[0,32,"certain restrictions on abortion"]]}
+{"source":"test:584","id":"r00539","motion":"642","gold":[47,71],"civic":[],"open-en":[[0,13,"women's lives"]]}
+{"source":"test:585","id":"r00540","motion":"642","gold":[15,25],"civic":[],"open-en":[]}
+{"source":"test:586","id":"r00541","motion":"642","gold":[0,64],"civic":[],"open-en":[]}
+{"source":"test:588","id":"r00542","motion":"642","gold":[9,22],"civic":[],"open-en":[]}
+{"source":"test:589","id":"r00543","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:590","id":"r00544","motion":"642","gold":[35,95],"civic":[],"open-en":[]}
+{"source":"test:592","id":"r00545","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:594","id":"r00546","motion":"642","gold":[0,39],"civic":[],"open-en":[]}
+{"source":"test:596","id":"r00547","motion":"642","gold":[0,16],"civic":[],"open-en":[[0,16,"induced abortion"]]}
+{"source":"test:598","id":"r00548","motion":"642","gold":[49,84],"civic":[],"open-en":[]}
+{"source":"test:599","id":"r00549","motion":"642","gold":[0,22],"civic":[],"open-en":[]}
+{"source":"test:600","id":"r00550","motion":"642","gold":[0,10],"civic":[],"open-en":[[4,10,"embryo"]]}
+{"source":"test:602","id":"r00551","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:604","id":"r00552","motion":"642","gold":[0,20],"civic":[],"open-en":[[0,20,"deliberate abortions"]]}
+{"source":"test:605","id":"r00553","motion":"642","gold":[0,9],"civic":[],"open-en":[[4,9,"fetus"]]}
+{"source":"test:606","id":"r00554","motion":"642","gold":[37,57],"civic":[],"open-en":[]}
+{"source":"test:607","id":"r00555","motion":"642","gold":[55,96],"civic":[],"open-en":[]}
+{"source":"test:608","id":"r00556","motion":"642","gold":[35,55],"civic":[],"open-en":[]}
+{"source":"test:609","id":"r00557","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:610","id":"r00558","motion":"642","gold":[6,15],"civic":[],"open-en":[]}
+{"source":"test:612","id":"r00559","motion":"642","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:613","id":"r00560","motion":"642","gold":[0,20],"civic":[],"open-en":[[0,20,"deliberate abortions"]]}
+{"source":"test:614","id":"r00561","motion":"642","gold":[0,18],"civic":[],"open-en":[[0,18,"having an abortion"]]}
+{"source":"test:615","id":"r00562","motion":"642","gold":[0,8],"civic":[],"open-en":[[0,8,"abortion"]]}
+{"source":"test:616","id":"r00563","motion":"642","gold":[0,45],"civic":[],"open-en":[]}
+{"source":"test:617","id":"r00564","motion":"642","gold":[0,3],"civic":[],"open-en":[[0,3,"d&x"]]}
+{"source":"test:618","id":"r00565","motion":"642","gold":[0,13],"civic":[],"open-en":[[0,13,"d&x abortions"]]}
+{"source":"test:620","id":"r00566","motion":"644","gold":[21,52],"civic":[],"open-en":[]}
+{"source":"test:623","id":"r00567","motion":"644","gold":[14,32],"civic":[],"open-en":[]}
+{"source":"test:624","id":"r00568","motion":"644","gold":[0,20],"civic":[],"open-en":[]}
+{"source":"test:625","id":"r00569","motion":"644","gold":[16,34],"civic":[],"open-en":[]}
+{"source":"test:626","id":"r00570","motion":"644","gold":[89,110],"civic":[],"open-en":[]}
+{"source":"test:627","id":"r00571","motion":"644","gold":[20,37],"civic":[],"open-en":[]}
+{"source":"test:628","id":"r00572","motion":"644","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:629","id":"r00573","motion":"644","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:630","id":"r00574","motion":"644","gold":[24,47],"civic":[],"open-en":[[0,7,"parents"]]}
+{"source":"test:631","id":"r00575","motion":"644","gold":[0,23],"civic":[],"open-en":[[4,23,"year round schedule"]]}
+{"source":"test:632","id":"r00576","motion":"644","gold":[0,30],"civic":[],"open-en":[]}
+{"source":"test:633","id":"r00577","motion":"644","gold":[0,20],"civic":[],"open-en":[[0,20,"year round schooling"]]}
+{"source":"test:634","id":"r00578","motion":"644","gold":[79,97],"civic":[],"open-en":[[0,45,"students with attention learning disabilities"]]}
+{"source":"test:635","id":"r00579","motion":"644","gold":[0,41],"civic":[],"open-en":[]}
+{"source":"test:636","id":"r00580","motion":"645","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:637","id":"r00581","motion":"645","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:638","id":"r00582","motion":"645","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:639","id":"r00583","motion":"645","gold":[0,7],"civic":[],"open-en":[[0,7,"welfare"]]}
+{"source":"test:640","id":"r00584","motion":"645","gold":[0,11],"civic":[],"open-en":[[0,11,"foreign aid"]]}
+{"source":"test:641","id":"r00585","motion":"645","gold":[0,9],"civic":[],"open-en":[[0,9,"subsidies"]]}
+{"source":"test:642","id":"r00586","motion":"645","gold":[0,9],"civic":[],"open-en":[[0,9,"subsidies"]]}
+{"source":"test:643","id":"r00587","motion":"645","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:644","id":"r00588","motion":"645","gold":[0,9],"civic":[],"open-en":[[0,9,"subsidies"]]}
+{"source":"test:645","id":"r00589","motion":"645","gold":[0,7],"civic":[],"open-en":[[0,7,"welfare"]]}
+{"source":"test:646","id":"r00590","motion":"645","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:647","id":"r00591","motion":"645","gold":[40,56],"civic":[],"open-en":[[0,7,"poverty"]]}
+{"source":"test:648","id":"r00592","motion":"645","gold":[0,7],"civic":[],"open-en":[[0,7,"welfare"]]}
+{"source":"test:649","id":"r00593","motion":"645","gold":[0,7],"civic":[],"open-en":[[0,7,"welfare"]]}
+{"source":"test:650","id":"r00594","motion":"645","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:651","id":"r00595","motion":"645","gold":[0,11],"civic":[],"open-en":[]}
+{"source":"test:652","id":"r00596","motion":"645","gold":[0,11],"civic":[],"open-en":[]}
+{"source":"test:653","id":"r00597","motion":"645","gold":[0,12],"civic":[],"open-en":[[0,12,"cct programs"]]}
+{"source":"test:654","id":"r00598","motion":"645","gold":[0,12],"civic":[],"open-en":[[0,12,"cct programs"]]}
+{"source":"test:655","id":"r00599","motion":"645","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:656","id":"r00600","motion":"645","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:657","id":"r00601","motion":"645","gold":[0,9],"civic":[],"open-en":[[0,9,"subsidies"]]}
+{"source":"test:658","id":"r00602","motion":"645","gold":[0,11],"civic":[],"open-en":[[0,11,"safety nets"]]}
+{"source":"test:659","id":"r00603","motion":"645","gold":[0,11],"civic":[],"open-en":[[0,11,"safety nets"]]}
+{"source":"test:660","id":"r00604","motion":"645","gold":[0,11],"civic":[],"open-en":[[0,11,"safety nets"]]}
+{"source":"test:661","id":"r00605","motion":"645","gold":[0,25],"civic":[],"open-en":[[0,25,"less stratified economies"]]}
+{"source":"test:662","id":"r00606","motion":"645","gold":[14,46],"civic":[],"open-en":[[4,8,"rich"]]}
+{"source":"test:663","id":"r00607","motion":"645","gold":[77,106],"civic":[],"open-en":[]}
+{"source":"test:664","id":"r00608","motion":"645","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:665","id":"r00609","motion":"645","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:666","id":"r00610","motion":"645","gold":[0,49],"civic":[],"open-en":[[2,49,"lower rate of redistribution in a given society"]]}
+{"source":"test:667","id":"r00611","motion":"645","gold":[0,28],"civic":[],"open-en":[[0,28,"wealth and income inequality"]]}
+{"source":"test:668","id":"r00612","motion":"645","gold":[0,39],"civic":[],"open-en":[[0,39,"reducing wealth and income inequalities"]]}
+{"source":"test:669","id":"r00613","motion":"645","gold":[0,37],"civic":[],"open-en":[[0,37,"governmental redistribution of wealth"]]}
+{"source":"test:670","id":"r00614","motion":"645","gold":[29,48],"civic":[],"open-en":[]}
+{"source":"test:671","id":"r00615","motion":"645","gold":[0,48],"civic":[],"open-en":[[0,48,"redistribution of legitimately obtained property"]]}
+{"source":"test:672","id":"r00616","motion":"645","gold":[0,14],"civic":[],"open-en":[]}
+{"source":"test:673","id":"r00617","motion":"645","gold":[61,81],"civic":[],"open-en":[]}
+{"source":"test:674","id":"r00618","motion":"645","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:675","id":"r00619","motion":"645","gold":[0,14],"civic":[],"open-en":[[0,14,"social welfare"]]}
+{"source":"test:676","id":"r00620","motion":"645","gold":[0,36],"civic":[],"open-en":[]}
+{"source":"test:677","id":"r00621","motion":"645","gold":[0,19],"civic":[],"open-en":[[0,19,"economic inequality"]]}
+{"source":"test:678","id":"r00622","motion":"645","gold":[0,28],"civic":[],"open-en":[[2,28,"society with more equality"]]}
+{"source":"test:679","id":"r00623","motion":"645","gold":[3,38],"civic":[],"open-en":[[0,29,"in societies where inequality"]]}
+{"source":"test:680","id":"r00624","motion":"645","gold":[0,38],"civic":[],"open-en":[[3,38,"increased gap between rich and poor"]]}
+{"source":"test:681","id":"r00625","motion":"645","gold":[0,10],"civic":[],"open-en":[[0,10,"inequality"]]}
+{"source":"test:682","id":"r00626","motion":"645","gold":[0,23],"civic":[],"open-en":[[0,23,"redistributive policies"]]}
+{"source":"test:683","id":"r00627","motion":"645","gold":[0,17],"civic":[],"open-en":[[0,17,"economic equality"]]}
+{"source":"test:684","id":"r00628","motion":"645","gold":[14,33],"civic":[],"open-en":[]}
+{"source":"test:685","id":"r00629","motion":"645","gold":[0,34],"civic":[],"open-en":[[2,34,"certain amount of redistribution"]]}
+{"source":"test:686","id":"r00630","motion":"645","gold":[8,22],"civic":[],"open-en":[]}
+{"source":"test:687","id":"r00631","motion":"645","gold":[24,126],"civic":[],"open-en":[[0,14,"social justice"]]}
+{"source":"test:688","id":"r00632","motion":"645","gold":[0,19],"civic":[],"open-en":[[0,19,"economic inequality"]]}
+{"source":"test:689","id":"r00633","motion":"645","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:690","id":"r00634","motion":"645","gold":[0,36],"civic":[],"open-en":[[4,36,"availability of government funds"]]}
+{"source":"test:691","id":"r00635","motion":"648","gold":[78,81],"civic":[],"open-en":[]}
+{"source":"test:692","id":"r00636","motion":"648","gold":[31,94],"civic":[],"open-en":[]}
+{"source":"test:693","id":"r00637","motion":"648","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:694","id":"r00638","motion":"648","gold":[0,7],"civic":[],"open-en":[[0,7,"atheism"]]}
+{"source":"test:695","id":"r00639","motion":"648","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:696","id":"r00640","motion":"648","gold":[0,23],"civic":[],"open-en":[[4,35,"existences of a god and of evil"]]}
+{"source":"test:697","id":"r00641","motion":"648","gold":[0,3],"civic":[],"open-en":[[0,3,"god"]]}
+{"source":"test:699","id":"r00642","motion":"648","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:700","id":"r00643","motion":"648","gold":[0,24],"civic":[],"open-en":[[0,24,"belief in a higher being"]]}
+{"source":"test:701","id":"r00644","motion":"648","gold":[15,18],"civic":[],"open-en":[]}
+{"source":"test:702","id":"r00645","motion":"648","gold":[57,65],"civic":[],"open-en":[[4,38,"most immoral acts in human history"]]}
+{"source":"test:703","id":"r00646","motion":"648","gold":[31,39],"civic":[],"open-en":[]}
+{"source":"test:704","id":"r00647","motion":"648","gold":[26,31],"civic":[],"open-en":[[0,55,"all attempts to reconcile faith with science and reason"]]}
+{"source":"test:706","id":"r00648","motion":"648","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:707","id":"r00649","motion":"648","gold":[0,31],"civic":[],"open-en":[]}
+{"source":"test:708","id":"r00650","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"atheists"]]}
+{"source":"test:709","id":"r00651","motion":"648","gold":[0,31],"civic":[],"open-en":[[0,31,"god and other religious beliefs"]]}
+{"source":"test:710","id":"r00652","motion":"648","gold":[0,26],"civic":[],"open-en":[[0,26,"belief in god and religion"]]}
+{"source":"test:711","id":"r00653","motion":"648","gold":[0,15],"civic":[],"open-en":[]}
+{"source":"test:712","id":"r00654","motion":"648","gold":[0,15],"civic":[],"open-en":[[4,15,"idea of god"]]}
+{"source":"test:713","id":"r00655","motion":"648","gold":[0,15],"civic":[],"open-en":[]}
+{"source":"test:714","id":"r00656","motion":"648","gold":[0,30],"civic":[],"open-en":[[0,30,"denying the existence of a god"]]}
+{"source":"test:715","id":"r00657","motion":"648","gold":[0,30],"civic":[],"open-en":[]}
+{"source":"test:716","id":"r00658","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"religion"]]}
+{"source":"test:717","id":"r00659","motion":"648","gold":[0,7],"civic":[],"open-en":[[0,7,"atheism"]]}
+{"source":"test:718","id":"r00660","motion":"648","gold":[0,9],"civic":[],"open-en":[[0,9,"religions"]]}
+{"source":"test:719","id":"r00661","motion":"648","gold":[0,9],"civic":[],"open-en":[[0,9,"religions"]]}
+{"source":"test:720","id":"r00662","motion":"648","gold":[0,28],"civic":[],"open-en":[]}
+{"source":"test:721","id":"r00663","motion":"648","gold":[0,3],"civic":[],"open-en":[]}
+{"source":"test:722","id":"r00664","motion":"648","gold":[112,115],"civic":[],"open-en":[]}
+{"source":"test:723","id":"r00665","motion":"648","gold":[5,49],"civic":[],"open-en":[[0,49,"only the existence of god as orthodoxly conceived"]]}
+{"source":"test:724","id":"r00666","motion":"648","gold":[31,75],"civic":[],"open-en":[[2,21,"natural moral order"]]}
+{"source":"test:725","id":"r00667","motion":"648","gold":[18,46],"civic":[],"open-en":[]}
+{"source":"test:726","id":"r00668","motion":"648","gold":[27,57],"civic":[],"open-en":[[0,17,"all moral thought"]]}
+{"source":"test:727","id":"r00669","motion":"648","gold":[0,7],"civic":[],"open-en":[[0,7,"theists"]]}
+{"source":"test:728","id":"r00670","motion":"648","gold":[0,11],"civic":[],"open-en":[[4,11,"natural"]]}
+{"source":"test:729","id":"r00671","motion":"648","gold":[38,71],"civic":[],"open-en":[[4,12,"universe"]]}
+{"source":"test:730","id":"r00672","motion":"648","gold":[0,3],"civic":[],"open-en":[[0,19,"god exists and this"]]}
+{"source":"test:731","id":"r00673","motion":"648","gold":[8,41],"civic":[],"open-en":[[0,41,"none of the arguments for god's existence"]]}
+{"source":"test:732","id":"r00674","motion":"648","gold":[38,45],"civic":[],"open-en":[[0,21,"life and the universe"]]}
+{"source":"test:733","id":"r00675","motion":"648","gold":[0,5],"civic":[],"open-en":[]}
+{"source":"test:734","id":"r00676","motion":"648","gold":[0,7],"civic":[],"open-en":[[0,7,"atheism"]]}
+{"source":"test:736","id":"r00677","motion":"648","gold":[0,6],"civic":[],"open-en":[[0,6,"nature"]]}
+{"source":"test:737","id":"r00678","motion":"648","gold":[73,76],"civic":[],"open-en":[]}
+{"source":"test:738","id":"r00679","motion":"648","gold":[73,76],"civic":[],"open-en":[]}
+{"source":"test:739","id":"r00680","motion":"648","gold":[0,34],"civic":[],"open-en":[]}
+{"source":"test:740","id":"r00681","motion":"648","gold":[115,142],"civic":[],"open-en":[]}
+{"source":"test:741","id":"r00682","motion":"648","gold":[65,68],"civic":[],"open-en":[]}
+{"source":"test:742","id":"r00683","motion":"648","gold":[71,84],"civic":[],"open-en":[[4,35,"universe's order and complexity"]]}
+{"source":"test:743","id":"r00684","motion":"648","gold":[58,93],"civic":[],"open-en":[[0,53,"certain features of the universe and of living things"]]}
+{"source":"test:744","id":"r00685","motion":"648","gold":[65,85],"civic":[],"open-en":[]}
+{"source":"test:745","id":"r00686","motion":"648","gold":[55,73],"civic":[],"open-en":[]}
+{"source":"test:746","id":"r00687","motion":"648","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:747","id":"r00688","motion":"648","gold":[124,139],"civic":[],"open-en":[[4,85,"theism of people throughout most of recorded history and in many different places"]]}
+{"source":"test:748","id":"r00689","motion":"648","gold":[43,63],"civic":[],"open-en":[]}
+{"source":"test:749","id":"r00690","motion":"648","gold":[0,35],"civic":[],"open-en":[]}
+{"source":"test:750","id":"r00691","motion":"648","gold":[0,37],"civic":[],"open-en":[[4,37,"argument for the existence of god"]]}
+{"source":"test:751","id":"r00692","motion":"648","gold":[0,35],"civic":[],"open-en":[[4,35,"concept of an omnipotent entity"]]}
+{"source":"test:752","id":"r00693","motion":"648","gold":[28,36],"civic":[],"open-en":[[0,6,"things"]]}
+{"source":"test:753","id":"r00694","motion":"648","gold":[0,34],"civic":[],"open-en":[[3,34,"omnipotent and omniscient being"]]}
+{"source":"test:754","id":"r00695","motion":"648","gold":[50,53],"civic":[],"open-en":[]}
+{"source":"test:755","id":"r00696","motion":"648","gold":[0,17],"civic":[],"open-en":[[3,17,"unchanging god"]]}
+{"source":"test:756","id":"r00697","motion":"648","gold":[0,15],"civic":[],"open-en":[[4,15,"idea of god"]]}
+{"source":"test:757","id":"r00698","motion":"648","gold":[0,13],"civic":[],"open-en":[[2,13,"perfect god"]]}
+{"source":"test:758","id":"r00699","motion":"648","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:759","id":"r00700","motion":"648","gold":[0,51],"civic":[],"open-en":[[4,51,"evidence allegedly proving the existence of god"]]}
+{"source":"test:760","id":"r00701","motion":"648","gold":[0,15],"civic":[],"open-en":[]}
+{"source":"test:761","id":"r00702","motion":"648","gold":[0,15],"civic":[],"open-en":[[0,15,"god's existence"]]}
+{"source":"test:762","id":"r00703","motion":"648","gold":[88,108],"civic":[],"open-en":[]}
+{"source":"test:763","id":"r00704","motion":"648","gold":[29,59],"civic":[],"open-en":[]}
+{"source":"test:764","id":"r00705","motion":"648","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:765","id":"r00706","motion":"648","gold":[0,63],"civic":[],"open-en":[]}
+{"source":"test:766","id":"r00707","motion":"648","gold":[54,79],"civic":[],"open-en":[]}
+{"source":"test:767","id":"r00708","motion":"648","gold":[37,62],"civic":[],"open-en":[[0,8,"humanity"]]}
+{"source":"test:768","id":"r00709","motion":"648","gold":[0,5],"civic":[],"open-en":[[0,5,"faith"]]}
+{"source":"test:769","id":"r00710","motion":"648","gold":[0,7],"civic":[],"open-en":[[0,7,"atheism"]]}
+{"source":"test:770","id":"r00711","motion":"648","gold":[0,7],"civic":[],"open-en":[[0,7,"atheism"]]}
+{"source":"test:771","id":"r00712","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,18,"religion does more"]]}
+{"source":"test:772","id":"r00713","motion":"648","gold":[52,73],"civic":[],"open-en":[[0,13,"all phenomena"]]}
+{"source":"test:773","id":"r00714","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"religion"]]}
+{"source":"test:774","id":"r00715","motion":"648","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:775","id":"r00716","motion":"648","gold":[0,32],"civic":[],"open-en":[]}
+{"source":"test:776","id":"r00717","motion":"648","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:777","id":"r00718","motion":"648","gold":[0,19],"civic":[],"open-en":[[0,19,"religions teachings"]]}
+{"source":"test:778","id":"r00719","motion":"648","gold":[0,9],"civic":[],"open-en":[[0,9,"religions"]]}
+{"source":"test:779","id":"r00720","motion":"648","gold":[0,37],"civic":[],"open-en":[[0,37,"theist religions and their holy books"]]}
+{"source":"test:780","id":"r00721","motion":"648","gold":[42,62],"civic":[],"open-en":[]}
+{"source":"test:781","id":"r00722","motion":"648","gold":[0,16],"civic":[],"open-en":[[0,16,"religious belief"]]}
+{"source":"test:782","id":"r00723","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"religion"]]}
+{"source":"test:783","id":"r00724","motion":"648","gold":[53,75],"civic":[],"open-en":[[4,38,"need for explaining life and death"]]}
+{"source":"test:784","id":"r00725","motion":"648","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:785","id":"r00726","motion":"648","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:786","id":"r00727","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"religion"]]}
+{"source":"test:787","id":"r00728","motion":"648","gold":[14,30],"civic":[],"open-en":[[4,30,"effect of religious belief"]]}
+{"source":"test:788","id":"r00729","motion":"648","gold":[22,44],"civic":[],"open-en":[]}
+{"source":"test:789","id":"r00730","motion":"648","gold":[0,9],"civic":[],"open-en":[[0,9,"evolution"]]}
+{"source":"test:790","id":"r00731","motion":"648","gold":[0,49],"civic":[],"open-en":[[0,49,"natural selection and similar scientific theories"]]}
+{"source":"test:791","id":"r00732","motion":"648","gold":[0,30],"civic":[],"open-en":[[0,30,"evolution by natural selection"]]}
+{"source":"test:792","id":"r00733","motion":"648","gold":[0,23],"civic":[],"open-en":[]}
+{"source":"test:793","id":"r00734","motion":"648","gold":[0,38],"civic":[],"open-en":[[4,38,"theory of a universe without a god"]]}
+{"source":"test:794","id":"r00735","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"religion"]]}
+{"source":"test:795","id":"r00736","motion":"648","gold":[0,8],"civic":[],"open-en":[]}
+{"source":"test:796","id":"r00737","motion":"648","gold":[0,8],"civic":[],"open-en":[[0,8,"religion"]]}
+{"source":"test:797","id":"r00738","motion":"648","gold":[0,18],"civic":[],"open-en":[[4,18,"god hypothesis"]]}
+{"source":"test:798","id":"r00739","motion":"648","gold":[42,72],"civic":[],"open-en":[]}
+{"source":"test:799","id":"r00740","motion":"648","gold":[0,31],"civic":[],"open-en":[[4,31,"theory of natural selection"]]}
+{"source":"test:800","id":"r00741","motion":"648","gold":[0,3],"civic":[],"open-en":[[0,3,"god"]]}
+{"source":"test:801","id":"r00742","motion":"648","gold":[0,44],"civic":[],"open-en":[[2,44,"creator of a universe with such complexity"]]}
+{"source":"test:802","id":"r00743","motion":"648","gold":[14,60],"civic":[],"open-en":[]}
+{"source":"test:803","id":"r00744","motion":"648","gold":[69,72],"civic":[],"open-en":[]}
+{"source":"test:804","id":"r00745","motion":"648","gold":[25,39],"civic":[],"open-en":[]}
+{"source":"test:805","id":"r00746","motion":"648","gold":[59,133],"civic":[],"open-en":[]}
+{"source":"test:806","id":"r00747","motion":"648","gold":[0,5],"civic":[],"open-en":[]}
+{"source":"test:807","id":"r00748","motion":"661","gold":[0,12],"civic":[],"open-en":[[0,12,"normal aging"]]}
+{"source":"test:808","id":"r00749","motion":"661","gold":[0,55],"civic":[],"open-en":[[0,55,"separation of older people from active roles in society"]]}
+{"source":"test:809","id":"r00750","motion":"661","gold":[0,55],"civic":[],"open-en":[]}
+{"source":"test:810","id":"r00751","motion":"661","gold":[0,34],"civic":[],"open-en":[]}
+{"source":"test:811","id":"r00752","motion":"661","gold":[0,13],"civic":[],"open-en":[[0,13,"older workers"]]}
+{"source":"test:812","id":"r00753","motion":"661","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:813","id":"r00754","motion":"661","gold":[0,12],"civic":[],"open-en":[[0,12,"older people"]]}
+{"source":"test:814","id":"r00755","motion":"661","gold":[0,28],"civic":[],"open-en":[[4,34,"older generation workers often"]]}
+{"source":"test:815","id":"r00756","motion":"661","gold":[0,39],"civic":[],"open-en":[]}
+{"source":"test:816","id":"r00757","motion":"661","gold":[0,12],"civic":[],"open-en":[[4,12,"practice"]]}
+{"source":"test:817","id":"r00758","motion":"661","gold":[15,70],"civic":[],"open-en":[]}
+{"source":"test:818","id":"r00759","motion":"662","gold":[0,27],"civic":[],"open-en":[[0,27,"identification requirements"]]}
+{"source":"test:819","id":"r00760","motion":"662","gold":[0,27],"civic":[],"open-en":[[0,27,"identification requirements"]]}
+{"source":"test:820","id":"r00761","motion":"662","gold":[0,25],"civic":[],"open-en":[[0,25,"voter identification laws"]]}
+{"source":"test:821","id":"r00762","motion":"662","gold":[0,27],"civic":[],"open-en":[[0,27,"presenting photographic ids"]]}
+{"source":"test:822","id":"r00763","motion":"662","gold":[0,21],"civic":[],"open-en":[[0,40,"photo id requirements disproportionately"]]}
+{"source":"test:823","id":"r00764","motion":"662","gold":[0,20],"civic":[],"open-en":[[0,20,"photo identification"]]}
+{"source":"test:824","id":"r00765","motion":"662","gold":[0,20],"civic":[],"open-en":[[0,20,"photo identification"]]}
+{"source":"test:825","id":"r00766","motion":"662","gold":[0,25],"civic":[],"open-en":[[4,25,"danger of voter fraud"]]}
+{"source":"test:826","id":"r00767","motion":"662","gold":[0,55],"civic":[],"open-en":[[0,55,"legislation to impose restrictive photo id requirements"]]}
+{"source":"test:827","id":"r00768","motion":"662","gold":[0,30],"civic":[],"open-en":[[0,30,"procedures for acquiring an id"]]}
+{"source":"test:828","id":"r00769","motion":"663","gold":[0,16],"civic":[],"open-en":[[0,16,"military service"]]}
+{"source":"test:829","id":"r00770","motion":"663","gold":[0,53],"civic":[],"open-en":[[0,53,"personal and technical skills learned in the military"]]}
+{"source":"test:830","id":"r00771","motion":"663","gold":[0,51],"civic":[],"open-en":[[0,51,"leadership skills acquired during military training"]]}
+{"source":"test:831","id":"r00772","motion":"663","gold":[15,32],"civic":[],"open-en":[[53,61,"congress"]]}
+{"source":"test:832","id":"r00773","motion":"663","gold":[0,23],"civic":[],"open-en":[]}
+{"source":"test:833","id":"r00774","motion":"663","gold":[0,7],"civic":[],"open-en":[[2,7,"draft"]]}
+{"source":"test:834","id":"r00775","motion":"663","gold":[23,107],"civic":[],"open-en":[]}
+{"source":"test:835","id":"r00776","motion":"663","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:836","id":"r00777","motion":"663","gold":[0,26],"civic":[],"open-en":[[4,26,"abolition of the draft"]]}
+{"source":"test:837","id":"r00778","motion":"663","gold":[47,67],"civic":[],"open-en":[[0,67,"considerable savings in defence spending from abolishing the draft"]]}
+{"source":"test:838","id":"r00779","motion":"663","gold":[0,25],"civic":[],"open-en":[[0,25,"professional armed forces"]]}
+{"source":"test:839","id":"r00780","motion":"663","gold":[0,9],"civic":[],"open-en":[[4,9,"draft"]]}
+{"source":"test:840","id":"r00781","motion":"663","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:841","id":"r00782","motion":"663","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:842","id":"r00783","motion":"663","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:843","id":"r00784","motion":"663","gold":[71,89],"civic":[],"open-en":[]}
+{"source":"test:844","id":"r00785","motion":"663","gold":[0,18],"civic":[],"open-en":[[4,18,"military draft"]]}
+{"source":"test:845","id":"r00786","motion":"663","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:846","id":"r00787","motion":"663","gold":[77,160],"civic":[],"open-en":[]}
+{"source":"test:847","id":"r00788","motion":"663","gold":[28,58],"civic":[],"open-en":[]}
+{"source":"test:848","id":"r00789","motion":"663","gold":[0,59],"civic":[],"open-en":[]}
+{"source":"test:849","id":"r00790","motion":"663","gold":[0,33],"civic":[],"open-en":[[4,33,"work effort of the conscripts"]]}
+{"source":"test:850","id":"r00791","motion":"663","gold":[0,33],"civic":[],"open-en":[[0,33,"professionally-skilled conscripts"]]}
+{"source":"test:851","id":"r00792","motion":"663","gold":[0,37],"civic":[],"open-en":[[0,37,"every soldier conscripted in the army"]]}
+{"source":"test:852","id":"r00793","motion":"663","gold":[47,97],"civic":[],"open-en":[]}
+{"source":"test:853","id":"r00794","motion":"663","gold":[0,39],"civic":[],"open-en":[[0,39,"mandatory military and national service"]]}
+{"source":"test:854","id":"r00795","motion":"663","gold":[0,12],"civic":[],"open-en":[[0,12,"conscription"]]}
+{"source":"test:855","id":"r00796","motion":"663","gold":[62,74],"civic":[],"open-en":[[0,26,"adequate military strength"]]}
+{"source":"test:856","id":"r00797","motion":"663","gold":[0,9],"civic":[],"open-en":[[4,9,"draft"]]}
+{"source":"test:857","id":"r00798","motion":"663","gold":[0,9],"civic":[],"open-en":[[4,9,"draft"]]}
+{"source":"test:858","id":"r00799","motion":"663","gold":[23,51],"civic":[],"open-en":[]}
+{"source":"test:859","id":"r00800","motion":"663","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:860","id":"r00801","motion":"663","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:861","id":"r00802","motion":"665","gold":[0,9],"civic":[],"open-en":[[0,9,"care work"]]}
+{"source":"test:862","id":"r00803","motion":"665","gold":[0,20],"civic":[],"open-en":[[0,20,"unpaid domestic work"]]}
+{"source":"test:863","id":"r00804","motion":"665","gold":[0,14],"civic":[],"open-en":[[0,14,"domestic labor"]]}
+{"source":"test:864","id":"r00805","motion":"665","gold":[0,9],"civic":[],"open-en":[[0,9,"care work"]]}
+{"source":"test:865","id":"r00806","motion":"665","gold":[0,9],"civic":[],"open-en":[[0,9,"care work"]]}
+{"source":"test:866","id":"r00807","motion":"665","gold":[0,20],"civic":[],"open-en":[[4,20,"household sector"]]}
+{"source":"test:867","id":"r00808","motion":"665","gold":[0,20],"civic":[],"open-en":[]}
+{"source":"test:868","id":"r00809","motion":"665","gold":[0,24],"civic":[],"open-en":[[0,24,"women's jobs in the home"]]}
+{"source":"test:869","id":"r00810","motion":"665","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:870","id":"r00811","motion":"665","gold":[48,89],"civic":[],"open-en":[[4,19,"quality of care"]]}
+{"source":"test:871","id":"r00812","motion":"681","gold":[0,15],"civic":[],"open-en":[]}
+{"source":"test:872","id":"r00813","motion":"681","gold":[0,15],"civic":[],"open-en":[]}
+{"source":"test:873","id":"r00814","motion":"681","gold":[0,66],"civic":[],"open-en":[]}
+{"source":"test:874","id":"r00815","motion":"681","gold":[0,7],"civic":[],"open-en":[[0,7,"patents"]]}
+{"source":"test:875","id":"r00816","motion":"681","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:876","id":"r00817","motion":"681","gold":[26,57],"civic":[],"open-en":[]}
+{"source":"test:877","id":"r00818","motion":"681","gold":[0,16],"civic":[],"open-en":[[0,26,"awarding patents generally"]]}
+{"source":"test:878","id":"r00819","motion":"681","gold":[0,51],"civic":[],"open-en":[]}
+{"source":"test:879","id":"r00820","motion":"681","gold":[0,7],"civic":[],"open-en":[[0,7,"patents"]]}
+{"source":"test:880","id":"r00821","motion":"681","gold":[0,13],"civic":[],"open-en":[[0,13,"copyright law"]]}
+{"source":"test:881","id":"r00822","motion":"681","gold":[0,13],"civic":[],"open-en":[[0,13,"copyright law"]]}
+{"source":"test:882","id":"r00823","motion":"681","gold":[0,25],"civic":[],"open-en":[]}
+{"source":"test:883","id":"r00824","motion":"681","gold":[0,21],"civic":[],"open-en":[[0,21,"intellectual property"]]}
+{"source":"test:884","id":"r00825","motion":"681","gold":[70,139],"civic":[],"open-en":[[0,8,"creators"]]}
+{"source":"test:885","id":"r00826","motion":"681","gold":[0,28],"civic":[],"open-en":[[0,28,"intellectual property rights"]]}
+{"source":"test:886","id":"r00827","motion":"681","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"test:887","id":"r00828","motion":"681","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"test:888","id":"r00829","motion":"681","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"test:889","id":"r00830","motion":"681","gold":[0,53],"civic":[],"open-en":[[0,53,"effective enforcement of intellectual property rights"]]}
+{"source":"test:890","id":"r00831","motion":"681","gold":[31,65],"civic":[],"open-en":[[2,96,"positive correlation between the strengthening of the ip system and subsequent economic growth"]]}
+{"source":"test:891","id":"r00832","motion":"681","gold":[0,2],"civic":[],"open-en":[[0,2,"ip"]]}
+{"source":"test:892","id":"r00833","motion":"681","gold":[0,28],"civic":[],"open-en":[]}
+{"source":"test:893","id":"r00834","motion":"681","gold":[0,32],"civic":[],"open-en":[[0,32,"to violate intellectual property"]]}
+{"source":"test:894","id":"r00835","motion":"681","gold":[0,49],"civic":[],"open-en":[[0,49,"allowing property rights in ideas and information"]]}
+{"source":"test:895","id":"r00836","motion":"681","gold":[0,49],"civic":[],"open-en":[]}
+{"source":"test:896","id":"r00837","motion":"681","gold":[0,22],"civic":[],"open-en":[[0,22,"patents and copyrights"]]}
+{"source":"test:897","id":"r00838","motion":"681","gold":[0,26],"civic":[],"open-en":[[0,26,"intellectual property laws"]]}
+{"source":"test:898","id":"r00839","motion":"681","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:900","id":"r00840","motion":"681","gold":[18,46],"civic":[],"open-en":[]}
+{"source":"test:901","id":"r00841","motion":"681","gold":[0,76],"civic":[],"open-en":[]}
+{"source":"test:902","id":"r00842","motion":"681","gold":[11,26],"civic":[],"open-en":[]}
+{"source":"test:903","id":"r00843","motion":"681","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:904","id":"r00844","motion":"681","gold":[0,72],"civic":[],"open-en":[]}
+{"source":"test:905","id":"r00845","motion":"681","gold":[26,61],"civic":[],"open-en":[]}
+{"source":"test:906","id":"r00846","motion":"681","gold":[0,57],"civic":[],"open-en":[]}
+{"source":"test:907","id":"r00847","motion":"681","gold":[0,9],"civic":[],"open-en":[[0,9,"copyright"]]}
+{"source":"test:908","id":"r00848","motion":"681","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:909","id":"r00849","motion":"681","gold":[0,9],"civic":[],"open-en":[[0,9,"copyright"]]}
+{"source":"test:910","id":"r00850","motion":"681","gold":[0,13],"civic":[],"open-en":[[0,13,"copyright law"]]}
+{"source":"test:911","id":"r00851","motion":"681","gold":[0,39],"civic":[],"open-en":[[4,39,"cost of trying to enforce copyright"]]}
+{"source":"test:913","id":"r00852","motion":"681","gold":[0,13],"civic":[],"open-en":[[0,13,"copyright law"]]}
+{"source":"test:914","id":"r00853","motion":"681","gold":[8,46],"civic":[],"open-en":[]}
+{"source":"test:915","id":"r00854","motion":"681","gold":[41,62],"civic":[],"open-en":[[0,7,"artists"]]}
+{"source":"test:916","id":"r00855","motion":"681","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:917","id":"r00856","motion":"681","gold":[0,9],"civic":[],"open-en":[[0,9,"copyright"]]}
+{"source":"test:918","id":"r00857","motion":"681","gold":[0,49],"civic":[],"open-en":[]}
+{"source":"test:919","id":"r00858","motion":"681","gold":[83,104],"civic":[],"open-en":[[0,16,"content creators"]]}
+{"source":"test:920","id":"r00859","motion":"681","gold":[0,7],"civic":[],"open-en":[[0,7,"patents"]]}
+{"source":"test:921","id":"r00860","motion":"681","gold":[0,7],"civic":[],"open-en":[[0,7,"patents"]]}
+{"source":"test:922","id":"r00861","motion":"681","gold":[0,7],"civic":[],"open-en":[[0,7,"patents"]]}
+{"source":"test:923","id":"r00862","motion":"681","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:924","id":"r00863","motion":"681","gold":[0,28],"civic":[],"open-en":[[0,28,"intellectual property rights"]]}
+{"source":"test:925","id":"r00864","motion":"681","gold":[0,21],"civic":[],"open-en":[[0,21,"intellectual property"]]}
+{"source":"test:926","id":"r00865","motion":"681","gold":[18,81],"civic":[],"open-en":[]}
+{"source":"test:927","id":"r00866","motion":"681","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:928","id":"r00867","motion":"681","gold":[8,71],"civic":[],"open-en":[]}
+{"source":"test:929","id":"r00868","motion":"681","gold":[8,79],"civic":[],"open-en":[]}
+{"source":"test:930","id":"r00869","motion":"681","gold":[0,39],"civic":[],"open-en":[[4,39,"present system of strong copyrights"]]}
+{"source":"test:931","id":"r00870","motion":"681","gold":[0,29],"civic":[],"open-en":[[4,29,"very concept of copyright"]]}
+{"source":"test:932","id":"r00871","motion":"681","gold":[0,29],"civic":[],"open-en":[[4,29,"very concept of copyright"]]}
+{"source":"test:933","id":"r00872","motion":"681","gold":[0,44],"civic":[],"open-en":[]}
+{"source":"test:934","id":"r00873","motion":"681","gold":[52,86],"civic":[],"open-en":[[0,13,"quality works"]]}
+{"source":"test:935","id":"r00874","motion":"681","gold":[0,9],"civic":[],"open-en":[[0,9,"copyright"]]}
+{"source":"test:936","id":"r00875","motion":"681","gold":[0,20],"civic":[],"open-en":[[4,20,"copyright system"]]}
+{"source":"test:1056","id":"r00876","motion":"721","gold":[17,47],"civic":[],"open-en":[]}
+{"source":"test:1057","id":"r00877","motion":"721","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:1058","id":"r00878","motion":"721","gold":[102,155],"civic":[],"open-en":[]}
+{"source":"test:1059","id":"r00879","motion":"721","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:1060","id":"r00880","motion":"721","gold":[0,9],"civic":[],"open-en":[]}
+{"source":"test:1061","id":"r00881","motion":"721","gold":[0,9],"civic":[],"open-en":[[0,9,"austerity"]]}
+{"source":"test:1062","id":"r00882","motion":"721","gold":[0,20],"civic":[],"open-en":[[0,20,"government austerity"]]}
+{"source":"test:1063","id":"r00883","motion":"721","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:1064","id":"r00884","motion":"721","gold":[0,18],"civic":[],"open-en":[]}
+{"source":"test:1065","id":"r00885","motion":"721","gold":[0,30],"civic":[],"open-en":[]}
+{"source":"test:1066","id":"r00886","motion":"721","gold":[19,40],"civic":[],"open-en":[[0,40,"negative impact of tighter fiscal policy"]]}
+{"source":"test:1067","id":"r00887","motion":"721","gold":[0,17],"civic":[],"open-en":[[0,17,"social disruption"]]}
+{"source":"test:1068","id":"r00888","motion":"721","gold":[68,87],"civic":[],"open-en":[]}
+{"source":"test:1069","id":"r00889","motion":"721","gold":[0,21],"civic":[],"open-en":[[0,21,"short-term sacrifices"]]}
+{"source":"test:1070","id":"r00890","motion":"721","gold":[65,81],"civic":[],"open-en":[]}
+{"source":"test:1071","id":"r00891","motion":"721","gold":[29,46],"civic":[],"open-en":[]}
+{"source":"test:1072","id":"r00892","motion":"721","gold":[0,16],"civic":[],"open-en":[[0,16,"deficit spending"]]}
+{"source":"test:1073","id":"r00893","motion":"721","gold":[0,19],"civic":[],"open-en":[[0,19,"government deficits"]]}
+{"source":"test:1074","id":"r00894","motion":"721","gold":[0,16],"civic":[],"open-en":[[0,16,"deficit spending"]]}
+{"source":"test:1075","id":"r00895","motion":"721","gold":[0,34],"civic":[],"open-en":[[3,34,"increase in government spending"]]}
+{"source":"test:1076","id":"r00896","motion":"742","gold":[0,9],"civic":[],"open-en":[[0,9,"most guns"]]}
+{"source":"test:1077","id":"r00897","motion":"742","gold":[0,22],"civic":[],"open-en":[[4,22,"right to bear arms"]]}
+{"source":"test:1078","id":"r00898","motion":"742","gold":[69,88],"civic":[],"open-en":[[0,9,"americans"]]}
+{"source":"test:1079","id":"r00899","motion":"742","gold":[0,13],"civic":[],"open-en":[[0,13,"gun ownership"]]}
+{"source":"test:1080","id":"r00900","motion":"742","gold":[14,31],"civic":[],"open-en":[]}
+{"source":"test:1082","id":"r00901","motion":"742","gold":[22,106],"civic":[],"open-en":[]}
+{"source":"test:1083","id":"r00902","motion":"742","gold":[0,41],"civic":[],"open-en":[[0,27,"regions where gun ownership"]]}
+{"source":"test:1084","id":"r00903","motion":"742","gold":[0,4],"civic":[],"open-en":[[0,4,"guns"]]}
+{"source":"test:1085","id":"r00904","motion":"742","gold":[0,4],"civic":[],"open-en":[]}
+{"source":"test:1086","id":"r00905","motion":"742","gold":[0,4],"civic":[],"open-en":[[0,4,"guns"]]}
+{"source":"test:1087","id":"r00906","motion":"742","gold":[43,56],"civic":[],"open-en":[]}
+{"source":"test:1088","id":"r00907","motion":"742","gold":[0,18],"civic":[],"open-en":[[4,18,"access to guns"]]}
+{"source":"test:1089","id":"r00908","motion":"742","gold":[0,98],"civic":[],"open-en":[]}
+{"source":"test:1090","id":"r00909","motion":"742","gold":[0,57],"civic":[],"open-en":[]}
+{"source":"test:1091","id":"r00910","motion":"742","gold":[0,8],"civic":[],"open-en":[[0,18,"gun laws generally"]]}
+{"source":"test:1092","id":"r00911","motion":"742","gold":[0,12],"civic":[],"open-en":[[0,12,"self-defense"]]}
+{"source":"test:1093","id":"r00912","motion":"742","gold":[0,53],"civic":[],"open-en":[[4,53,"prohibition of an effective means of self defense"]]}
+{"source":"test:1094","id":"r00913","motion":"742","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"test:1095","id":"r00914","motion":"742","gold":[0,13],"civic":[],"open-en":[[0,13,"gun ownership"]]}
+{"source":"test:1096","id":"r00915","motion":"742","gold":[0,14],"civic":[],"open-en":[[0,14,"gun possession"]]}
+{"source":"test:1097","id":"r00916","motion":"742","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"test:1098","id":"r00917","motion":"742","gold":[43,56],"civic":[],"open-en":[]}
+{"source":"test:1099","id":"r00918","motion":"742","gold":[0,21],"civic":[],"open-en":[[0,21,"easier access to guns"]]}
+{"source":"test:1100","id":"r00919","motion":"742","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"test:1101","id":"r00920","motion":"742","gold":[0,37],"civic":[],"open-en":[]}
+{"source":"test:1102","id":"r00921","motion":"742","gold":[0,31],"civic":[],"open-en":[[4,31,"personal right to bear arms"]]}
+{"source":"test:1103","id":"r00922","motion":"742","gold":[0,14],"civic":[],"open-en":[[0,14,"gun possession"]]}
+{"source":"test:1104","id":"r00923","motion":"742","gold":[16,46],"civic":[],"open-en":[[4,10,"people"]]}
+{"source":"test:1105","id":"r00924","motion":"742","gold":[0,22],"civic":[],"open-en":[]}
+{"source":"test:1106","id":"r00925","motion":"742","gold":[0,18],"civic":[],"open-en":[[3,18,"armed citizenry"]]}
+{"source":"test:1107","id":"r00926","motion":"742","gold":[0,4],"civic":[],"open-en":[]}
+{"source":"test:1108","id":"r00927","motion":"742","gold":[0,22],"civic":[],"open-en":[[2,22,"well-armed citizenry"]]}
+{"source":"test:1109","id":"r00928","motion":"742","gold":[0,45],"civic":[],"open-en":[[0,45,"making civilian ownership of firearms illegal"]]}
+{"source":"test:1110","id":"r00929","motion":"742","gold":[0,23],"civic":[],"open-en":[[0,23,"increased gun ownership"]]}
+{"source":"test:1111","id":"r00930","motion":"742","gold":[0,14],"civic":[],"open-en":[]}
+{"source":"test:1112","id":"r00931","motion":"742","gold":[17,33],"civic":[],"open-en":[]}
+{"source":"test:1113","id":"r00932","motion":"742","gold":[38,60],"civic":[],"open-en":[[0,9,"criminals"]]}
+{"source":"test:1114","id":"r00933","motion":"742","gold":[0,29],"civic":[],"open-en":[]}
+{"source":"test:1115","id":"r00934","motion":"742","gold":[0,50],"civic":[],"open-en":[[4,50,"possibility of getting shot by an armed victim"]]}
+{"source":"test:1116","id":"r00935","motion":"742","gold":[67,119],"civic":[],"open-en":[]}
+{"source":"test:1117","id":"r00936","motion":"742","gold":[0,20],"civic":[],"open-en":[[0,20,"criminal use of guns"]]}
+{"source":"test:1118","id":"r00937","motion":"742","gold":[0,9],"civic":[],"open-en":[[0,9,"more guns"]]}
+{"source":"test:1119","id":"r00938","motion":"742","gold":[0,45],"civic":[],"open-en":[[0,45,"limiting access to guns by law-abiding people"]]}
+{"source":"test:1120","id":"r00939","motion":"742","gold":[0,19],"civic":[],"open-en":[]}
+{"source":"test:1121","id":"r00940","motion":"742","gold":[0,4],"civic":[],"open-en":[[0,4,"guns"]]}
+{"source":"test:1122","id":"r00941","motion":"742","gold":[0,24],"civic":[],"open-en":[[0,24,"widespread gun ownership"]]}
+{"source":"test:1123","id":"r00942","motion":"742","gold":[0,16],"civic":[],"open-en":[[0,16,"gun control laws"]]}
+{"source":"test:1124","id":"r00943","motion":"742","gold":[0,16],"civic":[],"open-en":[[0,16,"gun control laws"]]}
+{"source":"test:1125","id":"r00944","motion":"742","gold":[32,70],"civic":[],"open-en":[]}
+{"source":"test:1126","id":"r00945","motion":"742","gold":[0,30],"civic":[],"open-en":[[0,30,"fewer restrictions on handguns"]]}
+{"source":"test:1127","id":"r00946","motion":"742","gold":[0,21],"civic":[],"open-en":[[0,21,"defensive use of guns"]]}
+{"source":"test:1128","id":"r00947","motion":"742","gold":[0,8],"civic":[],"open-en":[[0,8,"gun bans"]]}
+{"source":"test:1129","id":"r00948","motion":"743","gold":[0,30],"civic":[],"open-en":[]}
+{"source":"test:1130","id":"r00949","motion":"743","gold":[0,22],"civic":[],"open-en":[[0,22,"bribery in bureaucracy"]]}
+{"source":"test:1132","id":"r00950","motion":"743","gold":[0,7],"civic":[],"open-en":[]}
+{"source":"test:1133","id":"r00951","motion":"743","gold":[0,35],"civic":[],"open-en":[]}
+{"source":"test:1134","id":"r00952","motion":"743","gold":[0,35],"civic":[],"open-en":[]}
+{"source":"test:1135","id":"r00953","motion":"743","gold":[63,69],"civic":[],"open-en":[[0,37,"in some cases where the system of law"]]}
+{"source":"test:1136","id":"r00954","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1137","id":"r00955","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1138","id":"r00956","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1139","id":"r00957","motion":"743","gold":[0,10],"civic":[],"open-en":[[0,10,"corruption"]]}
+{"source":"test:1140","id":"r00958","motion":"743","gold":[0,10],"civic":[],"open-en":[[0,10,"corruption"]]}
+{"source":"test:1141","id":"r00959","motion":"743","gold":[0,22],"civic":[],"open-en":[[0,22,"availability of bribes"]]}
+{"source":"test:1142","id":"r00960","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1143","id":"r00961","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1144","id":"r00962","motion":"743","gold":[0,10],"civic":[],"open-en":[[0,10,"corruption"]]}
+{"source":"test:1145","id":"r00963","motion":"743","gold":[18,43],"civic":[],"open-en":[]}
+{"source":"test:1146","id":"r00964","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1147","id":"r00965","motion":"743","gold":[0,10],"civic":[],"open-en":[[22,53,"most connected and unscrupulous"]]}
+{"source":"test:1148","id":"r00966","motion":"743","gold":[0,6],"civic":[],"open-en":[[0,6,"bribes"]]}
+{"source":"test:1149","id":"r00967","motion":"743","gold":[0,10],"civic":[],"open-en":[[0,10,"corruption"]]}
+{"source":"test:1150","id":"r00968","motion":"743","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1151","id":"r00969","motion":"743","gold":[0,10],"civic":[],"open-en":[[0,10,"corruption"]]}
+{"source":"test:1152","id":"r00970","motion":"744","gold":[0,9],"civic":[],"open-en":[[0,9,"sanctions"]]}
+{"source":"test:1153","id":"r00971","motion":"744","gold":[0,14],"civic":[],"open-en":[]}
+{"source":"test:1154","id":"r00972","motion":"744","gold":[0,14],"civic":[],"open-en":[]}
+{"source":"test:1155","id":"r00973","motion":"744","gold":[0,71],"civic":[],"open-en":[[0,71,"economic sanctions and political pressure by western countries on burma"]]}
+{"source":"test:1156","id":"r00974","motion":"744","gold":[0,72],"civic":[],"open-en":[]}
+{"source":"test:1157","id":"r00975","motion":"744","gold":[0,25],"civic":[],"open-en":[[0,25,"efforts to sanction burma"]]}
+{"source":"test:1158","id":"r00976","motion":"744","gold":[30,58],"civic":[],"open-en":[[4,18,"best way to go"]]}
+{"source":"test:1159","id":"r00977","motion":"744","gold":[0,46],"civic":[],"open-en":[[0,46,"constructive engagement with the burmese junta"]]}
+{"source":"test:1160","id":"r00978","motion":"744","gold":[0,16],"civic":[],"open-en":[[4,16,"use of force"]]}
+{"source":"test:1161","id":"r00979","motion":"744","gold":[0,22],"civic":[],"open-en":[[0,22,"american-led sanctions"]]}
+{"source":"test:1162","id":"r00980","motion":"744","gold":[0,14],"civic":[],"open-en":[[4,14,"government"]]}
+{"source":"test:1163","id":"r00981","motion":"744","gold":[0,28],"civic":[],"open-en":[[4,28,"military regime in burma"]]}
+{"source":"test:1164","id":"r00982","motion":"744","gold":[0,18],"civic":[],"open-en":[[4,18,"burmese regime"]]}
+{"source":"test:1165","id":"r00983","motion":"744","gold":[55,82],"civic":[],"open-en":[]}
+{"source":"test:1166","id":"r00984","motion":"744","gold":[0,26],"civic":[],"open-en":[[4,26,"american-led sanctions"]]}
+{"source":"test:1167","id":"r00985","motion":"761","gold":[0,20],"civic":[],"open-en":[[0,20,"oil sands extraction"]]}
+{"source":"test:1168","id":"r00986","motion":"761","gold":[0,49],"civic":[],"open-en":[]}
+{"source":"test:1169","id":"r00987","motion":"761","gold":[0,18],"civic":[],"open-en":[[0,18,"oil sands industry"]]}
+{"source":"test:1170","id":"r00988","motion":"761","gold":[41,54],"civic":[],"open-en":[[0,8,"wildlife"]]}
+{"source":"test:1171","id":"r00989","motion":"761","gold":[0,9],"civic":[],"open-en":[[0,9,"pipelines"]]}
+{"source":"test:1172","id":"r00990","motion":"761","gold":[0,21],"civic":[],"open-en":[[0,21,"oil and gas pipelines"]]}
+{"source":"test:1173","id":"r00991","motion":"761","gold":[0,12],"civic":[],"open-en":[[4,12,"pipeline"]]}
+{"source":"test:1174","id":"r00992","motion":"761","gold":[0,16],"civic":[],"open-en":[[4,16,"new pipeline"]]}
+{"source":"test:1175","id":"r00993","motion":"761","gold":[0,21],"civic":[],"open-en":[[4,21,"pipeline's permit"]]}
+{"source":"test:1176","id":"r00994","motion":"761","gold":[0,12],"civic":[],"open-en":[[4,12,"pipeline"]]}
+{"source":"test:1177","id":"r00995","motion":"761","gold":[0,4],"civic":[],"open-en":[]}
+{"source":"test:1178","id":"r00996","motion":"761","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:1179","id":"r00997","motion":"761","gold":[0,22],"civic":[],"open-en":[[0,22,"building this pipeline"]]}
+{"source":"test:1180","id":"r00998","motion":"761","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:1181","id":"r00999","motion":"761","gold":[0,24],"civic":[],"open-en":[[4,24,"keystone xl pipeline"]]}
+{"source":"test:1182","id":"r01000","motion":"761","gold":[38,63],"civic":[],"open-en":[]}
+{"source":"test:1183","id":"r01001","motion":"761","gold":[6,40],"civic":[],"open-en":[]}
+{"source":"test:1184","id":"r01002","motion":"761","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:1185","id":"r01003","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1186","id":"r01004","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1187","id":"r01005","motion":"861","gold":[0,33],"civic":[],"open-en":[[4,33,"israeli blockade and closures"]]}
+{"source":"test:1188","id":"r01006","motion":"861","gold":[8,20],"civic":[],"open-en":[[0,20,"even if the blockade"]]}
+{"source":"test:1189","id":"r01007","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1190","id":"r01008","motion":"861","gold":[0,27],"civic":[],"open-en":[[4,27,"purpose of the blockade"]]}
+{"source":"test:1191","id":"r01009","motion":"861","gold":[0,30],"civic":[],"open-en":[[4,77,"blockade of the gaza strip [among other security and deterrence measures]"]]}
+{"source":"test:1192","id":"r01010","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1193","id":"r01011","motion":"861","gold":[20,61],"civic":[],"open-en":[]}
+{"source":"test:1194","id":"r01012","motion":"861","gold":[18,45],"civic":[],"open-en":[]}
+{"source":"test:1195","id":"r01013","motion":"861","gold":[0,37],"civic":[],"open-en":[[0,37,"both the blockade and its enforcement"]]}
+{"source":"test:1196","id":"r01014","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1197","id":"r01015","motion":"861","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:1198","id":"r01016","motion":"861","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:1199","id":"r01017","motion":"861","gold":[66,109],"civic":[],"open-en":[]}
+{"source":"test:1200","id":"r01018","motion":"861","gold":[0,20],"civic":[],"open-en":[]}
+{"source":"test:1201","id":"r01019","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1202","id":"r01020","motion":"861","gold":[47,77],"civic":[],"open-en":[[4,26,"formal economy in gaza"]]}
+{"source":"test:1203","id":"r01021","motion":"861","gold":[0,97],"civic":[],"open-en":[]}
+{"source":"test:1204","id":"r01022","motion":"861","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:1205","id":"r01023","motion":"861","gold":[35,47],"civic":[],"open-en":[]}
+{"source":"test:1206","id":"r01024","motion":"861","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:1207","id":"r01025","motion":"861","gold":[36,59],"civic":[],"open-en":[[0,4,"gaza"]]}
+{"source":"test:1208","id":"r01026","motion":"861","gold":[0,20],"civic":[],"open-en":[[4,20,"blockade on gaza"]]}
+{"source":"test:1209","id":"r01027","motion":"861","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:1210","id":"r01028","motion":"861","gold":[0,28],"civic":[],"open-en":[[0,28,"current israeli restrictions"]]}
+{"source":"test:1211","id":"r01029","motion":"861","gold":[0,21],"civic":[],"open-en":[[4,21,"situation in gaza"]]}
+{"source":"test:1212","id":"r01030","motion":"861","gold":[0,54],"civic":[],"open-en":[]}
+{"source":"test:1213","id":"r01031","motion":"861","gold":[0,18],"civic":[],"open-en":[[4,18,"naval blockade"]]}
+{"source":"test:1214","id":"r01032","motion":"861","gold":[126,138],"civic":[],"open-en":[[4,37,"damage to the civilian population"]]}
+{"source":"test:1215","id":"r01033","motion":"861","gold":[42,77],"civic":[],"open-en":[]}
+{"source":"test:1216","id":"r01034","motion":"861","gold":[0,40],"civic":[],"open-en":[]}
+{"source":"test:1217","id":"r01035","motion":"861","gold":[0,38],"civic":[],"open-en":[]}
+{"source":"test:1218","id":"r01036","motion":"861","gold":[0,20],"civic":[],"open-en":[[4,20,"israeli blockade"]]}
+{"source":"test:1219","id":"r01037","motion":"861","gold":[0,28],"civic":[],"open-en":[[4,28,"israeli blockade of gaza"]]}
+{"source":"test:1221","id":"r01038","motion":"861","gold":[0,35],"civic":[],"open-en":[[0,35,"israel's blockade of the gaza strip"]]}
+{"source":"test:1222","id":"r01039","motion":"861","gold":[0,35],"civic":[],"open-en":[[0,35,"israel's blockade of the gaza strip"]]}
+{"source":"test:1223","id":"r01040","motion":"861","gold":[0,18],"civic":[],"open-en":[[4,18,"naval blockade"]]}
+{"source":"test:1224","id":"r01041","motion":"861","gold":[0,35],"civic":[],"open-en":[]}
+{"source":"test:1225","id":"r01042","motion":"861","gold":[0,17],"civic":[],"open-en":[[4,17,"gaza blockade"]]}
+{"source":"test:1226","id":"r01043","motion":"861","gold":[0,6],"civic":[],"open-en":[]}
+{"source":"test:1227","id":"r01044","motion":"861","gold":[0,6],"civic":[],"open-en":[[0,6,"israel"]]}
+{"source":"test:1228","id":"r01045","motion":"861","gold":[0,28],"civic":[],"open-en":[[0,4,"gaza"]]}
+{"source":"test:1229","id":"r01046","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1230","id":"r01047","motion":"861","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:1231","id":"r01048","motion":"861","gold":[0,12],"civic":[],"open-en":[]}
+{"source":"test:1233","id":"r01049","motion":"861","gold":[46,72],"civic":[],"open-en":[]}
+{"source":"test:1234","id":"r01050","motion":"861","gold":[15,60],"civic":[],"open-en":[[4,60,"purpose of the restrictions in import of goods into gaza"]]}
+{"source":"test:1235","id":"r01051","motion":"861","gold":[22,34],"civic":[],"open-en":[]}
+{"source":"test:1236","id":"r01052","motion":"861","gold":[0,6],"civic":[],"open-en":[[0,6,"israel"]]}
+{"source":"test:1237","id":"r01053","motion":"861","gold":[0,21],"civic":[],"open-en":[[4,21,"importation curbs"]]}
+{"source":"test:1238","id":"r01054","motion":"861","gold":[50,151],"civic":[],"open-en":[[2,9,"country"]]}
+{"source":"test:1239","id":"r01055","motion":"861","gold":[0,33],"civic":[],"open-en":[[0,33,"deteriorating economic conditions"]]}
+{"source":"test:1240","id":"r01056","motion":"861","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:1241","id":"r01057","motion":"861","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:1242","id":"r01058","motion":"861","gold":[36,72],"civic":[],"open-en":[]}
+{"source":"test:1243","id":"r01059","motion":"861","gold":[0,17],"civic":[],"open-en":[[4,17,"gaza blockade"]]}
+{"source":"test:1244","id":"r01060","motion":"861","gold":[0,9],"civic":[],"open-en":[[0,9,"blockades"]]}
+{"source":"test:1245","id":"r01061","motion":"861","gold":[0,40],"civic":[],"open-en":[]}
+{"source":"test:1246","id":"r01062","motion":"861","gold":[0,46],"civic":[],"open-en":[[0,46,"blockades and other forms of economic sanction"]]}
+{"source":"test:1247","id":"r01063","motion":"861","gold":[0,25],"civic":[],"open-en":[[0,25,"israel's blockade of gaza"]]}
+{"source":"test:1248","id":"r01064","motion":"861","gold":[0,10],"civic":[],"open-en":[]}
+{"source":"test:1249","id":"r01065","motion":"861","gold":[0,32],"civic":[],"open-en":[[4,32,"israeli blockade of the city"]]}
+{"source":"test:1250","id":"r01066","motion":"861","gold":[26,46],"civic":[],"open-en":[[4,9,"world"]]}
+{"source":"test:1251","id":"r01067","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1252","id":"r01068","motion":"861","gold":[14,70],"civic":[],"open-en":[]}
+{"source":"test:1253","id":"r01069","motion":"861","gold":[32,89],"civic":[],"open-en":[[0,17,"economic recovery"]]}
+{"source":"test:1254","id":"r01070","motion":"861","gold":[0,25],"civic":[],"open-en":[[4,25,"absence of a blockade"]]}
+{"source":"test:1255","id":"r01071","motion":"861","gold":[0,25],"civic":[],"open-en":[[0,25,"israel's blockade of gaza"]]}
+{"source":"test:1256","id":"r01072","motion":"861","gold":[0,12],"civic":[],"open-en":[[4,12,"blockade"]]}
+{"source":"test:1257","id":"r01073","motion":"861","gold":[25,63],"civic":[],"open-en":[[0,8,"humanity"]]}
+{"source":"test:1258","id":"r01074","motion":"861","gold":[116,172],"civic":[],"open-en":[[0,9,"tragedies"]]}
+{"source":"test:1259","id":"r01075","motion":"861","gold":[106,161],"civic":[],"open-en":[[0,9,"tragedies"]]}
+{"source":"test:1260","id":"r01076","motion":"861","gold":[59,79],"civic":[],"open-en":[[0,19,"peace and stability"]]}
+{"source":"test:1261","id":"r01077","motion":"861","gold":[0,24],"civic":[],"open-en":[[0,24,"israeli blockade in gaza"]]}
+{"source":"test:1262","id":"r01078","motion":"861","gold":[0,19],"civic":[],"open-en":[[4,19,"blockade action"]]}
+{"source":"test:1263","id":"r01079","motion":"861","gold":[19,55],"civic":[],"open-en":[[0,6,"israel"]]}
+{"source":"test:1264","id":"r01080","motion":"861","gold":[0,6],"civic":[],"open-en":[[0,6,"israel"]]}
+{"source":"test:1265","id":"r01081","motion":"923","gold":[0,36],"civic":[],"open-en":[]}
+{"source":"test:1266","id":"r01082","motion":"923","gold":[0,19],"civic":[],"open-en":[[0,25,"public universities often"]]}
+{"source":"test:1267","id":"r01083","motion":"923","gold":[0,20],"civic":[],"open-en":[]}
+{"source":"test:1268","id":"r01084","motion":"923","gold":[0,13],"civic":[],"open-en":[[0,26,"privatization consistently"]]}
+{"source":"test:1269","id":"r01085","motion":"923","gold":[32,54],"civic":[],"open-en":[[0,10,"corruption"]]}
+{"source":"test:1270","id":"r01086","motion":"923","gold":[0,22],"civic":[],"open-en":[[0,22,"private market factors"]]}
+{"source":"test:1271","id":"r01087","motion":"923","gold":[0,11],"civic":[],"open-en":[[0,11,"governments"]]}
+{"source":"test:1272","id":"r01088","motion":"923","gold":[0,28],"civic":[],"open-en":[]}
+{"source":"test:1273","id":"r01089","motion":"923","gold":[0,23],"civic":[],"open-en":[[0,23,"nationalized industries"]]}
+{"source":"test:1274","id":"r01090","motion":"923","gold":[41,84],"civic":[],"open-en":[]}
+{"source":"test:1275","id":"r01091","motion":"923","gold":[0,16],"civic":[],"open-en":[[0,16,"private entities"]]}
+{"source":"test:1277","id":"r01092","motion":"923","gold":[29,79],"civic":[],"open-en":[[0,9,"academics"]]}
+{"source":"test:1278","id":"r01093","motion":"923","gold":[39,82],"civic":[],"open-en":[[0,24,"all over the world there"]]}
+{"source":"test:1279","id":"r01094","motion":"923","gold":[16,61],"civic":[],"open-en":[]}
+{"source":"test:1280","id":"r01095","motion":"923","gold":[153,186],"civic":[],"open-en":[]}
+{"source":"test:1281","id":"r01096","motion":"923","gold":[72,105],"civic":[],"open-en":[[0,9,"academics"]]}
+{"source":"test:1282","id":"r01097","motion":"923","gold":[0,32],"civic":[],"open-en":[[0,32,"dependence on government funding"]]}
+{"source":"test:1283","id":"r01098","motion":"941","gold":[0,10],"civic":[],"open-en":[[0,10,"abstinence"]]}
+{"source":"test:1284","id":"r01099","motion":"941","gold":[0,23],"civic":[],"open-en":[[0,23,"education on condom use"]]}
+{"source":"test:1285","id":"r01100","motion":"941","gold":[22,46],"civic":[],"open-en":[[3,10,"studies"]]}
+{"source":"test:1286","id":"r01101","motion":"941","gold":[39,93],"civic":[],"open-en":[]}
+{"source":"test:1287","id":"r01102","motion":"941","gold":[0,25],"civic":[],"open-en":[]}
+{"source":"test:1288","id":"r01103","motion":"941","gold":[0,28],"civic":[],"open-en":[[0,28,"educating children about sex"]]}
+{"source":"test:1289","id":"r01104","motion":"941","gold":[31,83],"civic":[],"open-en":[]}
+{"source":"test:1290","id":"r01105","motion":"941","gold":[68,132],"civic":[],"open-en":[]}
+{"source":"test:1291","id":"r01106","motion":"941","gold":[70,138],"civic":[],"open-en":[[0,29,"sexual behavior after puberty"]]}
+{"source":"test:1292","id":"r01107","motion":"941","gold":[0,50],"civic":[],"open-en":[[0,50,"abstinence-only sex ed and conservative moralizing"]]}
+{"source":"test:1293","id":"r01108","motion":"941","gold":[53,142],"civic":[],"open-en":[]}
+{"source":"test:1294","id":"r01109","motion":"941","gold":[0,26],"civic":[],"open-en":[]}
+{"source":"test:1295","id":"r01110","motion":"941","gold":[0,14],"civic":[],"open-en":[[0,14,"premarital sex"]]}
+{"source":"test:1296","id":"r01111","motion":"941","gold":[0,45],"civic":[],"open-en":[]}
+{"source":"test:1297","id":"r01112","motion":"941","gold":[0,23],"civic":[],"open-en":[]}
+{"source":"test:1298","id":"r01113","motion":"941","gold":[0,68],"civic":[],"open-en":[[0,68,"sex education programs focusing on both abstinence and contraception"]]}
+{"source":"test:1299","id":"r01114","motion":"941","gold":[0,83],"civic":[],"open-en":[]}
+{"source":"test:1300","id":"r01115","motion":"941","gold":[42,75],"civic":[],"open-en":[]}
+{"source":"test:1301","id":"r01116","motion":"941","gold":[11,30],"civic":[],"open-en":[[0,30,"studies of abstinence programs"]]}
+{"source":"test:1302","id":"r01117","motion":"941","gold":[0,58],"civic":[],"open-en":[]}
+{"source":"test:1303","id":"r01118","motion":"941","gold":[0,10],"civic":[],"open-en":[[0,10,"abstinence"]]}
+{"source":"test:1304","id":"r01119","motion":"941","gold":[0,50],"civic":[],"open-en":[[0,50,"sexual activity outside of the context of marriage"]]}
+{"source":"test:1305","id":"r01120","motion":"941","gold":[0,33],"civic":[],"open-en":[[0,33,"denying teens factual information"]]}
+{"source":"test:1306","id":"r01121","motion":"941","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:1307","id":"r01122","motion":"941","gold":[20,39],"civic":[],"open-en":[]}
+{"source":"test:1308","id":"r01123","motion":"941","gold":[0,24],"civic":[],"open-en":[[0,24,"abstinence-only programs"]]}
+{"source":"test:1309","id":"r01124","motion":"941","gold":[0,38],"civic":[],"open-en":[]}
+{"source":"test:1310","id":"r01125","motion":"941","gold":[0,68],"civic":[],"open-en":[[0,68,"sex education programs focusing on both abstinence and contraception"]]}
+{"source":"test:1311","id":"r01126","motion":"941","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:1312","id":"r01127","motion":"941","gold":[0,29],"civic":[],"open-en":[[0,29,"abstinence-only sex education"]]}
+{"source":"test:1313","id":"r01128","motion":"941","gold":[0,29],"civic":[],"open-en":[]}
+{"source":"test:1314","id":"r01129","motion":"941","gold":[0,25],"civic":[],"open-en":[[0,25,"abstinence-only education"]]}
+{"source":"test:1315","id":"r01130","motion":"941","gold":[0,25],"civic":[],"open-en":[[0,25,"abstinence-only education"]]}
+{"source":"test:1316","id":"r01131","motion":"941","gold":[0,38],"civic":[],"open-en":[[0,38,"sex before marriage and at a young age"]]}
+{"source":"test:1317","id":"r01132","motion":"941","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:1318","id":"r01133","motion":"941","gold":[0,13],"civic":[],"open-en":[]}
+{"source":"test:1319","id":"r01134","motion":"941","gold":[0,29],"civic":[],"open-en":[]}
+{"source":"test:1320","id":"r01135","motion":"941","gold":[27,77],"civic":[],"open-en":[[0,8,"evidence"]]}
+{"source":"test:1321","id":"r01136","motion":"941","gold":[0,29],"civic":[],"open-en":[]}
+{"source":"test:1322","id":"r01137","motion":"941","gold":[0,39],"civic":[],"open-en":[[0,39,"abstinence-only-until-marriage programs"]]}
+{"source":"test:1323","id":"r01138","motion":"941","gold":[0,21],"civic":[],"open-en":[]}
+{"source":"test:1324","id":"r01139","motion":"941","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:1325","id":"r01140","motion":"941","gold":[0,23],"civic":[],"open-en":[[0,23,"all abstinence programs"]]}
+{"source":"test:1326","id":"r01141","motion":"941","gold":[0,29],"civic":[],"open-en":[[0,29,"abstinence only sex education"]]}
+{"source":"test:1327","id":"r01142","motion":"941","gold":[0,25],"civic":[],"open-en":[[0,25,"abstinence until marriage"]]}
+{"source":"test:1328","id":"r01143","motion":"941","gold":[0,10],"civic":[],"open-en":[[0,10,"abstinence"]]}
+{"source":"test:1329","id":"r01144","motion":"941","gold":[0,33],"civic":[],"open-en":[]}
+{"source":"test:1330","id":"r01145","motion":"941","gold":[0,27],"civic":[],"open-en":[[0,27,"comprehensive sex education"]]}
+{"source":"test:1331","id":"r01146","motion":"941","gold":[0,27],"civic":[],"open-en":[]}
+{"source":"test:1332","id":"r01147","motion":"941","gold":[26,66],"civic":[],"open-en":[[30,66,"use of abstinence only sex education"]]}
+{"source":"test:1333","id":"r01148","motion":"941","gold":[0,28],"civic":[],"open-en":[]}
+{"source":"test:1334","id":"r01149","motion":"941","gold":[0,24],"civic":[],"open-en":[[0,24,"abstinence-only programs"]]}
+{"source":"test:1335","id":"r01150","motion":"941","gold":[0,13],"civic":[],"open-en":[[0,13,"sex education"]]}
+{"source":"test:1336","id":"r01151","motion":"941","gold":[0,59],"civic":[],"open-en":[[0,59,"countries with conservative attitudes towards sex education"]]}
+{"source":"test:1337","id":"r01152","motion":"941","gold":[0,28],"civic":[],"open-en":[[0,28,"broad sex education programs"]]}
+{"source":"test:1338","id":"r01153","motion":"941","gold":[0,23],"civic":[],"open-en":[[0,23,"sex education in school"]]}
+{"source":"test:1339","id":"r01154","motion":"941","gold":[22,106],"civic":[],"open-en":[]}
+{"source":"test:1340","id":"r01155","motion":"941","gold":[0,24],"civic":[],"open-en":[]}
+{"source":"test:1341","id":"r01156","motion":"941","gold":[37,67],"civic":[],"open-en":[]}
+{"source":"test:1342","id":"r01157","motion":"941","gold":[0,58],"civic":[],"open-en":[[0,58,"open dialogue about physical intimacy and health education"]]}
+{"source":"test:1343","id":"r01158","motion":"941","gold":[0,35],"civic":[],"open-en":[[0,35,"sexual behavior outside of marriage"]]}
+{"source":"test:1344","id":"r01159","motion":"941","gold":[0,10],"civic":[],"open-en":[[0,10,"abstinence"]]}
+{"source":"test:1345","id":"r01160","motion":"941","gold":[0,34],"civic":[],"open-en":[[0,40,"abstinence-only education programs often"]]}
+{"source":"test:1346","id":"r01161","motion":"941","gold":[0,25],"civic":[],"open-en":[[0,25,"abstinence-only education"]]}
+{"source":"test:1347","id":"r01162","motion":"941","gold":[0,38],"civic":[],"open-en":[]}
+{"source":"test:1348","id":"r01163","motion":"941","gold":[42,87],"civic":[],"open-en":[]}
+{"source":"test:1349","id":"r01164","motion":"941","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:1350","id":"r01165","motion":"941","gold":[0,17],"civic":[],"open-en":[]}
+{"source":"test:1351","id":"r01166","motion":"941","gold":[0,30],"civic":[],"open-en":[[0,30,"sexual abstinence in teenagers"]]}
+{"source":"test:1352","id":"r01167","motion":"941","gold":[0,43],"civic":[],"open-en":[[0,43,"excessive repression of the sexual instinct"]]}
+{"source":"test:1353","id":"r01168","motion":"941","gold":[0,56],"civic":[],"open-en":[]}
+{"source":"test:1354","id":"r01169","motion":"941","gold":[0,23],"civic":[],"open-en":[]}

@@ -71,3 +71,60 @@ The defaults are minimum support 1, minimum similarity 0.25, minimum timing even
 Snapshots are keyed by the pair of namespace and collection ID. The default displays the latest eligible snapshot through the cutoff; the selector can choose another eligible snapshot. Historical snapshots are never unioned. The pair API `AccountLayers.overlap(bundle, history, sourceKey, targetKey, options)` returns coverage, raw intersection, set sizes and a score for the selected projection. Partial coverage and ubiquitous neighbors can distort overlap. Neither network degree in the imported subgraph nor follower counts measure exposure.
 
 The inverted feature index considers only candidate pairs with a shared feature. Per-run guards allow 150,000 feature-to-record references, 250,000 same-feature pair updates and timing cursor advances combined, and 180,000 exported witness references. Crossing a guard returns an explicit limited result without partial edges. Popular-feature diagnostics show up to eight features; the analytical export contains all qualifying edges and contributing references within bounds. The graph and edge table have separate display limits. Derived IDs bind the period, source revision, layer/configuration, applicable annotation or observation inputs, and snapshot. A different ID marks a different analytical run.
+
+## English discovery and review compatibility
+
+Graph schema 4, import schema 1 and `account-history/1` remain readable. The default
+`civic` and case-specific `parliament-business` runs retain `narrative/1`, including
+their original IDs. Historical HTML is self-contained. Reopen a saved report to
+read its corresponding history. Rebuild with the same inputs and profile for
+the current workspace. Do not transplant event IDs across profiles.
+
+An import with `--narrative-profile open-en` carries a `narrative/2` run at
+`narrative` and its independent `narrative/1` civic pass at `narrative_baseline`.
+Both consume the same imported records, dates and linked context. The CLI saves
+a sibling JSON and an import directory. Programmatic callers can use
+`build_import_payload(..., narrative_profile="open-en", include_accounts=True)`
+or `analyze_narratives(records, fingerprint, profile="open-en", config=..., cache=...)`.
+The latter returns only the requested run. Per-record caching is optional and
+in memory. A supplied cache mapping should be treated as trusted local state.
+
+| Field | Meaning |
+| --- | --- |
+| `backend`, `config`, `codebook_version`, `schema_version` | Revision, rule-match score meaning, scope and limits. There is no language model or confidence probability. |
+| `dataset_fingerprint`, `run_id` | Import identity and a digest binding settings, backend, complete records, context and actual outputs. Timing failures cannot masquerade as a complete run. |
+| `records[].post_id`, `source_post_id`, `origins` | Import join key, upstream ID and input locations. Follow `raw_record_ref` to `ingestion.records` for the original row. |
+| `stances[]`, `claims[]` | One speaker, role and normalized target per reading. Stance label and extractive claim label are different fields on different objects. A claim's `stance` records the original interpretation. |
+| `evidence`, `target_evidence` | Exact passage and nested target span. Each contains `field`, `start`, `end`, `text`. Slice the original `text` or `context.quoted_text` by Unicode code points, zero-based with end excluded. Never slice normalized labels. |
+| `target_groups` | All stance targets, including uncertain singletons, keyed by NFKC, casefolded, whitespace-collapsed text. Each entry links posts and any claim IDs. The generated catalogue is an output. |
+| `groups` | Recurring whole claims on at least two distinct posts. Require matching target, stance, voice, UTC publication day, post type, supplied context and normalized wording including the surrounding post. Terminal periods/exclamations are ignored. Resolve author voice by account or isolate a missing author by post. Named voices are textual names. Both dates may be missing. |
+| `scope` | Counts, incompleteness, field offset convention, grouping and truncation. The importer can separately exclude oversized text, invalid rows and duplicates. Inspect its counts and issues too. |
+
+An `analyzed` row has a supported pattern match. A `partial` row has a claim
+and unresolved material. An `abstained` row has no supported claim, although
+uncertain target mentions may remain. `unsupported_language` includes absent
+language. `conflicting_id` and `outside_date_scope` preserve importer exclusions.
+`invalid_output`, `missing_dependency` and `resource_limit` carry reasons and
+no predictions. They count toward `incomplete_records`. No fallback runs in
+place of a failed prediction. Failed rows are distinguishable from an empty
+finding. The comparator is always explicitly labeled in the discovery report.
+
+The portable envelope remains `influence-observatory/narrative-review/1`.
+Its analysis schema, run ID, import fingerprint, event owner, annotation ID and
+selected spans must match. Annotation IDs bind the raw input, context, run
+configuration, revision, interpretation and evidence. Changes require
+reassessment. A failed restore leaves the active history in place. Preserve
+the original and add a new review on the changed run. Two readers can merge
+compatible histories. Resolve divergent edits to one item explicitly.
+
+Correcting a stance's target changes that occurrence in the reviewed account
+timeline and reviewed target distribution. A corrected target label can add
+context that was never verbatim. Its original span stays under
+`original_target_evidence` on the reviewed account projection. The unmodified
+claim, predicted groups and narrative counts remain tied to the original
+analysis. Edit other annotations and group assignments separately if needed.
+In the account workspace missing analysis is counted as unavailable. The pair
+search reports `analysis_unavailable` separately from `without_target`.
+A reported-only marker is excluded from the open profile's author sequence.
+A pair review is about two passages in context and supplies no personal or
+coordination assessment.

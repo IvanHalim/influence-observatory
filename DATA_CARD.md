@@ -1,3 +1,14 @@
+# v0.6.3 additions
+
+[Commons and social sample](data/open_case/SOURCE.md) describes a 21-row primary
+sample and a one-row follow-up for workflow demonstration. The
+[automated correction](data/open_case/example_review.json) is a test artifact.
+[English evaluation](OPEN_EVALUATION.md) describes the external judgments,
+licensing and exact projections, including the derived IBM span audit under
+CC BY-SA 3.0. No VAST comments or downloaded CSVs are bundled.
+[Challenges](data/open_review/challenges.json) and [blind pilot](data/open_review/blind.jsonl)
+are separate fictional materials. Neither constitutes independent human validation.
+
 # Dataset cards
 
 The v0.6 [civic archive](data/account_demo/source.json) contains fictional publications and optional observations on two platforms. Its [scenario expectations](data/account_demo/expectations.json) are separate from analysis inputs. The [review packet](data/account_demo/blind_pairs.jsonl) is awaiting independent judgments. The [evaluation](ACCOUNT_EVALUATION.md) documents a small unlabeled slice of the earlier Honduras convenience extract.

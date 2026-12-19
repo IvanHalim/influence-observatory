@@ -1,0 +1,81 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit"
+  },
+  "scope": "Source import to saved HTML. One pass per stage. The open report also runs civic uncached.",
+  "input_bytes": {
+    "posts.jsonl": 21083,
+    "context.jsonl": 2101
+  },
+  "inputs_sha256": {
+    "posts.jsonl": "33d9395572f3d19f3c70dd3ce4ec851fa3c3a452f7591a56beaefe44644f1134",
+    "context.jsonl": "5ba46c47fa6e17d1d28d9742509623c98dbca538b5ece2a13566a8a85fe00368"
+  },
+  "civic": {
+    "cold": {
+      "seconds": 0.090219,
+      "peak_traced_bytes": 4768249,
+      "html_bytes": 497711,
+      "cache": {
+        "enabled": true,
+        "hits": 0,
+        "misses": 22
+      },
+      "run_id": "run-d712ff795b29d79847835bab45cb7f8a15a878b37669df90e2f9b697b9443656",
+      "status": {
+        "abstained": 22
+      },
+      "truncated": false
+    },
+    "warm": {
+      "seconds": 0.040089,
+      "peak_traced_bytes": 4473948,
+      "html_bytes": 497711,
+      "cache": {
+        "enabled": true,
+        "hits": 22,
+        "misses": 0
+      },
+      "run_id": "run-d712ff795b29d79847835bab45cb7f8a15a878b37669df90e2f9b697b9443656",
+      "status": {
+        "abstained": 22
+      },
+      "truncated": false
+    }
+  },
+  "open-en": {
+    "cold": {
+      "seconds": 0.146406,
+      "peak_traced_bytes": 5560563,
+      "html_bytes": 588312,
+      "cache": {
+        "enabled": true,
+        "hits": 0,
+        "misses": 22
+      },
+      "run_id": "run-ef84a499c832539bb2eb0506390bea3d1d66dd9b1b290daee83a4ef00d715ecf",
+      "status": {
+        "abstained": 11,
+        "partial": 11
+      },
+      "truncated": false
+    },
+    "warm": {
+      "seconds": 0.0662,
+      "peak_traced_bytes": 5361136,
+      "html_bytes": 588312,
+      "cache": {
+        "enabled": true,
+        "hits": 22,
+        "misses": 0
+      },
+      "run_id": "run-ef84a499c832539bb2eb0506390bea3d1d66dd9b1b290daee83a4ef00d715ecf",
+      "status": {
+        "abstained": 11,
+        "partial": 11
+      },
+      "truncated": false
+    }
+  }
+}
