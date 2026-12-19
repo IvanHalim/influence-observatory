@@ -119,6 +119,10 @@ const AccountHistory = (() => {
     }
     return session.events;
   }
+  // A review's notes, bookmarks and status do not change the account's annotations.
+  function annotationEvents(events) {
+    return events.filter(e=>e.kind!=='workflow');
+  }
   function validVoice(v) {
     return v && typeof v.speaker==='string' && !!v.speaker.trim() && ['author','attributed','unattributed'].includes(v.speaker_role);
   }
@@ -248,7 +252,7 @@ const AccountHistory = (() => {
         const label=s.target+' · '+s.label;
         if (bundle.narrative?.schema_version==='narrative/2' && s.label==='no_explicit_author_stance') {
           add('reported',label,id);
-        } else if(s.speaker_role==='author' && type!=='repost') {
+        } else if(s.speaker_role==='author' && type!=='repost' && s.evidence.field==='text') {
           add('stances',label,id);
           sequence.push({...s,post_id:id,timestamp:r.timestamp,source_hash:r.source_hash,post_type:type});
         } else add('reported',label+' · '+s.speaker,id);
@@ -307,6 +311,6 @@ const AccountHistory = (() => {
     return {schema_version:'account-comparison/1',left:a.key,right:b.key,overlap,positions:{left:a.sequence,right:b.sequence},
       coverage:{left:{posts:a.counts.posts,scope:a.scope},right:{posts:b.counts.posts,scope:b.scope}}};
   }
-  return {key,byText,instant,history,canonical,fingerprint,validSpan,reviewEvents,inputs,effective,profile,compare};
+  return {key,byText,instant,history,canonical,fingerprint,validSpan,reviewEvents,annotationEvents,inputs,effective,profile,compare};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = AccountHistory;

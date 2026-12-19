@@ -1,8 +1,9 @@
-# English discovery evaluation, v0.6.3
+# English discovery evaluation, v0.6.4
 
 See the [original protocol](OPEN_PROTOCOL.md), [stance supplement](OPEN_STANCE_PROTOCOL.md),
 [measured results](benchmarks/open_evaluation.json) and
-[IBM row audit](benchmarks/open_targets.jsonl). The hashes in the report bind the
+[IBM row audit](benchmarks/open_targets.jsonl). The [social post check](#ez-stance-social-posts)
+adds a separate frozen protocol and independent test. The hashes in the reports bind the
 protocol, implementation, runner, development inputs and test files to this release.
 
 **Keep open-en opt-in.** It recovered exact targets on 420 of 1,170 eligible
@@ -68,6 +69,65 @@ open directional answer lay outside the scored topics. This stringent diagnostic
 penalizes paraphrased topics and indirect positions. Neither overall stance
 accuracy with a supplied topic nor attribution quality is established.
 
+## EZ-STANCE social posts
+
+The previously unavailable [official dataset](https://github.com/chenyez/EZ-STANCE/tree/b53dc64ce29622dd845c933972fdfbc17a0210ba)
+downloaded successfully on 19 December 2026. [Zhao and Caragea, ACL 2024, §§3.2–3.3](https://aclanthology.org/2024.acl-long.838.pdf)
+describe the noun-phrase annotation procedure. One reader identified topics.
+Three readers supplied stance judgments, resolved by majority vote, with
+reported Krippendorff’s α of 0.63. Subtask A separates texts and targets
+across train, validation and test. Only the unprompted noun-phrase test file
+was scored. The authors release the data for research. We found no explicit
+redistribution license in their repository. Only [aggregate results and hashes](benchmarks/ez_stance.json)
+are included here.
+
+We fixed the [scoring protocol](OPEN_EZ_PROTOCOL.md) after inspecting
+documentation, headers and aggregate counts, before inference. We used
+the authors' preprocessed `Text` unchanged, including their removal of emoji,
+social markers and other characters. Offsets refer to that input. We passed
+neither the original tweet nor the target to either grammar. The 4,756 earlier
+reference rows yielded no overlaps at the 0.8 word-set threshold. There were
+no blanks, conflicting keys or duplicate pairs. All 2,663 judgments survived
+across 1,561 texts and 2,609 distinct normalized targets. In 2,606 pairs
+the normalized topic occurred as a substring, a much weaker condition than
+identifying it as a target.
+
+| Measure | civic-patterns | open-en |
+| --- | ---: | ---: |
+| Texts with at least one target | 0/1,561 | 561/1,561 (35.9%) |
+| Exact topics among distinct emissions per text | undefined | 122/679 (18.0%) |
+| Exact topics across all judgments | 0/2,663 | 122/2,663 (4.6%) |
+| Exact topics on directional pairs | 0/1,721 | 88/1,721 |
+| Exact topics with author direction | 0/1,721 | 0/1,721 |
+| Correct joint answers | 0 | 0 |
+| Directional answers on NONE / on unjudged topics | 0 / 0 | 0 / 1 |
+
+The 957 support and 764 opposition judgments all fell into the abstention
+column for both profiles. Each class has zero recall and F1. Macro F1 is
+zero. Class precision and conditional accuracy are undefined. The 942
+`NONE` pairs contribute only to topic recovery and the separate count above.
+The reference topics are not exhaustive. We cannot establish how many of the
+557 unmatched emissions were genuinely unrelated. A single text can contribute
+multiple judgments, so the counts are descriptive.
+
+Open-en returned 97 analyzed, 443 partial and 1,021 claim-abstaining texts.
+In 21 of those abstentions a topic was visible but a claim was withheld.
+All 2,694 evidence fields reconstructed. Both profiles finished without a
+failure or truncation. The absence of a joint answer neither measures stance
+with a supplied topic nor establishes speaker accuracy. This sample is now
+exposed to future development.
+
+To rerun, first obtain the two pinned CSV files [below](#reproduce) for the
+overlap check. Download the authors' archive into a private working directory.
+The evaluator checks the archive and member hashes, reads one member in memory
+and saves aggregate statistics. No training, prompt construction or network
+inference is involved.
+
+```sh
+curl -fLsS --retry 2 'https://drive.usercontent.google.com/download?id=1WxysM2VwjcZkHnCDMe7P9bwA8VW7IU01&export=download&confirm=t' -o /tmp/EZ-STANCE.zip
+python tools/evaluate_ez_stance.py --archive /tmp/EZ-STANCE.zip --ibm /tmp/claim-stance-test.csv --vast /tmp/vast_test.csv --output outputs/ez_stance.json
+```
+
 ## Cost and reliability checks
 
 Python 3.12.16 on arm64 macOS 13.4, one process, standard library only.
@@ -104,7 +164,7 @@ python tools/evaluate_open.py --output outputs/open
 python -m unittest discover -s tests -p test_open_evaluation.py
 ```
 
-For the full release comparison, obtain the two public test files, preserving the
+For the original IBM and VAST comparison, obtain the two public test files, preserving the
 downloaded bytes. Review the source terms below. A writable temporary directory
 can replace `/tmp`. Only the two acquisition commands require network access.
 
@@ -235,14 +295,12 @@ with identical tokens can be excluded. Both files were acquired on
 run on these slices. They belong to published datasets and conclusions are
 limited to the stated units and splits.
 
-Other candidates considered include [EZ-STANCE](https://github.com/chenyez/EZ-STANCE)
-and [target–stance extraction on Reddit](https://github.com/zgrtgy/llm-tse).
-The former offers crowdsourced noun-phrase judgments but the linked large archive
-did not download in the bounded retrieval and the repository states no explicit
-redistribution permission. The latter provides a curated target inventory and
-thread context under CC BY-NC-SA 4.0. Its predefined labels do not establish
-open passage boundaries. Neither source supplies this release's full
-speaker–passage and pair judgments. Neither is redistributed or scored here.
+The [EZ-STANCE follow-up](#ez-stance-social-posts) extends the evidence to
+social posts. We also considered [target–stance extraction on Reddit](https://github.com/zgrtgy/llm-tse).
+It provides a curated target inventory and thread context under CC BY-NC-SA 4.0.
+Its predefined labels do not establish open passage boundaries. We did not
+score or redistribute that dataset. Neither source supplies full speaker,
+passage and pair judgments.
 
 ## Blind annotation and continuation
 

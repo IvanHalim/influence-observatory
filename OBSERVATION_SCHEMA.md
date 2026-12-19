@@ -126,5 +126,10 @@ analysis. Edit other annotations and group assignments separately if needed.
 In the account workspace missing analysis is counted as unavailable. The pair
 search reports `analysis_unavailable` separately from `without_target`.
 A reported-only marker is excluded from the open profile's author sequence.
+Evidence in `quoted_text` stays in reported speech even if a manual review
+labels its speaker as the author. Only a non-repost's own `text` can supply
+an author position in that sequence. The browser and Node validate the full
+review before filtering workflow events out of the account annotation revision.
+Notes, status and bookmarks remain in the portable review history.
 A pair review is about two passages in context and supplies no personal or
 coordination assessment.

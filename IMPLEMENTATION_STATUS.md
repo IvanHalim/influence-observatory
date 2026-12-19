@@ -1,4 +1,8 @@
-# v0.6.3 English discovery
+# v0.6.4 English discovery
+
+The [rerun](IMPROVEMENT_REPORT.md#reproduction-and-review-fixes) reproduced the
+original evaluation and added an independent social text test. Quoted evidence
+and workflow events now have consistent treatment in account views.
 
 The [plan and starting results](OPEN_PLAN.md), [independent evaluation](OPEN_EVALUATION.md)
 and [implementation report](IMPROVEMENT_REPORT.md) cover the experimental `open-en` profile.

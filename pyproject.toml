@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "influence-observatory"
-version = "0.6.3"
+version = "0.6.4"
 description = "An offline, notebook-first lab for account histories, engagement, source-grounded narrative review and network evidence"
 readme = "README.md"
 requires-python = ">=3.10"

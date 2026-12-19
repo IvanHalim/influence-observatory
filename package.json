@@ -1,6 +1,6 @@
 {
   "name": "influence-observatory-validation",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "private": true,
   "description": "Optional offline DOM and Chromium validation tools",
   "scripts": {

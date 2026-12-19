@@ -1,6 +1,6 @@
 # Influence Observatory v0.6
 
-## Discover English issues outside the civic catalogue · v0.6.3
+## Discover English issues outside the civic catalogue · v0.6.4
 
 Open [the offline English comparison](Open_Narrative_Observatory.html) and choose **Narrative → Compare positions → new clause 29**. Read one member's endorsement next to another member's description of the same proposal. Under **Targets and claims**, select **new clause 1**, open the Tom Collins record and compare the two extractions with the original. The [walkthrough](IMPROVEMENT_REPORT.md#walkthrough) shows how to correct the target and restore a portable review.
 
@@ -15,6 +15,8 @@ python tools/evaluate_open.py --output outputs/open
 Use Python 3.10+ from the project root. Report generation needs no model, hosted service or API key. For the Commons rebuild use a system time-zone database or install `tzdata` if Europe/London is unavailable. The standard installation includes tzdata on Windows. The HTML and imported sources stay local. Share reports and review exports only with people permitted to read the underlying material.
 
 **Keep the civic baseline for the original workflow.** Omitting the profile or selecting `--narrative-profile civic` uses the original five-proposal extractor. The experimental `open-en` report includes both passes. It found 420 of 1,170 independently marked IBM targets across 28 reserved motions. Its 61.9% exact precision fell below the promotion threshold. Neither backend found an exact topic together with an author direction on the 1,914 eligible VAST pairs. Use the new path for candidate discovery and inspect every interpretation.
+
+The [fresh social post test](OPEN_EVALUATION.md#ez-stance-social-posts) recovered 122 of 2,663 annotated topics with `open-en`. Neither profile recovered a topic together with the author's direction on any of 1,721 directional pairs. This update also keeps reviewed quotations out of author position changes and prevents workflow notes from changing account analysis IDs.
 
 [Executed lesson](Discovering_English_Issues.ipynb) · [Results and reproduction](OPEN_EVALUATION.md) · [Design, costs and limitations](IMPROVEMENT_REPORT.md)
 

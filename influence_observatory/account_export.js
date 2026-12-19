@@ -11,7 +11,7 @@ function analyze(bundle, query = {}) {
   const basis = query.basis || 'predicted';
   if (!['reviewed','predicted'].includes(basis)) throw Error('Unknown annotation basis.');
   const events = query.review ? H.reviewEvents(bundle,query.review) : [];
-  const options = {basis,events:basis === 'reviewed' ? events : []};
+  const options = {basis,events:basis === 'reviewed' ? H.annotationEvents(events) : []};
   const actorKey = actor => Array.isArray(actor) ? H.key(...actor) : actor;
   const selected = actorKey(query.account) || null;
   const out = {schema_version:'account-view/1',run_id:bundle.run_id,source_run_id:bundle.source_run_id,

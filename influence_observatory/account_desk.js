@@ -221,7 +221,7 @@ function startAccountDesk(report) {
     const valid = !!review && review.run_id === bundle.narrative?.run_id &&
       review.analysis_schema === bundle.narrative?.schema_version && review.dataset_fingerprint === bundle.dataset_fingerprint;
     basisAvailable = view.basis === 'predicted' || valid;
-    narrativeEvents = view.basis === 'reviewed' && valid ? review.events.filter(e=>e.kind!=='workflow') : [];
+    narrativeEvents = view.basis === 'reviewed' && valid ? engine.annotationEvents(review.events) : [];
     annotationRevision = view.basis === 'predicted' ? 'predicted' : 'reviewed/'+engine.fingerprint(narrativeEvents);
     profileCache.clear();
     layerCache.clear();
