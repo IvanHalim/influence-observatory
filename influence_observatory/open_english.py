@@ -79,19 +79,25 @@ def _named(name):
 def _voices(text, quotes, base, declared):
     """Keep quotation delimiters out of the claim, and attribution in the source."""
     cursor = 0
-    for start, end in quotes:
+    for i, (start, end) in enumerate(quotes):
         before = QUOTE_BEFORE.search(text, max(cursor, start - 300), start)
         after = QUOTE_AFTER.match(text[end:end + 300])
+        # In “A.” Jo said, “B.” the name introduces B. Leave it available
+        # to the next iteration, even when the first quote has no speaker.
+        if after and after["b"] and i + 1 < len(quotes):
+            following = quotes[i + 1][0]
+            if text[end + after.end():following].strip() in {"", ",", ":"}:
+                after = None
         yield cursor, before.start() if before else start, base
         left = _named(before["name"]) if before else UNKNOWN
         right = _named(after["a"] or after["b"]) if after else UNKNOWN
         voice = left if before else right
-        if before and after and after["a"] and left != right:
+        if before and after and left != right:
             voice = UNKNOWN
         # A declared quote already represents this exact quoted passage.
         if not declared or _normal(text[start + 1:end - 1]) != declared:
             yield start + 1, end - 1, voice
-        cursor = end + (after.end() if after and not before else 0)
+        cursor = end + (after.end() if after else 0)
     yield cursor, len(text), base
 
 

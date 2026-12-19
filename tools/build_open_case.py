@@ -65,7 +65,7 @@ if __name__ == "__main__":
         args.measure.parent.mkdir(parents=True, exist_ok=True)
         args.measure.write_text(json.dumps(measure(), indent=2) + "\n", encoding="utf-8")
     payload = build()
-    review = json.loads((CASE / "example_review.json").read_text(encoding="utf-8"))
+    review = json.loads((CASE / "example_review_065.json").read_text(encoding="utf-8"))
     run = payload["narrative"]
     print(save_report(payload, args.out), run["scope"]["status_counts"])
     if run["run_id"] != review["run_id"]:

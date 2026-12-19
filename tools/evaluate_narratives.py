@@ -222,7 +222,7 @@ def main():
     path = ROOT / "data/park_policy.jsonl"
     data = import_dataset([path], namespace="park")
     run = build_import_payload(data, run_references=False, methods=["normalized"])["narrative"]
-    report = {"protocol": "NARRATIVE_EVALUATION.md", "fixture_sha256": file_hash(path),
+    report = {"protocol": "docs/NARRATIVE_EVALUATION.md", "fixture_sha256": file_hash(path),
               "backend": run["backend"], "codebook": run["codebook_version"],
               "environment": {"python": sys.version.split()[0], "platform": platform.platform()},
               "fictional_functional": fictional(run), "fictional_frame_examples": frame_examples(),

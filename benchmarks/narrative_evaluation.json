@@ -1,5 +1,5 @@
 {
-  "protocol": "NARRATIVE_EVALUATION.md",
+  "protocol": "docs/NARRATIVE_EVALUATION.md",
   "fixture_sha256": "1f64b2649ac50954e00dcfc8b8f9c9e737bca111b033830b61cea7059ad06ddc",
   "backend": {
     "name": "civic-patterns",

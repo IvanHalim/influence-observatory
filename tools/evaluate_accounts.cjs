@@ -338,7 +338,7 @@ function experimentalEvidence(bundle,period) {
 }
 function fullStudy(bundle,request) {
   const {period,expected} = request;
-  return {protocol:'ACCOUNT_EVALUATION.md',algorithm_revision:bundle.algorithm_revision,
+  return {protocol:'docs/ACCOUNT_EVALUATION.md',algorithm_revision:bundle.algorithm_revision,
     narrative:bundle.narrative,period,source_run_id:bundle.source_run_id,
     history:historyChecks(bundle,period),profiles:profileEvidence(bundle,period,expected),
     engagement:engagementEvidence(bundle,period),clusters:clusterEvidence(bundle,period),

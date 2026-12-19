@@ -8,7 +8,7 @@ from .ingest import stable_hash
 from .narrative import _groups, _normal, _prepare, validate_prediction
 
 
-BACKEND = {"name": "open-en", "revision": "0.6.3-r1", "kind": "local deterministic English clause grammar",
+BACKEND = {"name": "open-en", "revision": "0.6.5-r1", "kind": "local deterministic English clause grammar",
            "score_semantics": "categorical rule match, no probability of correctness"}
 LIMITS = {"max_context_chars": 20000, "timeout_ms": 30000}
 FAILURES = {"invalid_output", "missing_dependency", "resource_limit"}

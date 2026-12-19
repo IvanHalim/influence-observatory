@@ -1,10 +1,51 @@
 # Influence Observatory v0.6
 
+[Offline reports](reports/) · [Notebooks](notebooks/) · [Documentation](docs/) · [Project map](#project-map)
+
+Open the [workspace guide](reports/Workspace_Guide.html) in a browser for a tour. Run terminal commands from the repository root. Jupyter can start a kernel in the root or in `notebooks/`.
+
+## Read English positions with a local model · v0.6.5
+
+Open [the offline model comparison](reports/Model_Narrative_Observatory.html) and choose **Narrative → Targets and claims → rent control**. Compare the two posts that call the policy a disaster and a necessity. Both name the same issue. The model reads opposite positions, while the grammar finds the target without assigning an author direction. Inspect **Evidence basis** and the exact passage before accepting either reading.
+
+This is a **recorded replay** of 16 fictional development posts. It works without weights or a server. The [executed lesson](notebooks/Discovering_English_Issues.ipynb) separates examples from the [independent evaluation](docs/IMPROVEMENT_REPORT.md#local-model-results). The model remains opt-in. The default is still `civic`, and the rule-based `open-en` and `parliament-business` profiles remain available offline.
+
+**Experimental result.** On 202 directional judgments, the model gave 43 exact-topic directional answers and got 36 right. That is 83.7% accuracy among answers and 17.8% correct coverage overall, below the 20% goal. The grammar answered none. Review the source before relying on any proposed position.
+
+### Local model setup
+
+For **new inference only**, use the pinned [Unsloth GGUF](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9) of [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) and [llama-cpp-python](https://llama-cpp-python.readthedocs.io/en/latest/). The following setup was tested on an Apple M1 with 16 GiB and Python 3.12. Use a native arm64 interpreter. Work from the repository root. Skip setup and download if the environment and weights already exist.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/metal llama-cpp-python==0.3.16
+mkdir -p .cache/observatory
+MODEL=.cache/observatory/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+curl -fL -C - 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf' -o "$MODEL"
+echo "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597  $MODEL" | shasum -a 256 -c -
+```
+
+The file is 2,497,281,120 bytes. On interruption, repeat the curl command to resume. The application checks the digest before loading. Nothing is fetched by inference, tests, notebook execution or the viewer.
+
+### Run one analysis
+
+Use the following command with the example or substitute your English CSV or JSONL. Include `post_id`, `text`, `language`, and, for the account timeline, `account_id` and a dated `timestamp`. Use a separate private checkpoint for each study.
+
+```sh
+.venv/bin/python -m influence_observatory --input data/model_case/posts.jsonl --namespace pilot --accounts --narrative-profile open-model --gguf .cache/observatory/Qwen3-4B-Instruct-2507-Q4_K_M.gguf --model-checkpoint outputs/my-pilot.jsonl --out outputs/my-pilot.html
+```
+
+Open the generated HTML locally. Repeating the command reuses matching entries, including first failures. To read only existing predictions, replace `--gguf PATH` with `--model-replay`. Use a new checkpoint to make another attempt. Keep reports, import folders and checkpoints private when working with sensitive text. An unavailable runtime produces an explicit failure status. It never switches to grammar predictions.
+
+* **Offline demonstration** — `python tools/build_model_case.py --out outputs/replay.html` checks the bundled recording and reconstructs all readings.
+* **Fresh paired evaluation** — use the [one-command study](MODEL_PROTOCOL.md#reproduction) after obtaining the three external data files. Keep its private directory for rescoring. The [published aggregates](benchmarks/model_evaluation.json) omit individual posts.
+* **Supplied-target diagnostic** — use `session.classify(source, target)` in the notebook's optional live cell. The supplied topic is isolated from discovery and is never used to improve the displayed discovery results.
+
 ## Discover English issues outside the civic catalogue · v0.6.4
 
-Open [the offline English comparison](Open_Narrative_Observatory.html) and choose **Narrative → Compare positions → new clause 29**. Read one member's endorsement next to another member's description of the same proposal. Under **Targets and claims**, select **new clause 1**, open the Tom Collins record and compare the two extractions with the original. The [walkthrough](IMPROVEMENT_REPORT.md#walkthrough) shows how to correct the target and restore a portable review.
+Open [the offline English comparison](reports/Open_Narrative_Observatory.html) and choose **Narrative → Compare positions → new clause 29**. Read one member's endorsement next to another member's description of the same proposal. Under **Targets and claims**, select **new clause 1**, open the Tom Collins record and compare the two extractions with the original. The [walkthrough](docs/IMPROVEMENT_REPORT.md#walkthrough) shows how to correct the target and restore a portable review.
 
-For your own English CSV or JSONL, supply `post_id`, `text` and a `language` such as `en`. Add `account_id` and an offset-aware `timestamp` for dated account comparisons. Include `quoted_text`, `quoted_speaker`, post type and reply/repost references where available. Missing language is unsupported. Missing time stays outside the dated analysis. [Input and review contract](OBSERVATION_SCHEMA.md#english-discovery-and-review-compatibility)
+For your own English CSV or JSONL, supply `post_id`, `text` and a `language` such as `en`. Add `account_id` and an offset-aware `timestamp` for dated account comparisons. Include `quoted_text`, `quoted_speaker`, post type and reply/repost references where available. Missing language is unsupported. Missing time stays outside the dated analysis. [Input and review contract](docs/OBSERVATION_SCHEMA.md#english-discovery-and-review-compatibility)
 
 ```sh
 python -m influence_observatory --input my_posts.jsonl --accounts --narrative-profile open-en --methods normalized jaccard --out outputs/issues.html
@@ -18,21 +59,21 @@ Use Python 3.10+ from the project root. Report generation needs no model, hosted
 
 The [fresh social post test](OPEN_EVALUATION.md#ez-stance-social-posts) recovered 122 of 2,663 annotated topics with `open-en`. Neither profile recovered a topic together with the author's direction on any of 1,721 directional pairs. This update also keeps reviewed quotations out of author position changes and prevents workflow notes from changing account analysis IDs.
 
-[Executed lesson](Discovering_English_Issues.ipynb) · [Results and reproduction](OPEN_EVALUATION.md) · [Design, costs and limitations](IMPROVEMENT_REPORT.md)
+[Executed lesson](notebooks/Discovering_English_Issues.ipynb) · [Results and reproduction](OPEN_EVALUATION.md) · [Design, costs and limitations](docs/IMPROVEMENT_REPORT.md)
 
 ```sh
 python -m pip install ".[notebook]"
-jupyter lab Discovering_English_Issues.ipynb
+jupyter lab notebooks/Discovering_English_Issues.ipynb
 python tools/validate_narrative_notebook.py --open-en
 ```
 
 ## Existing account and Parliament examples
 
-Open [UK_Parliament_Observatory.html](UK_Parliament_Observatory.html) for a real, offline example of the **Account**, **Narrative** and **Influence** workspaces together. The tour uses 249 public posts from six Bluesky and Mastodon accounts over 1–11 December 2026. Compare the two chambers, inspect which words support an education committee’s proposed remedy, and see two feeds announce the same research briefing 6.951 seconds apart. [Case walkthrough and rebuild command](UK_PARLIAMENT_CASE_STUDY.md) · [Dataset and collection limits](data/parliament_bluesky/SOURCE.md)
+Open [UK_Parliament_Observatory.html](reports/UK_Parliament_Observatory.html) for a real, offline example of the **Account**, **Narrative** and **Influence** workspaces together. The tour uses 249 public posts from six Bluesky and Mastodon accounts over 1–11 December 2026. Compare the two chambers, inspect which words support an education committee’s proposed remedy, and see two feeds announce the same research briefing 6.951 seconds apart. [Case walkthrough and rebuild command](docs/UK_PARLIAMENT_CASE_STUDY.md) · [Dataset and collection limits](data/parliament_bluesky/SOURCE.md)
 
-The [offline workspace guide](Workspace_Guide.html) walks through the fictional demo, including account histories, post similarity filters, engagement, network evidence and portable reviews.
+The [offline workspace guide](reports/Workspace_Guide.html) walks through the fictional demo, including account histories, post similarity filters, engagement, network evidence and portable reviews.
 
-Open [Account_Observatory.html](Account_Observatory.html) to explore a fictional civic archive offline. Select account **civic / A**, set May 1–8, 2026, and compare it with **civic / B**. Each published four supporting and four opposing statements about the park closure. Their dated evidence shows one and seven changes respectively.
+Open [Account_Observatory.html](reports/Account_Observatory.html) to explore a fictional civic archive offline. Select account **civic / A**, set May 1–8, 2026, and compare it with **civic / B**. Each published four supporting and four opposing statements about the park closure. Their dated evidence shows one and seven changes respectively.
 
 Use **Explore** in the top navigation, then choose **Jaccard · word overlap** or **TF–IDF · weighted word overlap** for graded post comparisons. To hide only perfect scores, leave **Maximum similarity** at **100** and clear **Include maximum score**. Set **Minimum matching events** to **1** to see account pairs supported by a single post match. Both score bounds apply before the explorer chooses distinct events.
 
@@ -41,7 +82,7 @@ Use **Explore** in the top navigation, then choose **Jaccard · word overlap** o
 ```sh
 python -m influence_observatory --accounts --input data/account_demo/posts.jsonl --observations data/account_demo/observations.jsonl --namespace civic --source-card data/account_demo/source.json --methods normalized jaccard tfidf --min-similarity 0 --title "Civic notice archive · fictional account histories" --out outputs/accounts.html
 python -m pip install ".[notebook]"
-jupyter lab Account_Histories_Communities_and_Review.ipynb
+jupyter lab notebooks/Account_Histories_Communities_and_Review.ipynb
 ```
 
 Open the HTML directly. The adjacent JSON contains the normalized observations, source provenance and analysis inputs. Browser viewing and Python report construction work locally. Running the account notebook or computing account-view JSON from Python also requires Node.js 18 or later on PATH. `--observations` is optional. A posts-only import still supports history, summary, comparison and behavioral analysis where source evidence exists. A canonical `platform_namespace` identifies a row's platform, and the CLI namespace supplies the default. `display_name` is presentation metadata. The platform and original account ID form the key.
@@ -71,11 +112,11 @@ node influence_observatory/account_export.js outputs/accounts.json query.json > 
 
 The Python equivalent is `influence_observatory.accounts.analyze_account_view(report["accounts"], query)`. For reviewed values, set `basis` to `reviewed` and supply the compatible v0.5 session envelope under `review`. Use `--no-contradictions` to disable the experimental statement-pair workflow for a report.
 
-The [observation contract](OBSERVATION_SCHEMA.md) specifies inputs, coverage and conflict handling. The [executed account notebook](Account_Histories_Communities_and_Review.ipynb), [evaluation](ACCOUNT_EVALUATION.md) and [release validation](V06_VALIDATION_REPORT.md) contain worked examples, comparison limits and measured results.
+The [observation contract](docs/OBSERVATION_SCHEMA.md) specifies inputs, coverage and conflict handling. The [executed account notebook](notebooks/Account_Histories_Communities_and_Review.ipynb), [evaluation](docs/ACCOUNT_EVALUATION.md) and [release validation](docs/validation/V06_VALIDATION_REPORT.md) contain worked examples, comparison limits and measured results.
 
 ## Narrative review introduced in v0.5
 
-Open [Narrative_Observatory.html](Narrative_Observatory.html) for an offline review of a fictional park closure. Select **Claims and narratives** to read the recurring proposal, then **Compare framing** to see the source passages side by side. In **Review queue**, open the quotation to see Mira's support and the author's objection to the same closure. Save a correction, reload the report and use **Export review history** to take it to another browser.
+Open [Narrative_Observatory.html](reports/Narrative_Observatory.html) for an offline review of a fictional park closure. Select **Claims and narratives** to read the recurring proposal, then **Compare framing** to see the source passages side by side. In **Review queue**, open the quotation to see Mira's support and the author's objection to the same closure. Save a correction, reload the report and use **Export review history** to take it to another browser.
 
 The local Python baseline recognizes explicit English statements about park closure, bus lanes, transit fare increases, longer library hours and parking fees. Each stance belongs to a speaker and target. Each frame cites the wording that presents a problem, cause, evaluation or remedy. Out-of-scope text, unresolved quotations and uncertain positions carry a status and reason. No keys, downloads or network calls are needed for this path.
 
@@ -86,10 +127,10 @@ From an extracted source release or checkout, with Python 3.10+:
 ```sh
 python -m influence_observatory --input data/park_policy.jsonl --namespace park --source-card data/park_policy_source.json --methods normalized jaccard --title "A proposed park closure · fictional policy debate" --out outputs/park.html
 python -m pip install ".[notebook]"
-jupyter lab Narrative_Intelligence_and_Review.ipynb
+jupyter lab notebooks/Narrative_Intelligence_and_Review.ipynb
 ```
 
-Open `outputs/park.html`. Its sibling `park.json` contains the complete imported sources, predictions, run identity and queue. The directory `park_data/` holds the import, quality summary and normalized detector CSV. Browser edits live in local storage and portable review exports. The executed [notebook](Narrative_Intelligence_and_Review.ipynb) walks through the analysis and its failure cases.
+Open `outputs/park.html`. Its sibling `park.json` contains the complete imported sources, predictions, run identity and queue. The directory `park_data/` holds the import, quality summary and normalized detector CSV. Browser edits live in local storage and portable review exports. The executed [notebook](notebooks/Narrative_Intelligence_and_Review.ipynb) walks through the analysis and its failure cases.
 
 For your own CSV or JSONL, supply `--input` and a source `language` column. Optional context fields include `post_type`, `reply_to`, `repost_of`, `quote_of`, `quoted_text`, `quoted_speaker`, `parent_text`, `parent_speaker` and `source_url`. The canonical preset reads these names directly. Other presets support explicit `--mapping`. Links to retained, conflict-free records in the same namespace are available as context. Unknown timestamps stay outside chronological statistics. To limit the actual analysis scope, rebuild with `--start` and `--end`. To build only the earlier import and relationship views, use `--skip-narrative`.
 
@@ -100,14 +141,14 @@ For your own CSV or JSONL, supply `--input` and a source `language` column. Opti
 - One queue entry represents one retained post. Priority is a weighted mean of ambiguity, attribution complexity and coverage, with default weights 2, 1 and 1. Coverage gives less common target/label/role combinations more weight. The queue considers one post per wording family per round. Punctuation/case variants and up to one word substitution in 6–48-word posts with matching stance readings can share a family. Ranking families have no effect on narrative groups or evidence counts.
 - A reviewer can change weights in the report or pass a JSON object such as `{"ambiguity":2,"attribution":1,"coverage":1}` via `--review-weights FILE`. Chronological, coverage, seeded random (`--seed`) and legacy breadth orders are available. Filters select from a fixed analysis run. Each post keeps its own review history, including repeated posts.
 - Counts, analysis filters and priority components use original predictions. Reviewer decisions are displayed alongside those predictions. A portable history binds corrections to the dataset fingerprint, analysis schema and run ID. A change to source content, context, extraction revision, codebook, grouping rules or scope requires a fresh review on the new run. Keep the original report with its portable history. The legacy normalized-text review desk retains its separate session format.
-- The external target probe checked 116 independently annotated targets outside this five-proposal catalog. The baseline recovered zero. Speaker stance, narrative grouping, frame functions and queue usefulness have fictional functional checks and still lack independent in-domain validation. See the [codebook](NARRATIVE_CODEBOOK.md), [evaluation protocol and results](NARRATIVE_EVALUATION.md) and [release validation](V05_VALIDATION_REPORT.md).
+- The external target probe checked 116 independently annotated targets outside this five-proposal catalog. The baseline recovered zero. Speaker stance, narrative grouping, frame functions and queue usefulness have fictional functional checks and still lack independent in-domain validation. See the [codebook](docs/NARRATIVE_CODEBOOK.md), [evaluation protocol and results](docs/NARRATIVE_EVALUATION.md) and [release validation](docs/validation/V05_VALIDATION_REPORT.md).
 
-Earlier studies remain available in [the synthetic explorer](Influence_Observatory.html), [the Honduras review desk](Real_World_Observatory.html) and their respective notebooks.
+Earlier studies remain available in [the synthetic explorer](reports/Influence_Observatory.html), [the Honduras review desk](reports/Real_World_Observatory.html) and their respective notebooks.
 
 ## The v0.4 real-data study and review workflow
 
-Start with **`Real_World_Observatory.html`** for a ready-to-open real-data report,
-and **`Real_World_Integration_and_Review.ipynb`** for the 14-cell executable case study.
+Start with **`reports/Real_World_Observatory.html`** for a ready-to-open real-data report,
+and **`notebooks/Real_World_Integration_and_Review.ipynb`** for the 14-cell executable case study.
 Both use the bundled 2,000-row, attributed Honduras research-data extract. The
 original synthetic explorer and build-from-scratch notebook remain available.
 
@@ -125,16 +166,16 @@ original synthetic explorer and build-from-scratch notebook remain available.
 
 **The historical Honduras report contains source and similarity evidence.**
 A review ranking is not a suspicion score. The case study is a biased convenience
-extract, not a validated detection benchmark. See [REAL_WORLD_DATA.md](REAL_WORLD_DATA.md)
+extract, not a validated detection benchmark. See [REAL_WORLD_DATA.md](docs/REAL_WORLD_DATA.md)
 for source attribution, schema, observed conflicts, selection bias and reproducibility.
-The historical checks and environment limits for v0.4 are in [V04_VALIDATION_REPORT.md](V04_VALIDATION_REPORT.md);
+The historical checks and environment limits for v0.4 are in [V04_VALIDATION_REPORT.md](docs/validation/V04_VALIDATION_REPORT.md);
 earlier validation records remain historical v0.3 evidence.
 
 ### Run the real-data case study
 
 ```bash
 python -m pip install -e ".[notebook]"
-jupyter lab Real_World_Integration_and_Review.ipynb
+jupyter lab notebooks/Real_World_Integration_and_Review.ipynb
 ```
 
 Or build a report with Python 3.10+:
@@ -353,7 +394,7 @@ explicitly in a new tab. The importer and script embedding treat supplied text a
 
 ```bash
 python -m pip install '.[notebook]'
-jupyter lab Build_Influence_Observatory_Step_by_Step.ipynb
+jupyter lab notebooks/Build_Influence_Observatory_Step_by_Step.ipynb
 ```
 
 Choose Restart Kernel and Run All. The notebook implements normalization, sparse
@@ -384,7 +425,7 @@ tool only. `tools/build_notebook.py` rebuilds cells from source definitions to p
 implementation drift; revalidate afterward because it resets saved outputs.
 
 Release validation details and environment limitations are recorded in
-`VALIDATION_REPORT.md` and `benchmarks/`, including the distinction between Jupyter
+`docs/validation/VALIDATION_REPORT.md` and `benchmarks/`, including the distinction between Jupyter
 kernel-protocol execution and external socket transport.
 
 To build a source ZIP, run `python tools/package_release.py`. Its explicit
@@ -393,7 +434,7 @@ added there deliberately. Unlisted files, including caches, local model weights 
 virtual environments, are excluded regardless of Git tracking or ignore settings.
 Missing required files or symlinked source paths stop packaging. Manifest hashes
 cover the LF-normalized UTF-8 bytes inside the archive. The command also works from
-an extracted source ZIP without Git metadata. See `FIX_NOTES.md` for the two major
+an extracted source ZIP without Git metadata. See `docs/validation/FIX_NOTES.md` for the two major
 audit fixes and their validation results.
 
 ## Synthetic evaluation, not demonstrated real-world accuracy
@@ -424,6 +465,21 @@ schedules and shared news. No p-value, intent probability or causal inference is
 
 | Path | Purpose |
 | --- | --- |
+| [`reports/`](reports/) | Seven self-contained HTML examples and the workspace guide |
+| [`notebooks/`](notebooks/) | Five executable lessons, starting with [the step-by-step build](notebooks/Build_Influence_Observatory_Step_by_Step.ipynb) |
+| [`docs/`](docs/) | Data guides, schemas, evaluation reports and [release instructions](docs/UPDATE_INSTRUCTIONS.md) |
+| [`docs/validation/`](docs/validation/) | Historical validation reports and audit notes |
+| [`data/`](data/) | Input examples, annotations, source records and recorded model responses |
+| [`benchmarks/`](benchmarks/) | Saved measurements and validation results |
+| [`tools/`](tools/), [`tests/`](tests/) | Build, evaluation and packaging scripts, plus regression tests |
+| `outputs/`, `notebook_output/`, `dist/` | Local analysis results, notebook output and release ZIPs, all ignored by Git |
+
+The four `*_PROTOCOL.md` files and [English evaluation](OPEN_EVALUATION.md) stay at the root to preserve the paths and links in the frozen studies.
+
+### Python package and browser interface
+
+| Path | Purpose |
+| --- | --- |
 | `influence_observatory/narrative.py`, `priority.py` | Source-grounded predictions, grouping, run identity and post ranking |
 | `influence_observatory/narrative_desk.html`, `narrative_desk.js` | Narrative overview, comparison, reviewer decisions and restoration |
 | `influence_observatory/core.py` | Preserved original importer and link-sharing APIs |
@@ -432,14 +488,13 @@ schedules and shared news. No p-value, intent probability or causal inference is
 | `influence_observatory/experiments.py` | Synthetic evaluation and block randomization |
 | `influence_observatory/report.py` | Export bounds, provenance and safe JSON embedding |
 | `influence_observatory/explorer.html`, `relationships.js` | Offline interface and browser scorer |
-| `data/` | Both fictional datasets and their separate labels |
-| `tools/`, `tests/`, `benchmarks/` | Reproduction scripts, checks and measured results |
-| `DATA_CARD.md`, `ROADMAP.md`, `CHANGELOG.md` | Dataset assumptions and release scope |
-| `IMPLEMENTATION_STATUS.md` | Recovery state, decisions and remaining work |
+| `influence_observatory/local_model.py`, `model_worker.py`, `model_grounding.py` | Optional local inference and evidence checks |
+
+[Data card](docs/DATA_CARD.md) · [Roadmap](docs/ROADMAP.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md) · [Changelog](CHANGELOG.md)
 
 Advanced narrative extraction, stance detection, worldview mapping, Bayesian coordination
 inference, advanced causal inference and cross-platform collection are **not implemented
-in v0.3**. See `ROADMAP.md` for bounded next steps.
+in v0.3**. See `docs/ROADMAP.md` for bounded next steps.
 
 Methodological references: [QUT Coordination Network Toolkit](https://github.com/QUT-Digital-Observatory/coordination-network-toolkit),
 [CooRTweet](https://github.com/nicolarighetti/CooRTweet),

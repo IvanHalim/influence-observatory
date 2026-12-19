@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from tools import evaluate_ez_stance as ez
+from tools.package_release import HISTORICAL
 
 
 def example(text, target="bus lane", label="FAVOR"):
@@ -18,8 +19,15 @@ class TestSocialDiagnostic(unittest.TestCase):
         self.assertEqual(result["external_sha256"], {
             "archive": ez.ARCHIVE_SHA256, ez.MEMBER: ez.MEMBER_SHA256,
             "ibm": ez.base.UPSTREAM_SHA256, "vast": ez.base.VAST_SHA256})
-        for name, digest in {**ez.PROTOCOL, **result["source_sha256"]}.items():
+        # The old hashes attest the previous checkout. Do not substitute new
+        # grammar files for the code that produced the original scores.
+        for name, digest in {**ez.PROTOCOL, **HISTORICAL}.items():
             self.assertEqual(ez.base.file_hash(ez.ROOT / name), digest)
+        revised = {"influence_observatory/" + name + ".py" for name in
+                   ("narrative", "open_analysis", "open_english")}
+        for name, digest in result["source_sha256"].items():
+            if name not in revised:
+                self.assertEqual(ez.base.file_hash(ez.ROOT / name), digest)
         self.assertEqual(result["records"], 2663)
         self.assertEqual(result["records"], result["eligible"] + sum(result["excluded"].values()))
         self.assertEqual(result["eligible"], sum(result["labels"].values()))

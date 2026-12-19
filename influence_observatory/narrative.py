@@ -472,7 +472,7 @@ def _groups(rows, targets=TARGETS, group_label=None):
     return sorted(groups, key=lambda g: (-g["post_count"], g["id"]))
 
 
-def analyze_narratives(records, dataset_fingerprint, *, config=None, cache=None, profile="civic"):
+def analyze_narratives(records, dataset_fingerprint, *, config=None, cache=None, profile="civic", model_session=None):
     """Analyze all selected import records. An optional mapping caches validated per-post output.
 
     Cache keys bind the entire source record and context to the dataset, target catalog,
@@ -482,6 +482,11 @@ def analyze_narratives(records, dataset_fingerprint, *, config=None, cache=None,
     if not isinstance(dataset_fingerprint, str) or not dataset_fingerprint:
         raise ValueError("A nonempty dataset fingerprint is required")
     defaults = DEFAULT_CONFIG
+    if model_session is not None and profile != "open-model":
+        raise ValueError("Model inference requires the open-model profile")
+    if profile == "open-model":
+        from .local_model import ModelSession, run
+        defaults = {**DEFAULT_CONFIG, "max_field_chars": 4000}
     if profile == "open-en":
         from . import open_analysis
         defaults = {**DEFAULT_CONFIG, **open_analysis.LIMITS}
@@ -497,6 +502,10 @@ def analyze_narratives(records, dataset_fingerprint, *, config=None, cache=None,
         raise ValueError("start must not be after end")
     settings["start"] = first.isoformat() if first else None
     settings["end"] = last.isoformat() if last else None
+    if profile == "open-model":
+        if settings["max_field_chars"] > 4000:
+            raise ValueError("open-model accepts at most 4000 characters per field")
+        return run(records, dataset_fingerprint, settings, model_session or ModelSession(None), cache)
     if profile == "open-en":
         return open_analysis.run(records, dataset_fingerprint, settings, cache)
     backend, version, targets = BACKEND, CODEBOOK_VERSION, TARGETS

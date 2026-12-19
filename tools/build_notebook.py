@@ -78,9 +78,14 @@ import json
 import math
 import random
 import re
+import sys
 import unicodedata
 
-OUTPUT = Path('notebook_output')
+project = Path.cwd()
+if project.name == 'notebooks' and (project.parent / 'influence_observatory').is_dir():
+    project = project.parent
+    sys.path.insert(0, str(project))
+OUTPUT = project / 'notebook_output'
 OUTPUT.mkdir(exist_ok=True)
 print('Ready. Results will be written to', OUTPUT.resolve())
 """)
@@ -568,7 +573,7 @@ python -m influence_observatory --csv posts.csv --out outputs/my_report.html
 ```
 """)
 code("""
-if (Path.cwd() / 'influence_observatory' / 'core.py').exists():
+if (project / 'influence_observatory' / 'core.py').exists():
     from influence_observatory.core import shared_evidence as package_evidence
     from influence_observatory.report import build_payload, save_report
     assert package_evidence(posts, 60) == shared_evidence(posts, 60)
@@ -882,7 +887,7 @@ encoded=json.dumps(content_payload,ensure_ascii=True).replace('<','\\\\u003c').r
 content_app=OUTPUT/'Notebook_Explorer_v03.html'
 content_app.write_text(FULL_EXPLORER_TEMPLATE.replace('__OBSERVATORY_PAYLOAD__',encoded),encoding='utf-8')
 assert '__OBSERVATORY_PAYLOAD__' not in content_app.read_text()
-if (Path.cwd()/'influence_observatory'/'content.py').exists():
+if (project/'influence_observatory'/'content.py').exists():
     from influence_observatory.content import content_evidence as package_content_evidence
     from influence_observatory.content import relationship_pairs as package_relationship_pairs
     assert package_content_evidence(content_posts,'jaccard',0)==content_evidence(content_posts,'jaccard',0)
@@ -947,6 +952,6 @@ for index, cell in enumerate(cells):
 notebook = {"cells": cells, "metadata": {
     "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
     "language_info": {"name": "python", "version": "3.10"}}, "nbformat": 4, "nbformat_minor": 5}
-destination = ROOT / "Build_Influence_Observatory_Step_by_Step.ipynb"
+destination = ROOT / "notebooks/Build_Influence_Observatory_Step_by_Step.ipynb"
 destination.write_text(json.dumps(notebook, indent=1, ensure_ascii=False)+"\n", encoding="utf-8")
 print(f"Wrote {destination.name}: {sum(c['cell_type']=='code' for c in cells)} code cells and {sum(c['cell_type']=='markdown' for c in cells)} explanation cells")

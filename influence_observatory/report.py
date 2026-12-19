@@ -92,7 +92,7 @@ def render_html(payload):
 
 
 def build_import_payload(result, title=None, *, include_narrative=True, narrative_config=None, narrative_profile="civic",
-                         narrative_cache=None, review_weights=None, review_seed=17, include_accounts=False,
+                         narrative_cache=None, model_session=None, review_weights=None, review_seed=17, include_accounts=False,
                          observations=None, experimental=True, **kwargs):
     """Incomplete datasets still get a review desk without fabricated timestamps."""
     from .review import attach_import
@@ -116,14 +116,15 @@ def build_import_payload(result, title=None, *, include_narrative=True, narrativ
         settings = {k: import_scope[k] for k in ("max_records", "start", "end")}
         settings.update(narrative_config or {})
         run = analyze_narratives(records, result.manifest["dataset_fingerprint"],
-                                 config=settings, cache=narrative_cache, profile=narrative_profile)
+                                 config=settings, cache=narrative_cache, profile=narrative_profile, model_session=model_session)
         run["queue"] = build_queue(run, weights=review_weights, seed=review_seed)
         payload["narrative"] = run
-        if narrative_profile == "open-en":
+        if narrative_profile in {"open-en", "open-model"}:
             from .narrative import DEFAULT_CONFIG
             shared = {k: v for k, v in settings.items() if k in DEFAULT_CONFIG}
             payload["narrative_baseline"] = analyze_narratives(
-                records, result.manifest["dataset_fingerprint"], config=shared, profile="civic")
+                records, result.manifest["dataset_fingerprint"], config=shared,
+                profile="open-en" if narrative_profile == "open-model" else "civic")
     if include_accounts:
         from .accounts import account_bundle
         payload["accounts"] = account_bundle(result, payload.get("narrative"), observations, experimental=experimental)

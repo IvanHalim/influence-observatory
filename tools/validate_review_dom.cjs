@@ -18,7 +18,7 @@ function load(file,payload=null){
  return {dom,w,d,errors,downloads,set,click,text};
 }
 async function main(){
- const file=process.argv[2]||path.join(root,'Real_World_Observatory.html');
+ const file=process.argv[2]||path.join(root,'reports/Real_World_Observatory.html');
  const t=load(file),{w,d}=t;
  assert.equal(t.errors.length,0,t.errors.join('\n'));
  assert.equal(d.getElementById('reviewDesk').hidden,false);

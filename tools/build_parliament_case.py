@@ -93,7 +93,7 @@ def build():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "UK_Parliament_Observatory.html")
+    parser.add_argument("--out", type=Path, default=ROOT / "reports/UK_Parliament_Observatory.html")
     parser.add_argument("--json", type=Path, help="Also save the complete analysis as JSON")
     args = parser.parse_args()
     payload = build()

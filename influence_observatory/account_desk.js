@@ -361,7 +361,7 @@ function startAccountDesk(report) {
       objects:'Specific shared objects',texts:'Repeated material'};
     for (const [field,title] of Object.entries(kinds)) {
       if (bundle.narrative?.schema_version==='narrative/2' && field==='frames' && !profile.frames.length) {
-        dest.append(description('The English discovery grammar does not extract frames.'));
+        dest.append(description('This English discovery profile does not extract frames.'));
         continue;
       }
       const rows=profile[field];
@@ -381,7 +381,8 @@ function startAccountDesk(report) {
       const valid=typeof src==='string' && Number.isInteger(e?.start) && Number.isInteger(e?.end) &&
         e.start>=0 && e.end>e.start && e.end<=[...src].length && [...src].slice(e.start,e.end).join('')===e.text;
       if (!valid) throw Error('A sequence passage does not match source '+s.post_id);
-      return [s.timestamp,s.target,human(s.label),s.speaker || 'author',e.text,postLink(r)];
+      const position=human(s.label)+(s.basis?' · '+human(s.basis):'');
+      return [s.timestamp,s.target,position,s.speaker || 'author',e.text,postLink(r)];
     });
     wrap.append(table(['Published (UTC)','Target','Position','Speaker','Source passage','Post'],rows,'No dated, attributable positions in this selection.'));
     return wrap;

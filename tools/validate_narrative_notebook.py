@@ -9,7 +9,7 @@ from nbclient import NotebookClient
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT / "Narrative_Intelligence_and_Review.ipynb"
+NOTEBOOK = ROOT / "notebooks/Narrative_Intelligence_and_Review.ipynb"
 
 
 def main():
@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--write-outputs", action="store_true")
     parser.add_argument("--open-en", action="store_true", help="Run the English discovery lesson")
     args = parser.parse_args()
-    path = ROOT / "Discovering_English_Issues.ipynb" if args.open_en else NOTEBOOK
+    path = ROOT / "notebooks/Discovering_English_Issues.ipynb" if args.open_en else NOTEBOOK
     nb = nbformat.read(path, as_version=4)
     nbformat.validate(nb)
     for cell in nb.cells:
@@ -25,7 +25,7 @@ def main():
             cell.outputs = []
             cell.execution_count = None
     client = NotebookClient(nb, timeout=180, kernel_name="python3", record_timing=False,
-                            resources={"metadata": {"path": str(ROOT)}})
+                            resources={"metadata": {"path": str(path.parent)}})
     client.execute()
     nbformat.validate(nb)
     code = [c for c in nb.cells if c.cell_type == "code"]
@@ -38,7 +38,7 @@ def main():
               "kernel_python": nb.metadata["language_info"]["version"],
               "runner_python": sys.version.split()[0], "nbclient": version("nbclient"),
               "nbformat": version("nbformat"), "outputs_saved": args.write_outputs}
-    filename = "open_notebook_validation.json" if args.open_en else "narrative_notebook_validation.json"
+    filename = "model_notebook_validation.json" if args.open_en else "narrative_notebook_validation.json"
     (ROOT / "benchmarks" / filename).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(report)
 

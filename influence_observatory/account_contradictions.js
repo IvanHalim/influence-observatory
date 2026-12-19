@@ -23,7 +23,7 @@ const AccountContradictions = (() => {
       uncertain:ambiguous||s.label==='unclear'||s.label==='no_explicit_author_stance'||/[?🙄]|\b(?:yeah right|oh great)\b/.test(passage),
       extra_context:normalize(r.text)!==passage || Object.keys(context).length>0};
   }
-  function assess(left,right) {
+  function assess(left,right,openModel) {
     const verdict=(relation,reason)=>({relation,reason});
     if([left,right].some(x=>x.speaker_role!=='author' || x.post_type==='repost' || x.evidence.field!=='text' || x.label==='no_explicit_author_stance'))
       return verdict('insufficient_context','At least one passage is reported or shared, or lacks an explicit author position.');
@@ -37,6 +37,8 @@ const AccountContradictions = (() => {
       return verdict('insufficient_context','Attribution, stance, or a contextual qualifier is unresolved.');
     if(!left.referent || !right.referent || left.referent!==right.referent)
       return verdict('insufficient_context','A shared target is present, but the full proposition arguments are not equivalent under this grammar.');
+    if(openModel && (left.extra_context || right.extra_context))
+      return verdict('insufficient_context','Check the passages and source context before matching a model-discovered target across posts.');
     if(left.label===right.label)
       return verdict('compatible','The same explicit proposition argument carries the same directional position.');
     if(left.extra_context || right.extra_context)
@@ -109,7 +111,7 @@ const AccountContradictions = (() => {
         for(let t=eligible.length-1;t>=0;t--) if(eligible[t][1].length<=i) eligible.splice(t,1);
         for(const [,rows] of eligible) {
           if(out.pairs.length>=cfg.max_pairs) break outer;
-          const left=rows[i-offset],right=rows[i], assessment=assess(left,right);
+          const left=rows[i-offset],right=rows[i], assessment=assess(left,right,bundle.narrative?.backend?.name==='open-model');
           const evidenceKey=s=>[s.source_hash,s.post_id,s.timestamp,s.timestamp_precision,s.annotation_id,s.target,s.label,s.speaker,s.speaker_role,s.evidence,s.context];
           const id='pair/'+H.fingerprint([version,revision,bundle.source_run_id,accountKey,evidenceKey(left),evidenceKey(right),assessment.relation]);
           out.pairs.push({id,target:left.target,left,right,...assessment});

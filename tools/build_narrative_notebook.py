@@ -42,8 +42,10 @@ import json
 import sys
 
 root = Path.cwd()
+if root.name == "notebooks":
+    root = root.parent
 if not (root / "data/park_policy.jsonl").is_file():
-    raise RuntimeError("Start the kernel in the extracted repository root.")
+    raise RuntimeError("Start the kernel in the repository root or its notebooks folder.")
 sys.path.insert(0, str(root))
 from influence_observatory.ingest import import_dataset, save_import
 from influence_observatory.narrative import analyze_narratives
@@ -197,7 +199,7 @@ md("""
 
 The IBM Claim Stance dataset includes corrected Wikipedia claims on topic-held-out motions. The release uses every test row for endangered species protection and wind power. Its target spans are independently annotated. Measure the fraction of usable gold mentions recovered by a predicted target string, ignoring case and repeated whitespace. A canonical label can still miss a semantically close surface form. The gold motion and target never enter the input. Pro/Con labels relate a claim to a debate motion and cannot substitute for the six speaker-specific stance labels in this codebook.
 
-The sample has no compatible gold for frame functions, source speaker attributions, recurring narratives or review usefulness. The separate blind packet and codebook support future two-reader evaluation with disagreements preserved. Split future data by event, thread, author and time, keeping near-duplicates together to avoid flattering results from repeated material. [External data and license](data/target_probe/SOURCE.md)
+The sample has no compatible gold for frame functions, source speaker attributions, recurring narratives or review usefulness. The separate blind packet and codebook support future two-reader evaluation with disagreements preserved. Split future data by event, thread, author and time, keeping near-duplicates together to avoid flattering results from repeated material. [External data and license](../data/target_probe/SOURCE.md)
 """)
 code("""
 external = target_probe()
@@ -210,7 +212,7 @@ for topic, counts in external["by_topic"].items():
 md("""
 ## 10. Inspect a real import without gold labels
 
-The preserved Honduras prefixes contain 2,000 rows and multiple languages. Their upstream account groupings do not label particular positions, frames or coordination. Inspect the import counts, conflicts and analysis statuses. Unknown language remains unknown. The selection covers only prefixes of two source files. Even the first observed timestamp can move if the dataset changes. [Attribution and sampling](REAL_WORLD_DATA.md)
+The preserved Honduras prefixes contain 2,000 rows and multiple languages. Their upstream account groupings do not label particular positions, frames or coordination. Inspect the import counts, conflicts and analysis statuses. Unknown language remains unknown. The selection covers only prefixes of two source files. Even the first observed timestamp can move if the dataset changes. [Attribution and sampling](../docs/REAL_WORLD_DATA.md)
 """)
 code("""
 case = real_case()
@@ -256,13 +258,13 @@ assert saved_review["run_id"] == loaded["narrative"]["run_id"]
 print("Offline report, source import, full predictions and demonstration review:", sorted(p.name for p in out.iterdir()))
 """)
 md("""
-The experiment recovers intended positions in tightly constrained fictional language. The external target probe tests its ability to carry that vocabulary beyond the demonstration. When the report has no target, examine the raw source and codebook, preserve uncertainty, and evaluate a revised extractor on a fresh held-out sample. [Evaluation protocol and limitations](NARRATIVE_EVALUATION.md) · [Annotation guide](NARRATIVE_CODEBOOK.md)
+The experiment recovers intended positions in tightly constrained fictional language. The external target probe tests its ability to carry that vocabulary beyond the demonstration. When the report has no target, examine the raw source and codebook, preserve uncertainty, and evaluate a revised extractor on a fresh held-out sample. [Evaluation protocol and limitations](../docs/NARRATIVE_EVALUATION.md) · [Annotation guide](../docs/NARRATIVE_CODEBOOK.md)
 """)
 
 notebook = {"nbformat": 4, "nbformat_minor": 5, "cells": cells,
             "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                          "language_info": {"name": "python"}}}
 if __name__ == "__main__":
-    path = ROOT / "Narrative_Intelligence_and_Review.ipynb"
+    path = ROOT / "notebooks/Narrative_Intelligence_and_Review.ipynb"
     path.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(path.name)

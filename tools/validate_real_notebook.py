@@ -17,8 +17,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write-outputs',action='store_true')
     args=parser.parse_args()
-    os.chdir(ROOT)
-    path=ROOT/'Real_World_Integration_and_Review.ipynb'
+    path=ROOT/'notebooks/Real_World_Integration_and_Review.ipynb'
+    os.chdir(path.parent)
     nb=nbformat.read(path,as_version=4)
     manager=InProcessKernelManager();manager.start_kernel()
     client=manager.client();client.start_channels();count=0
