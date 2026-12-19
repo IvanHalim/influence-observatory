@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "engine": "Chromium 158.0.8127.110 via Playwright",
+  "run_id": "run-2b4c3bf2496b6d1482e3a3400ffd11b584931601b833d91cef58b9529b9e9129",
+  "checks": [
+    "Recorded model and grammar on one post, provenance, evidence basis and exact wording at desktop and mobile widths.",
+    "Keyboard correction, export with both original passes, restoration, stale run refusal and reviewed account timeline.",
+    "Test copies distinguish abstentions and runtime errors, keep hostile metadata inert and reject a corrupt model span."
+  ],
+  "automatic_http_requests": [],
+  "javascript_errors": []
+}

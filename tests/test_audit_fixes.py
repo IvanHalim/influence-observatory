@@ -5,10 +5,13 @@ from datetime import timedelta
 import hashlib
 import json
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import unquote, urlsplit
 import zipfile
 
 from influence_observatory.core import (
@@ -119,6 +122,26 @@ class ComparisonBudgetTests(unittest.TestCase):
 
 
 class ReleasePackagingTests(unittest.TestCase):
+    def test_local_guide_and_notebook_links_resolve_in_release(self):
+        members = set(RELEASE_FILES) | {"MANIFEST.json"}
+        directories = {parent.as_posix() for name in members for parent in Path(name).parents}
+        for name in RELEASE_FILES:
+            path = ROOT / name
+            if name.endswith(".ipynb"):
+                cells = json.loads(path.read_bytes())["cells"]
+                text = "\n".join("".join(c["source"]) for c in cells if c["cell_type"] == "markdown")
+            elif name.endswith(".md") or name == "reports/Workspace_Guide.html":
+                text = path.read_text(encoding="utf-8")
+            else:
+                continue
+            for link in re.findall(r'(?:\]\(|href=")([^\s)"]+)', text):
+                url = urlsplit(link)
+                if url.scheme or url.netloc or not url.path:
+                    continue
+                target = posixpath.join(posixpath.dirname(name), unquote(url.path))
+                with self.subTest(source=name, link=link):
+                    self.assertIn(posixpath.normpath(target), members | directories)
+
     def make_project(self, root):
         for name in RELEASE_FILES:
             path = root / name

@@ -1,0 +1,551 @@
+{
+  "sample": {
+    "external_sha256": {
+      "archive": "4683d124c8c8dde1b1282c3f534efa6c0b92e22335a8821249ef1d63cb26455b",
+      "subtaskA/noun_phrase/raw_val_all_onecol.csv": "914c4427313fc6b09fea259c356bf00841e241287a597d922a070ba498cafc31",
+      "subtaskA/noun_phrase/raw_test_all_onecol.csv": "c7a3ab039ec9084c4233deb3e7085b4f59c230e7f4c8d7b36b5b6ea5e2034e86",
+      "ibm": "15d385d505b763eaea7461fcdaa0d00ac687d298701fc17bb8a7513bde8a0aed",
+      "vast": "32931d3390c5bf71fcfbb98e517ae38a11388d4258afbb5b0d612a6211335cec"
+    },
+    "overlap_reference_rows": 7450,
+    "records": 2354,
+    "excluded": {
+      "exposed_family": 1,
+      "non_directional": 830,
+      "exposed_target_family": 9,
+      "sample_overlap": 4,
+      "outside_sample": 1308
+    },
+    "eligible": 202,
+    "labels": {
+      "support": 115,
+      "opposition": 87
+    },
+    "texts": 135,
+    "keywords": 62,
+    "texts_by_domain": {
+      "education_and_culture": 13,
+      "sports": 24,
+      "world_event": 13,
+      "consumption_and_entertainment": 24,
+      "rights": 15,
+      "environmental_protection": 14,
+      "covid19": 20,
+      "politic": 12
+    },
+    "sample_sha256": "e4f051c5bd05874bf456621dba844b841c2a7d84ef63dbb353b50aceee320a0d",
+    "discovery_input_sha256": "325a4de6b0ce10d528121850c1c608b0833e47b437a03048f7580620ed8b1ae1"
+  },
+  "protocol_sha256": {
+    "MODEL_PROTOCOL.md": "7ae1ba40525d808ef268e285ca207541f6c9cbde55545756586e29ecfb4b41da"
+  },
+  "source_sha256": {
+    "tools/evaluate_model.py": "127d5491142083a5e223c8b949903c8745b6d91d680a5827604f1658fe7945c2",
+    "tools/evaluate_open.py": "1ddebb7a3ead65b83cbef1a1d11199b1bb296104706aee7063f012688b0c0a2b",
+    "tools/evaluate_ez_stance.py": "32c78b8184b60fc96ead53e4cf9a4c7cff97f67cab3833b2d417a24d8e795718",
+    "data/park_policy.jsonl": "1f64b2649ac50954e00dcfc8b8f9c9e737bca111b033830b61cea7059ad06ddc",
+    "data/open_case/posts.jsonl": "33d9395572f3d19f3c70dd3ce4ec851fa3c3a452f7591a56beaefe44644f1134",
+    "data/open_case/context.jsonl": "5ba46c47fa6e17d1d28d9742509623c98dbca538b5ece2a13566a8a85fe00368",
+    "data/open_review/blind.jsonl": "600dc4cdca47ed01b2183689f535966ffcf3dcfc84182cb214c593ba37240be5",
+    "data/account_demo/posts.jsonl": "44dd5ef4b12d7a52e18baf7fb1d8399c5fd40f67625cd88763ace9253077e3d2",
+    "data/parliament_bluesky/posts.jsonl": "509d07c6f94202e2abc95262fb9a3cf5ed6d470910be6c97b881ae4049aa0922",
+    "data/open_review/challenges.json": "686c71b0d26cc04c34b9e46f250dacb0f4f955d51e1efeaf25ec5c1e2b907830",
+    "data/model_case/posts.jsonl": "20a3aded5ca85cc015fdd7281425084b60095a832b84c1a31878862ea1db7cbe",
+    "data/model_case/diagnostic.json": "8cf4b27f84b01148d98342fa8bc4b589c0937099b669732c60de758b47cfaebc",
+    "influence_observatory/narrative.py": "46b9f39cee880b4b112642f02679178d5295156b40967e37dc6996b90a880d07",
+    "influence_observatory/open_analysis.py": "44b2f3b97931c00e89e6e24ce2cf04bd3de807f9d3d4df6c5faf3f754be25d9e",
+    "influence_observatory/open_english.py": "ac30147d48a8dd4cc87140ae888c74d30fabe550f1a929e905209e169e78eb77",
+    "influence_observatory/model_grounding.py": "ba374a6402aad841388559dce97c059a76a12c82d5f516892d2cbcfbc100df4e",
+    "influence_observatory/local_model.py": "efc32ad866940150d13dcdf658bf778863206b6ec0bf8160c69881f0f335d75c",
+    "influence_observatory/model_worker.py": "e8dd30ed9689ab1da513adffdedd4c876532ad75cc288917900ed04826690b9a",
+    "influence_observatory/ingest.py": "4e273550c0e9b996f25eda4979f32c76e8681ec6858a62ec44f1b8da7270610b"
+  },
+  "model": {
+    "name": "open-model",
+    "revision": "0.6.5-r1",
+    "kind": "local instruction model",
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "digest": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+    "runtime": "llama-cpp-python 0.3.16",
+    "prompt_revision": "stance-en/2",
+    "schema_revision": "readings/1",
+    "prompt_sha256": "8c0144a09199ff6bafd2bb60cebe7d7d341f3620286c4028d06ce91fba4b434a",
+    "decoding": {
+      "temperature": 0,
+      "seed": 319,
+      "repeat_penalty": 1.0,
+      "n_ctx": 4096,
+      "discovery_tokens": 320,
+      "supplied_tokens": 24,
+      "n_threads": 4,
+      "n_gpu_layers": -1
+    },
+    "limits": {
+      "max_context_chars": 2000,
+      "max_field_chars": 4000,
+      "call_seconds": 45,
+      "max_occurrences": 8,
+      "retries": 0
+    },
+    "score_semantics": "Uncalibrated proposed reading. Verify the source and speaker."
+  },
+  "budget": {
+    "max_calls": 500,
+    "wall_seconds": 2400
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit"
+  },
+  "predictions_sha256": "f0da104409573f6caf79b4ba6b845ecf9f9fb44e990cfe00b5d3bd24dafd59c7",
+  "measurements": {
+    "open-en": {
+      "backend": {
+        "name": "open-en",
+        "revision": "0.6.5-r1",
+        "kind": "local deterministic English clause grammar",
+        "score_semantics": "categorical rule match, no probability of correctness"
+      },
+      "schema_version": "narrative/2",
+      "config": {
+        "max_records": 10000,
+        "max_field_chars": 20000,
+        "start": null,
+        "end": null,
+        "max_context_chars": 20000,
+        "timeout_ms": 30000
+      },
+      "run_id": "run-8c52d24e0fd546f121defe9ba7e5722f9a3b8e4d04163e089261c4bac352863a",
+      "seconds": 0.023342
+    },
+    "open-model": {
+      "backend": {
+        "name": "open-model",
+        "revision": "0.6.5-r1",
+        "kind": "local instruction model",
+        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+        "digest": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+        "runtime": "llama-cpp-python 0.3.16",
+        "prompt_revision": "stance-en/2",
+        "schema_revision": "readings/1",
+        "prompt_sha256": "8c0144a09199ff6bafd2bb60cebe7d7d341f3620286c4028d06ce91fba4b434a",
+        "decoding": {
+          "temperature": 0,
+          "seed": 319,
+          "repeat_penalty": 1.0,
+          "n_ctx": 4096,
+          "discovery_tokens": 320,
+          "supplied_tokens": 24,
+          "n_threads": 4,
+          "n_gpu_layers": -1
+        },
+        "limits": {
+          "max_context_chars": 2000,
+          "max_field_chars": 4000,
+          "call_seconds": 45,
+          "max_occurrences": 8,
+          "retries": 0
+        },
+        "score_semantics": "Uncalibrated proposed reading. Verify the source and speaker."
+      },
+      "schema_version": "narrative/2",
+      "config": {
+        "max_records": 10000,
+        "max_field_chars": 4000,
+        "start": null,
+        "end": null
+      },
+      "run_id": "run-26ef2450a6fac384f7d67402e15784efcd89d3e80c8d2a37902dc02e24438b0a",
+      "seconds": 442.537648
+    },
+    "supplied": {
+      "seconds": 217.553789
+    }
+  },
+  "model_usage": {
+    "mode": "fresh",
+    "calls": 337,
+    "prior_calls": 0,
+    "hits": 0,
+    "seconds": 658.504775,
+    "prior_seconds": 0,
+    "prompt_tokens": 164601,
+    "output_tokens": 5875,
+    "max_calls": 500,
+    "wall_seconds": 2400,
+    "errors": {
+      "invalid_evidence": 55,
+      "wrong_speaker": 43,
+      "malformed_output": 1
+    }
+  },
+  "results": {
+    "open-en": {
+      "status": {
+        "partial": 52,
+        "abstained": 78,
+        "analyzed": 5
+      },
+      "mode": {},
+      "errors": {},
+      "fields": {
+        "evidence": 137,
+        "target_evidence": 137
+      },
+      "emitting_texts": 58,
+      "text_coverage": 0.42962962962962964,
+      "emitted_targets": 67,
+      "unjudged_targets": 50,
+      "exact_topics": 13,
+      "topic_recall": 0.06435643564356436,
+      "mean_best_token_f1": 0.10850764940747468,
+      "joint": {
+        "n": 202,
+        "answered": 0,
+        "correct": 0,
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "confusion": {
+          "support": {
+            "[abstain]": 115
+          },
+          "opposition": {
+            "[abstain]": 87
+          }
+        },
+        "classes": {
+          "opposition": {
+            "n": 87,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "support": {
+            "n": 115,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.0,
+        "correct_coverage": 0.0
+      },
+      "outcomes": {
+        "target_missed": 170,
+        "stance_abstention": 13,
+        "partial_token_overlap": 19
+      },
+      "article_diagnostic": {
+        "topics": 14,
+        "recall": 0.06930693069306931,
+        "joint": {
+          "n": 202,
+          "answered": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "conditional_accuracy": null,
+          "confusion": {
+            "support": {
+              "[abstain]": 115
+            },
+            "opposition": {
+              "[abstain]": 87
+            }
+          },
+          "classes": {
+            "opposition": {
+              "n": 87,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "support": {
+              "n": 115,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0,
+          "correct_coverage": 0.0
+        }
+      }
+    },
+    "open-model": {
+      "status": {
+        "analyzed": 68,
+        "invalid_output": 57,
+        "abstained": 10
+      },
+      "mode": {
+        "fresh": 135
+      },
+      "errors": {
+        "invalid_evidence": 39,
+        "wrong_speaker": 17,
+        "malformed_output": 1
+      },
+      "fields": {
+        "evidence": 258,
+        "target_evidence": 258
+      },
+      "emitting_texts": 70,
+      "text_coverage": 0.5185185185185185,
+      "emitted_targets": 131,
+      "unjudged_targets": 80,
+      "exact_topics": 45,
+      "topic_recall": 0.22277227722772278,
+      "mean_best_token_f1": 0.29647662568454636,
+      "joint": {
+        "n": 202,
+        "answered": 43,
+        "correct": 36,
+        "coverage": 0.21287128712871287,
+        "conditional_accuracy": 0.8372093023255814,
+        "confusion": {
+          "support": {
+            "[abstain]": 95,
+            "support": 15,
+            "opposition": 5
+          },
+          "opposition": {
+            "opposition": 21,
+            "[abstain]": 64,
+            "support": 2
+          }
+        },
+        "classes": {
+          "opposition": {
+            "n": 87,
+            "precision": 0.8076923076923077,
+            "recall": 0.2413793103448276,
+            "f1": 0.37168141592920356
+          },
+          "support": {
+            "n": 115,
+            "precision": 0.8823529411764706,
+            "recall": 0.13043478260869565,
+            "f1": 0.22727272727272727
+          }
+        },
+        "macro_f1": 0.2994770716009654,
+        "correct_coverage": 0.1782178217821782
+      },
+      "outcomes": {
+        "target_missed": 51,
+        "correct": 36,
+        "invalid_evidence": 56,
+        "wrong_speaker": 24,
+        "partial_token_overlap": 25,
+        "wrong_direction": 7,
+        "malformed_output": 1,
+        "stance_abstention": 2
+      },
+      "article_diagnostic": {
+        "topics": 46,
+        "recall": 0.22772277227722773,
+        "joint": {
+          "n": 202,
+          "answered": 44,
+          "correct": 37,
+          "coverage": 0.21782178217821782,
+          "conditional_accuracy": 0.8409090909090909,
+          "confusion": {
+            "support": {
+              "[abstain]": 94,
+              "support": 16,
+              "opposition": 5
+            },
+            "opposition": {
+              "opposition": 21,
+              "[abstain]": 64,
+              "support": 2
+            }
+          },
+          "classes": {
+            "opposition": {
+              "n": 87,
+              "precision": 0.8076923076923077,
+              "recall": 0.2413793103448276,
+              "f1": 0.37168141592920356
+            },
+            "support": {
+              "n": 115,
+              "precision": 0.8888888888888888,
+              "recall": 0.1391304347826087,
+              "f1": 0.24060150375939848
+            }
+          },
+          "macro_f1": 0.306141459844301,
+          "correct_coverage": 0.18316831683168316
+        }
+      }
+    },
+    "supplied": {
+      "status": {
+        "invalid_output": 42,
+        "analyzed": 158,
+        "abstained": 2
+      },
+      "mode": {
+        "fresh": 202
+      },
+      "errors": {
+        "invalid_evidence": 16,
+        "wrong_speaker": 26
+      },
+      "fields": {
+        "evidence": 318,
+        "target_evidence": 310,
+        "absent_target": 8
+      },
+      "n": 202,
+      "answered": 157,
+      "correct": 129,
+      "coverage": 0.7772277227722773,
+      "conditional_accuracy": 0.821656050955414,
+      "confusion": {
+        "support": {
+          "[abstain]": 25,
+          "support": 65,
+          "opposition": 25
+        },
+        "opposition": {
+          "opposition": 64,
+          "[abstain]": 20,
+          "support": 3
+        }
+      },
+      "classes": {
+        "opposition": {
+          "n": 87,
+          "precision": 0.7191011235955056,
+          "recall": 0.735632183908046,
+          "f1": 0.7272727272727273
+        },
+        "support": {
+          "n": 115,
+          "precision": 0.9558823529411765,
+          "recall": 0.5652173913043478,
+          "f1": 0.7103825136612022
+        }
+      },
+      "macro_f1": 0.7188276204669648,
+      "correct_coverage": 0.6386138613861386,
+      "returned_labels": {
+        "support": 68,
+        "opposition": 89,
+        "no_explicit_author_stance": 2,
+        "mixed_conditional": 1
+      }
+    },
+    "by_domain": {
+      "education_and_culture": {
+        "texts": 13,
+        "pairs": 21,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 5,
+        "open-model_correct": 4,
+        "supplied_answered": 20,
+        "supplied_correct": 17
+      },
+      "sports": {
+        "texts": 24,
+        "pairs": 33,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 4,
+        "open-model_correct": 4,
+        "supplied_answered": 27,
+        "supplied_correct": 23
+      },
+      "world_event": {
+        "texts": 13,
+        "pairs": 22,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 6,
+        "open-model_correct": 6,
+        "supplied_answered": 15,
+        "supplied_correct": 13
+      },
+      "consumption_and_entertainment": {
+        "texts": 24,
+        "pairs": 37,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 6,
+        "open-model_correct": 5,
+        "supplied_answered": 28,
+        "supplied_correct": 23
+      },
+      "rights": {
+        "texts": 15,
+        "pairs": 25,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 6,
+        "open-model_correct": 4,
+        "supplied_answered": 19,
+        "supplied_correct": 17
+      },
+      "environmental_protection": {
+        "texts": 14,
+        "pairs": 20,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 3,
+        "open-model_correct": 3,
+        "supplied_answered": 11,
+        "supplied_correct": 8
+      },
+      "covid19": {
+        "texts": 20,
+        "pairs": 26,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 5,
+        "open-model_correct": 3,
+        "supplied_answered": 22,
+        "supplied_correct": 16
+      },
+      "politic": {
+        "texts": 12,
+        "pairs": 18,
+        "open-en_answered": 0,
+        "open-en_correct": 0,
+        "open-model_answered": 8,
+        "open-model_correct": 7,
+        "supplied_answered": 15,
+        "supplied_correct": 12
+      }
+    },
+    "correct_on_same_pairs": {
+      "neither": 166,
+      "model_only": 36
+    },
+    "joint_gain": 0.1782178217821782,
+    "keyword_bootstrap_95": {
+      "joint_gain": [
+        0.12244897959183673,
+        0.24260355029585798
+      ],
+      "model_correct_coverage": [
+        0.12244897959183673,
+        0.24260355029585798
+      ],
+      "model_conditional_accuracy": [
+        0.7142857142857143,
+        0.9411764705882353
+      ]
+    },
+    "practical_target_met": false,
+    "requires_independent_review": {
+      "wrong_sense": null,
+      "wrong_speaker": null,
+      "unsupported_inference": null,
+      "extra_target_precision": null
+    }
+  }
+}

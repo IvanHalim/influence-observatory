@@ -40,8 +40,10 @@ from pathlib import Path
 import json
 import sys
 root = Path.cwd()
+if root.name == "notebooks":
+    root = root.parent
 if not (root / "data/account_demo/posts.jsonl").is_file():
-    raise RuntimeError("Run the kernel from the extracted project root.")
+    raise RuntimeError("Run the kernel from the project root or its notebooks folder.")
 sys.path.insert(0, str(root))
 from tools.evaluate_accounts import demo_payload, node_request, real_bundle, PERIOD, inputs
 from influence_observatory.report import save_report
@@ -233,13 +235,13 @@ save_report(payload,out/"accounts.html")
 print("Wrote:",sorted(p.name for p in out.iterdir()))
 """)
 md("""
-The planted and perturbation checks in the benchmark concern a fictional archive. Independently annotated policy-inconsistency pairs use a simplified same-actor/same-day assumption and cannot adjudicate historical attribution or later circumstances in this workspace. The unlabeled Honduras case describes what was imported. The separate blind packet is ready for independent readers and adjudication. Treat human time, real-world grouping accuracy and contradiction prevalence as open empirical questions. [Evaluation design](ACCOUNT_EVALUATION.md) · [Annotation guide](ACCOUNT_ANNOTATION.md)
+The planted and perturbation checks in the benchmark concern a fictional archive. Independently annotated policy-inconsistency pairs use a simplified same-actor/same-day assumption and cannot adjudicate historical attribution or later circumstances in this workspace. The unlabeled Honduras case describes what was imported. The separate blind packet is ready for independent readers and adjudication. Treat human time, real-world grouping accuracy and contradiction prevalence as open empirical questions. [Evaluation design](../docs/ACCOUNT_EVALUATION.md) · [Annotation guide](../docs/ACCOUNT_ANNOTATION.md)
 """)
 
 notebook = {"nbformat":4,"nbformat_minor":5,"metadata":{
     "kernelspec":{"name":"python3","display_name":"Python 3","language":"python"},
     "language_info":{"name":"python"}},"cells":cells}
 if __name__ == "__main__":
-    path = ROOT / "Account_Histories_Communities_and_Review.ipynb"
+    path = ROOT / "notebooks/Account_Histories_Communities_and_Review.ipynb"
     path.write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+"\n",encoding="utf-8")
     print(path.name)

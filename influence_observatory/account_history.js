@@ -126,20 +126,27 @@ const AccountHistory = (() => {
   function validVoice(v) {
     return v && typeof v.speaker==='string' && !!v.speaker.trim() && ['author','attributed','unattributed'].includes(v.speaker_role);
   }
-  function effective(r, events = [], openEnglish = false) {
+  function effective(r, events = [], openEnglish = false, openModel = false) {
     const a = r.analysis;
     const decisions = new Map(events.map(e=>[key(e.kind,e.item),e]));
     const decision = (kind,id)=>decisions.get(key(kind,id));
     function annotation(kind, pred) {
       if (openEnglish) {
         const t=pred.target_evidence, e=pred.evidence;
-        if (!validSpan(r,t) || !validSpan(r,e) || e.field!==t.field || t.start<e.start || t.end>e.end ||
+        const mention = openModel && pred.basis==='contextual' && t===null ||
+          validSpan(r,t) && t.field===e?.field && t.start>=e.start && t.end<=e.end;
+        if (!mention || !validSpan(r,e) ||
+            (openModel && !['explicit','evaluative','contextual'].includes(pred.basis)) ||
             (kind==='stance' && !guards.stance.has(pred.label)) || (kind==='claim' && pred.label!==e.text))
           throw Error('Invalid English reading or target evidence on '+r.post_id);
       }
       const label=decision(kind,pred.id), speaker=decision('speaker',pred.id), target=decision('target',pred.id);
       if ([label,speaker,target].some(d=>d?.action==='reject')) return null;
       const item={...pred};
+      if (openModel && [label,speaker,target].some(d=>d?.action==='correct')) {
+        item.original_basis=pred.basis;
+        item.basis='reviewer';
+      }
       if (label?.action==='correct' && guards[kind]?.has(label.value)) item.label=label.value;
       if (target?.action==='correct' && typeof target.value==='string') {
         item.target=target.value; item.target_id='reviewed:'+target.value;
@@ -186,7 +193,8 @@ const AccountHistory = (() => {
     }
     const catalog=new Map((bundle.groups || []).map(g=>[g.id,g]));
     for (const r of h.records) {
-      const a=effective(r,byOwner.get(r.post_id),bundle.narrative?.schema_version==='narrative/2');
+      const a=effective(r,byOwner.get(r.post_id),bundle.narrative?.schema_version==='narrative/2',
+        bundle.narrative?.backend?.name==='open-model');
       values.set(r.post_id,a);
       for (const id of a.group_ids) {
         if (!catalog.has(id)) continue;

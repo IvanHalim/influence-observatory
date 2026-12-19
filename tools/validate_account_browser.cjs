@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright-core');
 
 async function main() {
-  const root=path.resolve(__dirname,'..'),file=path.resolve(process.argv[2]||path.join(root,'Account_Observatory.html'));
+  const root=path.resolve(__dirname,'..'),file=path.resolve(process.argv[2]||path.join(root,'reports/Account_Observatory.html'));
   const options={headless:true}; if(process.env.OBSERVATORY_CHROME) options.executablePath=process.env.OBSERVATORY_CHROME;
   const browser=await chromium.launch(options),checks=[],errors=[],requests=[];
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'account-review-browser-'));

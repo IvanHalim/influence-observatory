@@ -14,11 +14,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-outputs", action="store_true")
     args = parser.parse_args()
-    path = ROOT / "Account_Histories_Communities_and_Review.ipynb"
+    path = ROOT / "notebooks/Account_Histories_Communities_and_Review.ipynb"
     notebook = nbformat.read(path, as_version=4)
     nbformat.validate(notebook)
     client = NotebookClient(notebook, timeout=240, kernel_name="python3",
-                            resources={"metadata": {"path": str(ROOT)}})
+                            resources={"metadata": {"path": str(path.parent)}})
     client.execute()
     nbformat.validate(notebook)
     code = [cell for cell in notebook.cells if cell.cell_type == "code"]

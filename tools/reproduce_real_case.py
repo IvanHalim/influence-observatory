@@ -14,7 +14,7 @@ from influence_observatory.content import relationship_pairs
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=ROOT/'Real_World_Observatory.html')
+    parser.add_argument('--out',type=Path,default=ROOT/'reports/Real_World_Observatory.html')
     args=parser.parse_args()
     folder=ROOT/'data/real_world';card=json.loads((folder/'SOURCE.json').read_text(encoding='utf-8'))
     for f in card['files']:

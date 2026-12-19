@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "influence-observatory"
-version = "0.6.4"
+version = "0.6.5"
 description = "An offline, notebook-first lab for account histories, engagement, source-grounded narrative review and network evidence"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["tzdata>=2024.1; platform_system == 'Windows'"]
 
 [project.optional-dependencies]
+model = ["llama-cpp-python==0.3.16"]
 semantic = ["sentence-transformers>=3.0,<6"]
 notebook = ["jupyterlab>=4,<5", "nbformat>=5.10,<6", "nbclient>=0.10,<1", "ipykernel>=6,<8"]
 dev = ["build>=1,<2", "nbformat>=5.10,<6", "nbclient>=0.10,<1", "ipykernel>=6,<8", "playwright>=1.48,<2"]

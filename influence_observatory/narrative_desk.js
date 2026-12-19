@@ -2,8 +2,10 @@
 function startNarrativeDesk(report) {
   const run = report.narrative;
   if (!run) return;
-  const openEnglish = run.backend?.name === 'open-en';
+  const openModel = run.backend?.name === 'open-model';
+  const openEnglish = openModel || run.backend?.name === 'open-en';
   const baseline = report.narrative_baseline;
+  const STANCES = ['support','opposition','mixed_conditional','explicit_neutrality','no_explicit_author_stance','unclear'];
   const el = id => document.getElementById(id);
   el('narrativeDesk').hidden = false;
   if (el('narrativeLink')) el('narrativeLink').hidden = false;
@@ -64,13 +66,21 @@ function startNarrativeDesk(report) {
     const chars = fields[evidence.field] ??= [...source];
     return evidence.end <= chars.length && chars.slice(evidence.start, evidence.end).join('') === evidence.text;
   }
-  function validateAnnotations(record, checkTarget) {
+  function validateAnnotations(record, profile) {
+    const model = profile === 'open-model';
+    const checkTarget = model || profile === 'open-en';
     const ids = new Set(), fields = {};
     for (const item of [...record.claims, ...record.stances, ...record.frames]) {
       if (!item.id || ids.has(item.id) || !verifiedSpan(record, item.evidence, fields))
         throw Error('Invalid annotation identifier or evidence span for ' + record.post_id);
       ids.add(item.id);
       const t = item.target_evidence, e = item.evidence;
+      if (model && (!['explicit','evaluative','contextual'].includes(item.basis) ||
+          !STANCES.includes(item.stance ?? item.label) ||
+          !['author','attributed','unattributed'].includes(item.speaker_role)))
+        throw Error('Invalid model reading or evidence basis for ' + record.post_id);
+      // Only the model can report a contextual target without a mention in the cited field.
+      if (model && item.basis === 'contextual' && t === null) continue;
       if (checkTarget && (!verifiedSpan(record,t,fields) || t.field !== e.field || t.start < e.start || t.end > e.end))
         throw Error('Invalid target span for ' + record.post_id);
     }
@@ -85,18 +95,21 @@ function startNarrativeDesk(report) {
     const scores = new Map(queue.items.map(item => [item.post_id, item]));
     if (!run.run_id || !run.dataset_fingerprint || records.size !== run.records.length ||
         groups.size !== run.groups.length || !run.schema_version) throw Error('Invalid analysis identity or duplicate record IDs.');
-    if (openEnglish && (run.schema_version !== 'narrative/2' || baseline?.backend?.name !== 'civic-patterns' ||
+    if (openEnglish && (run.schema_version !== 'narrative/2' ||
+        baseline?.backend?.name !== (openModel ? 'open-en' : 'civic-patterns') ||
+        baseline.schema_version !== (openModel ? 'narrative/2' : 'narrative/1') ||
         baseline.dataset_fingerprint !== run.dataset_fingerprint || comparisons.size !== records.size ||
         comparisons.size !== baseline.records.length))
       throw Error('The comparison is missing or belongs to a different import.');
+    const contextFields = ['quoted_text','quoted_speaker','parent_text','parent_speaker','reply_to','quote_of','repost_of'];
     for (const record of records.values()) {
-      validateAnnotations(record, openEnglish);
+      validateAnnotations(record, run.backend?.name);
       if (openEnglish) {
         const old = comparisons.get(record.post_id), original = originals.get(record.post_id);
         if (!old || !original || [old,record].some(r => r.text !== original.text ||
-            r.context.quoted_text !== (original.metadata.quoted_text || undefined)))
+            contextFields.some(k => r.context[k] !== (original.metadata[k] || undefined))))
           throw Error('The comparison source differs for ' + record.post_id);
-        validateAnnotations(old, false);
+        validateAnnotations(old, baseline.backend.name);
       }
       if (record.group_ids.some(id => !groups.has(id))) throw Error('Unknown group reference.');
     }
@@ -110,7 +123,6 @@ function startNarrativeDesk(report) {
         throw Error('Invalid group evidence for ' + g.id);
     }
 
-    const STANCES = ['support','opposition','mixed_conditional','explicit_neutrality','no_explicit_author_stance','unclear'];
     const FRAMES = ['problem','cause','evaluation','remedy'];
     const states = ['unreviewed','reviewed','deferred'];
     const storeKey = 'observatory-narrative-review:' + JSON.stringify([run.schema_version, run.dataset_fingerprint, run.run_id]);
@@ -348,8 +360,9 @@ function startNarrativeDesk(report) {
         meta((key === 'claims' && a.procedure ? [a.procedure.notice,a.procedure.stage].join(' · ') + '  |  ' : '') +
           (key === 'claims' ? '' : 'Target · ' + (a.target || 'Unspecified') + '  |  ') +
           (reportedOnly ? 'Reported passage shown for context. No separate author position found.' :
-            'Speaker · ' + speakerLabel(a))), passage(a),
-        meta((a.target_evidence ? 'Marked target ' + spanLabel(a.target_evidence) + ' · Passage ' : '') +
+            'Speaker · ' + speakerLabel(a)) + (a.basis ? '  |  Evidence basis · ' + words(a.basis) : '')), passage(a),
+        meta((a.target_evidence ? 'Marked target ' + spanLabel(a.target_evidence) + ' · Passage ' :
+          a.target_evidence === null ? 'No verbatim target mention in this passage · Passage ' : '') +
           spanLabel(a.evidence) + ' · Unicode code points'));
       if (editable) {
         const kind = {stances:'stance',frames:'frame',claims:'target'}[key];
@@ -451,16 +464,34 @@ function startNarrativeDesk(report) {
     }
     const preview = (s, n=95) => [...s].length <= n ? s : [...s].slice(0,n).join('') + '…';
     const postTitle = r => r.post_id + ' · ' + preview(r.text || '(No text)', 72);
+    const modes = new Map([['replay','Recorded replay'],['cache','Cache reuse'],['fresh','Fresh inference'],
+      ['mixed','Mixed inference sources'],['test_double','Test double'],['unavailable','Model unavailable']]);
+    function inferenceSummary(info) {
+      const parts = [modes.get(info.mode) || words(info.mode)];
+      if (Number.isInteger(info.calls)) parts.push(info.calls + (info.calls === 1 ? ' call' : ' calls'));
+      if (Number.isFinite(info.seconds)) parts.push(info.seconds.toFixed(2) + ' s');
+      if (info.prior_calls && Number.isFinite(info.prior_seconds))
+        parts.push('Earlier run · ' + info.prior_calls + (info.prior_calls === 1 ? ' call' : ' calls') +
+          ' · ' + info.prior_seconds.toFixed(2) + ' s');
+      if (info.error) parts.push(words(info.error));
+      return parts.join(' · ');
+    }
     function comparison(record) {
       const pair = node('div',null,'nd-pair nd-comparison');
       for (const analysis of [run,baseline]) {
         const card = node('div');
         card.append(node('h4',analysis.backend.name + (analysis === run ? ' · experimental' : ' · baseline')));
+        if (openModel) {
+          const info = (record || analysis).inference;
+          if (analysis === run && info?.mode) card.append(meta(inferenceSummary(info)));
+          if (!record) card.append(meta([analysis.backend.model,analysis.backend.revision].filter(Boolean).join(' · ')));
+        }
         if (record) {
           const r = analysis === run ? record : comparisons.get(record.post_id);
           card.append(meta(words(r.analysis_status) + (r.abstention_reason ? ' · ' + r.abstention_reason : '')));
           for (const s of r.stances)
-            card.append(node('div',s.target + ' · ' + words(s.label)),meta(speakerLabel(s) + ' · ' + spanLabel(s.evidence)));
+            card.append(node('div',s.target + ' · ' + words(s.label)),meta(speakerLabel(s) +
+              (s.basis ? ' · ' + words(s.basis) : '') + ' · ' + spanLabel(s.evidence)));
           if (r.stances.length) card.append(raw('Original predictions',{claims:r.claims,stances:r.stances,frames:r.frames}));
         } else {
           const n = analysis.records;
@@ -562,14 +593,15 @@ function startNarrativeDesk(report) {
         detail.append(parts,meta(item.explanation.join(' · ')));
       }
       detail.append(raw('Original record and provenance', originals.get(id) || record),
-        node('h4',openEnglish ? 'Review open-en annotations' : 'Predicted annotations'));
+        node('h4',openEnglish ? 'Review ' + run.backend.name + ' annotations' : 'Predicted annotations'));
       if (openEnglish && record.stances.length)
         detail.append(meta('Target names are normalized. Highlights locate the original words. Check their meaning and speaker in context. Review claims and stances separately.' +
           (report.accounts ? ' Edit a stance to update the reviewed account timeline.' : '')));
       for (const key of ['claims','stances','frames'])
         for (const a of record[key]) detail.append(annotation(record,key,a,true));
       if (!record.claims.length && !record.frames.length && !record.stances.length)
-        detail.append(meta('No supported annotation for this post.'));
+        detail.append(meta(openModel && !['analyzed','partial','abstained'].includes(record.analysis_status)
+          ? 'No usable model output. Check the processing status above.' : 'No supported annotation for this post.'));
       for (const e of latest.values()) {
         if (e.kind === 'manual' && e.owner === id && e.action !== 'reject')
           detail.append(manualEditor(record,e));
@@ -713,13 +745,15 @@ function startNarrativeDesk(report) {
     el('ndScope').textContent = (card?.kind === 'fictional' ? 'Fictional fixture · ' : '') +
       (card?.title || report.title || 'Imported dataset') + ' · ' + records.size + ' source records · ' + run.groups.length +
       (run.groups.length === 1 ? ' recurring group. ' : ' recurring groups. ') +
-      (run.backend?.scope || 'Local heuristic analysis of explicitly expressed English policy positions.');
+      (openModel ? 'This offline report displays saved results. Opening it never runs inference. Verify the speaker and evidence for each suggested position.' :
+        run.backend?.scope || 'Local heuristic analysis of explicitly expressed English policy positions.');
     const provenance = a => ({run_id:a.run_id,dataset_fingerprint:a.dataset_fingerprint,schema_version:a.schema_version,
-      backend:a.backend,codebook_version:a.codebook_version,config:a.config,scope:a.scope,cache_stats:a.cache_stats});
+      backend:a.backend,codebook_version:a.codebook_version,config:a.config,scope:a.scope,cache_stats:a.cache_stats,inference:a.inference});
     el('ndProvenance').textContent = JSON.stringify({...provenance(run),baseline:baseline && provenance(baseline)},null,2);
     if (openEnglish) {
       el('ndCoverage').hidden = false;
-      el('ndCoverage').append(comparison(),meta('Full import · Coverage includes uncertain targets. These counts do not measure accuracy. Open the review queue to inspect status and evidence for any post. The experimental rules skip frame extraction.'));
+      el('ndCoverage').append(comparison(),meta('Full import · Coverage includes uncertain targets. These counts do not measure accuracy. Open the review queue to inspect status and evidence for any post. ' +
+        (openModel ? 'Check evaluative or contextual interpretations against the original wording.' : 'The experimental rules skip frame extraction.')));
       el('ndOverviewTab').textContent = 'Targets and claims';
       el('ndCompareTab').textContent = 'Compare positions';
       el('ndCompareTitle').textContent = 'Positions on the same target';

@@ -1,33 +1,35 @@
-include README.md CHANGELOG.md DATA_CARD.md ROADMAP.md IMPLEMENTATION_STATUS.md VALIDATION_REPORT.md MANIFEST.json
-include FIX_NOTES.md .gitignore .gitattributes
-include Build_Influence_Observatory_Step_by_Step.ipynb Influence_Observatory.html
-recursive-include influence_observatory *.html *.js
-recursive-include data *.csv *.json
-recursive-include benchmarks *.json
-recursive-include tests *.py
-recursive-include tools *.py
-
-include Real_World_Integration_and_Review.ipynb Real_World_Observatory.html
-include REAL_WORLD_DATA.md V04_VALIDATION_REPORT.md UPDATE_INSTRUCTIONS.md
+include README.md CHANGELOG.md MANIFEST.json .gitignore .gitattributes
 include package.json package-lock.json
-include data/real_world/honduras-bad-anonymized.jsonl data/real_world/honduras-good-anonymized.jsonl
-include data/real_world/UPSTREAM_README.txt
-recursive-include tools *.cjs
+include MODEL_PROTOCOL.md OPEN_EVALUATION.md OPEN_PROTOCOL.md OPEN_STANCE_PROTOCOL.md OPEN_EZ_PROTOCOL.md
 
-include Narrative_Intelligence_and_Review.ipynb Narrative_Observatory.html
-include V05_VALIDATION_REPORT.md NARRATIVE_EVALUATION.md NARRATIVE_CODEBOOK.md
-include data/park_policy.jsonl data/narrative_blind_review.jsonl
-include data/target_probe/SOURCE.md data/target_probe/environment.jsonl
+include docs/DATA_CARD.md docs/OBSERVATION_SCHEMA.md docs/REAL_WORLD_DATA.md docs/UK_PARLIAMENT_CASE_STUDY.md
+include docs/ACCOUNT_ANNOTATION.md docs/ACCOUNT_EVALUATION.md docs/NARRATIVE_CODEBOOK.md docs/NARRATIVE_EVALUATION.md
+include docs/IMPROVEMENT_REPORT.md docs/OPEN_PLAN.md docs/IMPLEMENTATION_STATUS.md docs/ROADMAP.md docs/UPDATE_INSTRUCTIONS.md
+include docs/validation/FIX_NOTES.md docs/validation/VALIDATION_REPORT.md docs/validation/V04_VALIDATION_REPORT.md
+include docs/validation/V05_VALIDATION_REPORT.md docs/validation/V06_CHECKPOINTS.md docs/validation/V06_VALIDATION_REPORT.md
 
-include Account_Observatory.html Workspace_Guide.html Account_Histories_Communities_and_Review.ipynb
-include V06_CHECKPOINTS.md V06_VALIDATION_REPORT.md ACCOUNT_EVALUATION.md ACCOUNT_ANNOTATION.md OBSERVATION_SCHEMA.md
-include data/account_demo/posts.jsonl data/account_demo/observations.jsonl data/account_demo/blind_pairs.jsonl
+include notebooks/Build_Influence_Observatory_Step_by_Step.ipynb notebooks/Real_World_Integration_and_Review.ipynb
+include notebooks/Account_Histories_Communities_and_Review.ipynb notebooks/Narrative_Intelligence_and_Review.ipynb
+include notebooks/Discovering_English_Issues.ipynb
 
-include UK_Parliament_Observatory.html UK_PARLIAMENT_CASE_STUDY.md
+include reports/Workspace_Guide.html reports/Influence_Observatory.html reports/Real_World_Observatory.html
+include reports/Account_Observatory.html reports/UK_Parliament_Observatory.html
+include reports/Narrative_Observatory.html reports/Open_Narrative_Observatory.html reports/Model_Narrative_Observatory.html
+
+recursive-include influence_observatory *.html *.js
 include influence_observatory/parliament_readings.json
-recursive-include data/parliament_bluesky *.jsonl *.json *.md
+recursive-include tools *.py *.cjs
+recursive-include tests *.py
+recursive-include benchmarks *.json
+include benchmarks/open_targets.jsonl
 
-include IMPROVEMENT_REPORT.md OPEN_PLAN.md OPEN_PROTOCOL.md OPEN_STANCE_PROTOCOL.md OPEN_EZ_PROTOCOL.md OPEN_EVALUATION.md
-include Discovering_English_Issues.ipynb Open_Narrative_Observatory.html benchmarks/open_targets.jsonl
+recursive-include data *.csv *.json
+include data/park_policy.jsonl data/narrative_blind_review.jsonl
+include data/account_demo/posts.jsonl data/account_demo/observations.jsonl data/account_demo/blind_pairs.jsonl
+include data/model_case/posts.jsonl data/model_case/recorded.jsonl data/model_case/SOURCE.md
 recursive-include data/open_case *.jsonl *.md
 include data/open_review/blind.jsonl
+recursive-include data/parliament_bluesky *.jsonl *.json *.md
+include data/real_world/honduras-bad-anonymized.jsonl data/real_world/honduras-good-anonymized.jsonl
+include data/real_world/UPSTREAM_README.txt
+include data/target_probe/SOURCE.md data/target_probe/environment.jsonl

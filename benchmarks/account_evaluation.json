@@ -1,5 +1,5 @@
 {
-  "protocol": "ACCOUNT_EVALUATION.md",
+  "protocol": "docs/ACCOUNT_EVALUATION.md",
   "algorithm_revision": "0.6.0/1",
   "narrative": {
     "schema_version": "narrative/1",

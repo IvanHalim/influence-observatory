@@ -1,5 +1,6 @@
 """Offline analysis, auditable real-data ingestion and review reports."""
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 
@@ -37,8 +38,11 @@ def main():
     parser.add_argument("--observations", nargs="+", type=Path, help="Optional typed CSV/JSONL interaction, metric or relationship observations")
     parser.add_argument("--no-contradictions", action="store_true", help="Disable experimental within-account comparison")
     parser.add_argument("--skip-narrative", action="store_true", help="Build an import report with only the original review and relationship views")
-    parser.add_argument("--narrative-profile", choices=["civic", "open-en", "parliament-business"],
-                        help="Use civic proposals (default), experimental English issue discovery with civic comparison, or UK parliamentary business")
+    parser.add_argument("--narrative-profile", choices=["civic", "open-en", "open-model", "parliament-business"],
+                        help="Use civic proposals (default), open English rules, opt-in local model or UK parliamentary business")
+    parser.add_argument("--gguf", type=Path, help="Local pinned Qwen3 weights for open-model. Never downloaded automatically.")
+    parser.add_argument("--model-checkpoint", type=Path, help="Private resumable model journal for this input")
+    parser.add_argument("--model-replay", action="store_true", help="Read only recorded responses, without loading weights")
     parser.add_argument("--review-weights", type=Path, help="JSON object of ambiguity, attribution and coverage weights for the post queue")
     parser.add_argument("--permutations", type=int, default=31)
     parser.add_argument("--title")
@@ -58,6 +62,13 @@ def main():
         parser.error("--permutations must be between 1 and 200")
     if args.validate_only and not args.input:
         parser.error("--validate-only requires --input")
+    if args.narrative_profile == "open-model":
+        if args.model_replay and (args.gguf or not args.model_checkpoint):
+            parser.error("Replay requires --model-checkpoint and no --gguf")
+        if not args.model_replay and not args.gguf:
+            parser.error("Live open-model requires an explicit --gguf path")
+    elif args.gguf or args.model_replay or args.model_checkpoint:
+        parser.error("Model arguments require --narrative-profile open-model")
     if (args.review_weights or args.skip_narrative or args.narrative_profile) and not args.input:
         parser.error("Narrative review options require --input")
     if args.narrative_profile and (args.skip_narrative or args.validate_only):
@@ -108,10 +119,26 @@ def main():
             weights = json.loads(args.review_weights.read_text(encoding="utf-8")) if args.review_weights else None
             if args.review_weights and not isinstance(weights, dict):
                 raise ValueError("--review-weights must contain a JSON object")
-            payload = build_import_payload(result, title, include_narrative=not args.skip_narrative,
-                                           review_weights=weights, review_seed=args.seed, include_accounts=args.accounts,
-                                           narrative_profile=args.narrative_profile or "civic",
-                                           observations=optional, experimental=not args.no_contradictions, **options)
+            session = nullcontext()
+            if args.narrative_profile == "open-model":
+                from .local_model import ModelSession
+                budget = {}
+                if args.model_replay:
+                    # A read-only journal can originate in a smaller pilot. The
+                    # session checks the header and hard caps before replay.
+                    with args.model_checkpoint.open(encoding="utf-8") as stream:
+                        header = json.loads(stream.readline())
+                    if not isinstance(header, dict):
+                        raise ValueError("Invalid model checkpoint header")
+                    budget = {k: header.get(k) for k in ("max_calls", "wall_seconds")}
+                session = ModelSession(args.gguf, checkpoint=args.model_checkpoint, replay=args.model_replay, **budget)
+            with session as model:
+                payload = build_import_payload(result, title, include_narrative=not args.skip_narrative,
+                                               review_weights=weights, review_seed=args.seed, include_accounts=args.accounts,
+                                               narrative_profile=args.narrative_profile or "civic", model_session=model,
+                                               observations=optional, experimental=not args.no_contradictions, **options)
+                if model:
+                    print("Model results", payload["narrative"]["scope"]["status_counts"])
         else:
             payload = build_payload(posts, title, truth, **options)
         if args.account_query:

@@ -11,7 +11,7 @@ const {chromium} = require('playwright-core');
 async function main() {
   const root = path.resolve(__dirname, '..');
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'observatory-narrative-ui-'));
-  const demo = path.resolve(process.argv[2] || path.join(root,'Narrative_Observatory.html'));
+  const demo = path.resolve(process.argv[2] || path.join(root,'reports/Narrative_Observatory.html'));
   const checks = [], errors = [], requests = [];
   const options = {headless:true};
   if (process.env.OBSERVATORY_CHROME) options.executablePath = process.env.OBSERVATORY_CHROME;

@@ -1,5 +1,11 @@
 # English discovery evaluation, v0.6.4
 
+**Historical study.** Use commit `b1279e553cddcf43bfbe4ed852ae64f87552f653`
+to reproduce these exact results and source hashes. The v0.6.5 grammar has
+different attribution rules. The old EZ-STANCE evaluator deliberately refuses
+changed inference code. See the [new protocol](MODEL_PROTOCOL.md) and
+[model results](docs/IMPROVEMENT_REPORT.md#local-model-results) for the new comparison.
+
 See the [original protocol](OPEN_PROTOCOL.md), [stance supplement](OPEN_STANCE_PROTOCOL.md),
 [measured results](benchmarks/open_evaluation.json) and
 [IBM row audit](benchmarks/open_targets.jsonl). The [social post check](#ez-stance-social-posts)

@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT / "Build_Influence_Observatory_Step_by_Step.ipynb"
+NOTEBOOK = ROOT / "notebooks/Build_Influence_Observatory_Step_by_Step.ipynb"
 
 
 def worker(mode, write_outputs, inprocess=False):

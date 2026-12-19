@@ -30,8 +30,10 @@ import time
 import sys
 
 ROOT = Path.cwd()
+if ROOT.name == "notebooks":
+    ROOT = ROOT.parent
 if not (ROOT / 'data' / 'real_world' / 'SOURCE.json').exists():
-    raise RuntimeError('Run this notebook with the extracted influence-observatory folder as the working directory.')
+    raise RuntimeError('Run this notebook from the project root or its notebooks folder.')
 sys.path.insert(0, str(ROOT))
 from influence_observatory.ingest import import_dataset, import_timestamp, save_import, file_hash, PRESETS
 from influence_observatory.content import content_evidence, relationship_pairs, normalize_text
@@ -239,5 +241,5 @@ Review `my_study_data/quality.json` and `import.json` before interpreting result
 ''')
 for i,c in enumerate(cells):c['id']=f'real-world-{i:03d}'
 nb={'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'}},'nbformat':4,'nbformat_minor':5}
-path=ROOT/'Real_World_Integration_and_Review.ipynb';path.write_text(json.dumps(nb,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+path=ROOT/'notebooks/Real_World_Integration_and_Review.ipynb';path.write_text(json.dumps(nb,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print(f'{path.name}: {sum(c["cell_type"]=="code" for c in cells)} executable cells')

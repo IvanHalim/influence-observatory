@@ -1,4 +1,4 @@
-"""Verify the source ZIP and rebuild three account workspaces offline in a clean directory."""
+"""Verify the source ZIP and rebuild four account workspaces offline in a clean directory."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ import sys
 import tempfile
 import zipfile
 
-from package_release import RELEASE_FILES, ROOT, VERSION
+from package_release import HISTORICAL, RELEASE_FILES, ROOT, VERSION
 
 
 def verify_parliament_sources(root):
@@ -63,7 +63,7 @@ def verify(archive, *, run_tests=False, browser=False):
                         "--namespace", "civic", "--source-card", "data/account_demo/source.json", "--methods", "normalized", "jaccard", "tfidf", "--min-similarity", "0",
                         "--title", "Civic notice archive · fictional account histories", "--out", str(demo)],
                        cwd=root, env=offline_env, check=True)
-        if demo.read_bytes() != (root / "Account_Observatory.html").read_bytes():
+        if demo.read_bytes() != (root / "reports/Account_Observatory.html").read_bytes():
             raise ValueError("Clean CLI output differs from the ready-to-open demo")
         report = json.loads(demo.with_suffix(".json").read_bytes())
         if len(report["accounts"]["records"]) != 73 or len(report["accounts"]["observations"]) != 47:
@@ -71,18 +71,25 @@ def verify(archive, *, run_tests=False, browser=False):
         parliament = temp / "parliament.html"
         subprocess.run([sys.executable, "tools/build_parliament_case.py", "--out", str(parliament)],
                        cwd=root, env=offline_env, check=True)
-        if parliament.read_bytes() != (root / "UK_Parliament_Observatory.html").read_bytes():
+        if parliament.read_bytes() != (root / "reports/UK_Parliament_Observatory.html").read_bytes():
             raise ValueError("Clean offline build differs from the ready-to-open Parliament report")
         english = temp / "discovery.html"
         subprocess.run([sys.executable, "tools/build_open_case.py", "--out", str(english)],
                        cwd=root, env=offline_env, check=True)
-        if english.read_bytes() != (root / "Open_Narrative_Observatory.html").read_bytes():
+        if english.read_bytes() != (root / "reports/Open_Narrative_Observatory.html").read_bytes():
             raise ValueError("Clean offline build differs from the English discovery report")
-        for name in ("open_evaluation.json", "ez_stance.json"):
-            results = json.loads((root / "benchmarks" / name).read_bytes())
-            for path, digest in {**results["protocol_sha256"], **results["source_sha256"]}.items():
-                if path not in RELEASE_FILES or hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
-                    raise ValueError("The release differs from the evaluated revision of " + path)
+        model = temp / "model.html"
+        subprocess.run([sys.executable, "tools/build_model_case.py", "--out", str(model)],
+                       cwd=root, env=offline_env, check=True, stdout=subprocess.DEVNULL)
+        if model.read_bytes() != (root / "reports/Model_Narrative_Observatory.html").read_bytes():
+            raise ValueError("Clean recorded replay differs from the ready-to-open model report")
+        results = json.loads((root / "benchmarks/model_evaluation.json").read_bytes())
+        for path, digest in {**results["protocol_sha256"], **results["source_sha256"]}.items():
+            if path not in RELEASE_FILES or hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                raise ValueError("The release differs from the evaluated revision of " + path)
+        for path, digest in HISTORICAL.items():
+            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                raise ValueError("Historical evidence differs from b1279e5 for " + path)
         if run_tests:
             subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=root, env=env, check=True)
         if browser:
@@ -91,15 +98,16 @@ def verify(archive, *, run_tests=False, browser=False):
             subprocess.run(["node", "tools/validate_account_browser.cjs", str(demo)], cwd=root, env=env, check=True)
             subprocess.run(["node", "tools/validate_real_account_browser.cjs", str(parliament)], cwd=root, env=env, check=True)
             subprocess.run(["node", "tools/validate_open_browser.cjs", str(english)], cwd=root, env=env, check=True)
+            subprocess.run(["node", "tools/validate_model_browser.cjs", str(model)], cwd=root, env=env, check=True)
             subprocess.run(["node", "tools/validate_narrative_browser.cjs"], cwd=root, env=env, check=True)
         print(f"Verified {len(entries)} manifest entries, {len(expected)} archive files, Parliament source hashes "
-              "and byte-identical offline builds of the civic, Parliament and English discovery workspaces.")
+              "and byte-identical offline builds of the civic, Parliament, English discovery and model workspaces.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, nargs="?", default=ROOT / "dist" / f"Influence_Observatory_v{VERSION}.zip")
     parser.add_argument("--tests", action="store_true", help="Run the complete unittest suite from the extraction")
-    parser.add_argument("--browser", action="store_true", help="Run four Chromium suites on the extracted workspaces")
+    parser.add_argument("--browser", action="store_true", help="Run five Chromium suites on the extracted workspaces")
     args = parser.parse_args()
     verify(args.archive, run_tests=args.tests, browser=args.browser)
