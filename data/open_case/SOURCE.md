@@ -68,6 +68,6 @@ cmp outputs/hansard/posts.jsonl data/open_case/posts.jsonl
 cmp outputs/hansard/context.jsonl data/open_case/context.jsonl
 ```
 
-The [example review](example_review_065.json) is an automated walkthrough on the
-22-row import. Its reviewer ID and timestamp describe a browser test.
-It contains no independent human judgment.
+The [v0.6.6 example review](example_review_066.json) and [v0.6.5 example](example_review_065.json) are automated walkthroughs on the
+22-row import. The reviewer IDs and timestamps describe browser tests.
+Neither contains independent human judgment.

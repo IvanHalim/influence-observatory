@@ -1,35 +1,133 @@
-include README.md CHANGELOG.md MANIFEST.json .gitignore .gitattributes
-include package.json package-lock.json
-include MODEL_PROTOCOL.md OPEN_EVALUATION.md OPEN_PROTOCOL.md OPEN_STANCE_PROTOCOL.md OPEN_EZ_PROTOCOL.md
+# One allowlist for the source ZIP and Python source distribution.
+# Clear setuptools' automatic discovery before adding individual approved paths.
+# Only literal 'include' entries below. Keep local inputs and outputs out of this list.
+global-exclude *
 
-include docs/DATA_CARD.md docs/OBSERVATION_SCHEMA.md docs/REAL_WORLD_DATA.md docs/UK_PARLIAMENT_CASE_STUDY.md
-include docs/ACCOUNT_ANNOTATION.md docs/ACCOUNT_EVALUATION.md docs/NARRATIVE_CODEBOOK.md docs/NARRATIVE_EVALUATION.md
-include docs/IMPROVEMENT_REPORT.md docs/OPEN_PLAN.md docs/IMPLEMENTATION_STATUS.md docs/ROADMAP.md docs/UPDATE_INSTRUCTIONS.md
-include docs/validation/FIX_NOTES.md docs/validation/VALIDATION_REPORT.md docs/validation/V04_VALIDATION_REPORT.md
-include docs/validation/V05_VALIDATION_REPORT.md docs/validation/V06_CHECKPOINTS.md docs/validation/V06_VALIDATION_REPORT.md
+include .gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md MANIFEST.in MANIFEST.json MODEL_PROTOCOL.md
+include OPEN_EVALUATION.md OPEN_EZ_PROTOCOL.md OPEN_PROTOCOL.md OPEN_STANCE_PROTOCOL.md README.md
+include package-lock.json package.json pyproject.toml
 
-include notebooks/Build_Influence_Observatory_Step_by_Step.ipynb notebooks/Real_World_Integration_and_Review.ipynb
-include notebooks/Account_Histories_Communities_and_Review.ipynb notebooks/Narrative_Intelligence_and_Review.ipynb
-include notebooks/Discovering_English_Issues.ipynb
+include .github/workflows/ci.yml
 
-include reports/Workspace_Guide.html reports/Influence_Observatory.html reports/Real_World_Observatory.html
-include reports/Account_Observatory.html reports/UK_Parliament_Observatory.html
-include reports/Narrative_Observatory.html reports/Open_Narrative_Observatory.html reports/Model_Narrative_Observatory.html
+include benchmarks/account_browser_validation.json benchmarks/account_evaluation.json
+include benchmarks/account_notebook_validation.json benchmarks/audit_fix_validation.json
+include benchmarks/browser_validation.json benchmarks/civic_baseline_319c.json
+include benchmarks/content_evaluation.json benchmarks/content_performance.json benchmarks/ez_stance.json
+include benchmarks/model_browser.json benchmarks/model_evaluation.json
+include benchmarks/model_notebook_validation.json benchmarks/narrative_browser_validation.json
+include benchmarks/narrative_evaluation.json benchmarks/narrative_notebook_validation.json
+include benchmarks/notebook_validation.json benchmarks/open_browser.json benchmarks/open_case_cost.json
+include benchmarks/open_evaluation.json benchmarks/open_notebook_validation.json
+include benchmarks/open_regression_066.json benchmarks/open_targets.jsonl benchmarks/package_validation.json
+include benchmarks/parliament_browser_validation.json benchmarks/python_validation.json
+include benchmarks/real_case_study.json benchmarks/real_notebook_validation.json
+include benchmarks/reference_analysis.json benchmarks/review_dom_validation.json benchmarks/semantic_model.json
+include benchmarks/semantic_validation.json benchmarks/v04_validation.json
 
-recursive-include influence_observatory *.html *.js
-include influence_observatory/parliament_readings.json
-recursive-include tools *.py *.cjs
-recursive-include tests *.py
-recursive-include benchmarks *.json
-include benchmarks/open_targets.jsonl
+include data/content_demo_posts.csv data/content_demo_truth.json data/demo_posts.csv data/demo_truth.json
+include data/narrative_blind_review.jsonl data/park_policy.jsonl data/park_policy_source.json
 
-recursive-include data *.csv *.json
-include data/park_policy.jsonl data/narrative_blind_review.jsonl
-include data/account_demo/posts.jsonl data/account_demo/observations.jsonl data/account_demo/blind_pairs.jsonl
-include data/model_case/posts.jsonl data/model_case/recorded.jsonl data/model_case/SOURCE.md
-recursive-include data/open_case *.jsonl *.md
-include data/open_review/blind.jsonl
-recursive-include data/parliament_bluesky *.jsonl *.json *.md
+include data/account_demo/blind_pairs.jsonl data/account_demo/expectations.json
+include data/account_demo/observations.jsonl data/account_demo/posts.jsonl data/account_demo/source.json
+
+include data/model_case/SOURCE.md data/model_case/diagnostic.json data/model_case/posts.jsonl
+include data/model_case/recorded.jsonl
+
+include data/open_case/SOURCE.md data/open_case/context.jsonl data/open_case/example_review.json
+include data/open_case/example_review_065.json data/open_case/example_review_066.json
+include data/open_case/posts.jsonl data/open_case/source.json
+
+include data/open_review/blind.jsonl data/open_review/challenges.json
+
+include data/parliament_bluesky/SOURCE.md data/parliament_bluesky/embeddings.json
+include data/parliament_bluesky/observations.jsonl data/parliament_bluesky/posts.jsonl
+include data/parliament_bluesky/provenance.json data/parliament_bluesky/source.json
+
+include data/real_world/SOURCE.json data/real_world/UPSTREAM_README.txt
 include data/real_world/honduras-bad-anonymized.jsonl data/real_world/honduras-good-anonymized.jsonl
-include data/real_world/UPSTREAM_README.txt
+
 include data/target_probe/SOURCE.md data/target_probe/environment.jsonl
+
+include docs/ACCOUNT_ANNOTATION.md docs/ACCOUNT_EVALUATION.md docs/DATA_CARD.md docs/IMPLEMENTATION_STATUS.md
+include docs/IMPROVEMENT_REPORT.md docs/NARRATIVE_CODEBOOK.md docs/NARRATIVE_EVALUATION.md
+include docs/OBSERVATION_SCHEMA.md docs/OPEN_PLAN.md docs/PERFORMANCE.md docs/README.md docs/REAL_WORLD_DATA.md
+include docs/ROADMAP.md docs/SETUP.md docs/UK_PARLIAMENT_CASE_STUDY.md docs/UPDATE_INSTRUCTIONS.md
+include docs/WORKFLOWS.md
+
+include docs/validation/EXTRACTION_066.md docs/validation/FIX_NOTES.md docs/validation/V04_VALIDATION_REPORT.md
+include docs/validation/V05_VALIDATION_REPORT.md docs/validation/V066_VALIDATION_REPORT.md
+include docs/validation/V06_CHECKPOINTS.md docs/validation/V06_VALIDATION_REPORT.md
+include docs/validation/VALIDATION_REPORT.md
+
+include influence_observatory/__init__.py influence_observatory/__main__.py
+include influence_observatory/account_contradictions.js influence_observatory/account_desk.html
+include influence_observatory/account_desk.js influence_observatory/account_engagement.js
+include influence_observatory/account_export.js influence_observatory/account_history.js
+include influence_observatory/account_layers.js influence_observatory/accounts.py
+include influence_observatory/content.py influence_observatory/core.py influence_observatory/demo.py
+include influence_observatory/experiments.py influence_observatory/explorer.html
+include influence_observatory/ingest.py influence_observatory/local_model.py
+include influence_observatory/model_grounding.py influence_observatory/model_worker.py
+include influence_observatory/narrative.py influence_observatory/narrative_desk.html
+include influence_observatory/narrative_desk.js influence_observatory/observations.py
+include influence_observatory/open_analysis.py influence_observatory/open_english.py
+include influence_observatory/parliament_business.py influence_observatory/parliament_readings.json
+include influence_observatory/parliament_tour.html influence_observatory/parliament_tour.js
+include influence_observatory/priority.py influence_observatory/relationships.js
+include influence_observatory/report.py influence_observatory/review.js influence_observatory/review.py
+include influence_observatory/semantic.py
+
+include notebooks/Account_Histories_Communities_and_Review.ipynb
+include notebooks/Build_Influence_Observatory_Step_by_Step.ipynb notebooks/Discovering_English_Issues.ipynb
+include notebooks/Narrative_Intelligence_and_Review.ipynb notebooks/Real_World_Integration_and_Review.ipynb
+
+include reports/Account_Observatory.html reports/Influence_Observatory.html
+include reports/Model_Narrative_Observatory.html reports/Narrative_Observatory.html
+include reports/Open_Narrative_Observatory.html reports/Real_World_Observatory.html
+include reports/UK_Parliament_Observatory.html reports/Workspace_Guide.html
+
+include tests/test_account_contradictions.py tests/test_account_layers.py tests/test_accounts.py
+include tests/test_analysis.py tests/test_audit_fixes.py tests/test_content.py tests/test_ez_stance.py
+include tests/test_ingest.py tests/test_local_model.py tests/test_model_evaluation.py
+include tests/test_model_grounding.py tests/test_model_workflow.py tests/test_narrative.py
+include tests/test_narrative_workflow.py tests/test_observations.py tests/test_open_english.py
+include tests/test_open_evaluation.py tests/test_open_workflow.py tests/test_parliament_business.py
+
+include tools/benchmark_content.py tools/build_account_notebook.py tools/build_model_case.py
+include tools/build_narrative_notebook.py tools/build_notebook.py tools/build_open_case.py
+include tools/build_parliament_case.py tools/build_real_world_notebook.py tools/encode_parliament_case.py
+include tools/evaluate_accounts.cjs tools/evaluate_accounts.py tools/evaluate_ez_stance.py
+include tools/evaluate_model.py tools/evaluate_narratives.py tools/evaluate_open.py tools/fetch_real_sample.py
+include tools/package_release.py tools/prepare_open_case.py tools/prepare_target_probe.py
+include tools/reproduce_experiments.py tools/reproduce_real_case.py tools/validate_account_browser.cjs
+include tools/validate_account_notebook.py tools/validate_explorer.py tools/validate_model_browser.cjs
+include tools/validate_narrative_browser.cjs tools/validate_narrative_notebook.py tools/validate_notebook.py
+include tools/validate_open_browser.cjs tools/validate_real_account_browser.cjs tools/validate_real_notebook.py
+include tools/validate_release.py tools/validate_review_dom.cjs tools/validate_semantic.py
+
+# v0.7 offline community investigation
+include influence_observatory/bundle.py influence_observatory/contextual.py
+include influence_observatory/communities.js influence_observatory/community_export.js
+include influence_observatory/community_desk.html influence_observatory/community_desk.js
+include data/community_demo/manifest.json data/community_demo/posts.jsonl
+include data/community_demo/observations.jsonl data/community_demo/claim_links.json
+include benchmarks/contextual_07.json benchmarks/community_cost.json benchmarks/producer_07.json
+include benchmarks/harbour_study.json benchmarks/parliament_study.json benchmarks/community_notebook_validation.json
+include docs/COMMUNITY_METHODS.md docs/DATASET_CONTRACT.md docs/REFERENCE_EVALUATION.md
+include docs/COMMUNITY_WALKTHROUGH.md docs/validation/V07_VALIDATION_REPORT.md
+include notebooks/Communities_Claims_and_Context.ipynb reports/Community_Observatory.html
+include tests/fixtures/community_expected.json tests/test_bundle.py tests/test_communities.py
+include tests/test_contextual.py tests/test_community_workflow.py
+include tools/benchmark_communities.py tools/build_community_case.py tools/build_community_fixture.py
+include tools/evaluate_contextual.py tools/check_social_export.py
+include tools/validate_community_browser.cjs tools/validate_community_notebook.py
+
+# v0.7.1 CSV overview
+include influence_observatory/local_app.py influence_observatory/quick.py influence_observatory/quick_report.py
+include influence_observatory/overview.html influence_observatory/overview.js influence_observatory/overview.css
+include influence_observatory/riverside.csv
+include docs/QUICK_INPUTS.md docs/LOCAL_SESSION.md docs/QUICK_MEASUREMENTS.md docs/validation/V071_VALIDATION_REPORT.md
+include docs/images/overview-desktop.png docs/images/overview-mobile.png
+include benchmarks/quick_071.json
+include tests/test_quick.py tests/test_local_app.py tests/test_quick_workflow.py
+include tools/benchmark_quick.py tools/validate_quick_browser.cjs

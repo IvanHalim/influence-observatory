@@ -13,7 +13,7 @@ from influence_observatory.core import (
     hour_bucket, null_comparison, evaluate_pairs,
 )
 from influence_observatory.demo import make_demo
-from influence_observatory.report import build_payload, render_html
+from influence_observatory.report import build_payload, render_html, save_report
 
 
 BASE = parse_timestamp("2026-01-01T00:00:00Z")
@@ -189,6 +189,14 @@ class ExperimentTests(unittest.TestCase):
         self.assertFalse(payload["synthetic"])
         self.assertNotIn("ground_truth",payload)
         self.assertNotIn("synthetic_evaluation",payload)
+
+    def test_offline_file_uses_lf_without_changing_source_line_breaks(self):
+        payload = build_payload([post("p", "A", 0, text="First\r\nSecond\nThird")], run_references=False)
+        with tempfile.TemporaryDirectory() as folder:
+            data = save_report(payload, Path(folder) / "report.html").read_bytes()
+        self.assertEqual(data, render_html(payload).encode("utf-8"))
+        self.assertNotIn(b"\r\n", data)
+        self.assertIn(b"First\\r\\nSecond\\nThird", data)
 
     def test_report_escapes_script_termination_and_quotes(self):
         rows=[post("a","A",0,text='</script><script>window.PWNED=true</script>')]

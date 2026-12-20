@@ -763,6 +763,13 @@ function startNarrativeDesk(report) {
     }
     globalThis.ObservatoryNarrativeDesk = {
       getReview: () => validReview ? JSON.parse(JSON.stringify(envelope())) : null,
+      previewReview(session) {
+        return envelope(mergeHistories(events, validateSession(session)));
+      },
+      restoreReview(session) {
+        persist(mergeHistories(events, validateSession(session)), 'Restored compatible narrative history.');
+        draw();
+      },
       openGroup(id) {
         if (!groups.has(id)) return false;
         for (const field of el('ndFilterFields').querySelectorAll('input,select')) field.value = '';

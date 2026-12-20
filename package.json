@@ -1,13 +1,16 @@
 {
   "name": "influence-observatory-validation",
-  "version": "0.6.5",
+  "version": "0.7.1",
   "private": true,
   "description": "Optional offline DOM and Chromium validation tools",
   "scripts": {
+    "test:quick": "node tools/validate_quick_browser.cjs",
+    "test:communities": "node tools/validate_community_browser.cjs",
     "test:review": "node tools/validate_review_dom.cjs",
     "test:accounts": "node tools/validate_account_browser.cjs",
     "test:parliament": "node tools/validate_real_account_browser.cjs reports/UK_Parliament_Observatory.html",
     "test:open": "node tools/validate_open_browser.cjs reports/Open_Narrative_Observatory.html",
+    "test:model": "node tools/validate_model_browser.cjs reports/Model_Narrative_Observatory.html",
     "test:narrative": "node tools/validate_narrative_browser.cjs"
   },
   "devDependencies": {

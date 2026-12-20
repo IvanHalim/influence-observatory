@@ -1,3 +1,19 @@
+# v0.6.6 regression
+
+The [English rerun](validation/EXTRACTION_066.md) reuses exposed study samples.
+Only aggregates are added for external evaluations. The [new Commons example](../data/open_case/example_review_066.json)
+is an automated review. The [performance fixtures](PERFORMANCE.md) are synthetic.
+
+## Source notices
+
+| Material | Provenance and notices to preserve |
+| --- | --- |
+| Parliament posts, Hansard, curated excerpts and derivatives in reports | Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). See the [six-account archive](../data/parliament_bluesky/SOURCE.md) and [Commons selection](../data/open_case/SOURCE.md). Treat platform metadata and third-party rights separately. |
+| Honduras prefixes | University of Pisa and CNR, [record and CC BY 4.0 attribution](REAL_WORLD_DATA.md). Keep the [upstream research-use notice](../data/real_world/UPSTREAM_README.txt), selection description and authors. |
+| IBM Claim Stance extract and [derived span audit](../benchmarks/open_targets.jsonl) | [Wikipedia contributors and IBM](../data/target_probe/SOURCE.md). Preserve the copyright section's CC BY-SA 3.0 terms despite the differing metadata badge. See [modifications and sources](../OPEN_EVALUATION.md). |
+| VAST and EZ-STANCE | [Evaluation provenance](../OPEN_EVALUATION.md) and [model protocol](../MODEL_PROTOCOL.md). External posts, labels, private journals and predictions are excluded. Only permitted aggregates are intended for sharing. |
+| Models and outputs | [Qwen](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) and [Unsloth GGUF](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) list Apache-2.0. See also the [MiniLM card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). No weights are bundled. Frozen vectors and the [fictional recording](../data/model_case/SOURCE.md) retain their provenance. |
+
 # v0.6.5 model study
 
 The [development card](../data/model_case/SOURCE.md) describes the fictional

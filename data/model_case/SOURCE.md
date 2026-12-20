@@ -20,7 +20,7 @@ without distributing any user cache or model weights.
 
 Run `python tools/build_model_case.py` for recorded replay or use
 `python tools/build_model_case.py --model .cache/observatory/Qwen3-4B-Instruct-2507-Q4_K_M.gguf --checkpoint outputs/fresh-pilot.jsonl --out outputs/fresh-pilot.html`
-for a new local run using [the optional setup](../../README.md#local-model-setup).
+for a new local run using [the optional setup](../../docs/SETUP.md#local-model-setup).
 For the diagnostic inputs, make one discovery batch of all texts first.
 Only then call the supplied-target operation with the corresponding topic.
 Results may vary across runtimes and hardware.

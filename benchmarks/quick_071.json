@@ -1,0 +1,223 @@
+{
+  "version": "0.7.1",
+  "machine": {
+    "system": "macOS-13.4-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cores": 8,
+    "cpu": "Apple M1",
+    "python": "3.12.16",
+    "ram_bytes": 17179869184
+  },
+  "trials": 3,
+  "poll_seconds": 0.02,
+  "command": "python -m influence_observatory analyze FILE --no-open",
+  "stages": "Seconds from launch to printed URL, first ready status and first decoded result. Rerun times start before requesting a new job and include result retrieval. All stages exclude browser rendering.",
+  "cases": [
+    {
+      "file": "Riverside market.csv",
+      "bytes": 4175,
+      "sha256": "fab44619f4965f6b651dd80fab8cabe8c8efa24bad8cfc000fd322a11498cda0",
+      "observations": {
+        "quick": {
+          "run_id": "8c810206ebe8b274de6485614fe463ff381c385f25715c17f3d4d9a7a7be93d5",
+          "sampled": false,
+          "input_rows": 49,
+          "selected_rows": 49,
+          "posts": 49,
+          "accounts": 12,
+          "days": 7,
+          "repeated_wordings": 2,
+          "repeated_links": 1,
+          "eligible": 49,
+          "methods": [
+            "normalized",
+            "url"
+          ],
+          "score": 70,
+          "max_gap_seconds": 86400,
+          "candidates": {
+            "normalized": 21,
+            "url": 9
+          },
+          "post_pairs": {
+            "normalized": 21,
+            "url": 9
+          },
+          "reference": "skipped",
+          "candidate_limit": 5000
+        },
+        "deeper": {
+          "run_id": "d14dcc8dfa6e6e2c759d289f08dbba29e7fb7e6cb2f2c1708cb23ffb6f03772f",
+          "sampled": false,
+          "input_rows": 49,
+          "selected_rows": 49,
+          "posts": 49,
+          "accounts": 12,
+          "days": 7,
+          "repeated_wordings": 2,
+          "repeated_links": 1,
+          "eligible": 49,
+          "methods": [
+            "normalized",
+            "url",
+            "jaccard",
+            "tfidf"
+          ],
+          "score": 70,
+          "max_gap_seconds": 86400,
+          "candidates": {
+            "normalized": 21,
+            "url": 9,
+            "jaccard": 194,
+            "tfidf": 194
+          },
+          "post_pairs": {
+            "normalized": 21,
+            "url": 9,
+            "jaccard": 26,
+            "tfidf": 27
+          },
+          "reference": "complete",
+          "candidate_limit": 100000
+        },
+        "quick_union": 27,
+        "deeper_union": 31,
+        "extra_inside_quick_rows": 4,
+        "extra_outside_quick_rows": 0
+      },
+      "seconds": [
+        {
+          "url": 0.05113491699739825,
+          "first_ready": 0.12927212499198504,
+          "first_result": 0.13232029200298712,
+          "quick_rerun": 0.08047658299619798,
+          "deeper_rerun": 0.08004283400077838
+        },
+        {
+          "url": 0.047826207999605685,
+          "first_ready": 0.1237857499945676,
+          "first_result": 0.12714804099232424,
+          "quick_rerun": 0.08532524999463931,
+          "deeper_rerun": 0.13204591599060223
+        },
+        {
+          "url": 0.05032900000514928,
+          "first_ready": 0.13073849999636877,
+          "first_result": 0.13437324999540579,
+          "quick_rerun": 0.0805346250126604,
+          "deeper_rerun": 0.08031129099254031
+        }
+      ],
+      "median_seconds": {
+        "url": 0.05032900000514928,
+        "first_ready": 0.12927212499198504,
+        "first_result": 0.13232029200298712,
+        "quick_rerun": 0.0805346250126604,
+        "deeper_rerun": 0.08031129099254031
+      }
+    },
+    {
+      "file": "Fictional notices – 60 days.csv",
+      "bytes": 137040,
+      "sha256": "c80e546bceec1d7713d67f5d1b37f09c361deaede2d3dc3b2b37ff66a1336daa",
+      "observations": {
+        "quick": {
+          "run_id": "487212f9648ce07c992108d0c6556ced58d9d95ccf1b99a4359c9d394c8b86c1",
+          "sampled": true,
+          "input_rows": 1200,
+          "selected_rows": 500,
+          "posts": 500,
+          "accounts": 60,
+          "days": 25,
+          "repeated_wordings": 125,
+          "repeated_links": 125,
+          "eligible": 500,
+          "methods": [
+            "normalized",
+            "url"
+          ],
+          "score": 70,
+          "max_gap_seconds": 86400,
+          "candidates": {
+            "normalized": 125,
+            "url": 125
+          },
+          "post_pairs": {
+            "normalized": 125,
+            "url": 125
+          },
+          "reference": "skipped",
+          "candidate_limit": 5000
+        },
+        "deeper": {
+          "run_id": "07ece80ea01445ca5ff987020d698c46be0af296cf8004289447efe052922a00",
+          "sampled": false,
+          "input_rows": 1200,
+          "selected_rows": 1200,
+          "posts": 1200,
+          "accounts": 60,
+          "days": 60,
+          "repeated_wordings": 300,
+          "repeated_links": 300,
+          "eligible": 1200,
+          "methods": [
+            "normalized",
+            "url",
+            "jaccard",
+            "tfidf"
+          ],
+          "score": 70,
+          "max_gap_seconds": 86400,
+          "candidates": {
+            "normalized": 300,
+            "url": 300,
+            "jaccard": 17379,
+            "tfidf": 17379
+          },
+          "post_pairs": {
+            "normalized": 300,
+            "url": 300,
+            "jaccard": 900,
+            "tfidf": 900
+          },
+          "reference": "complete",
+          "candidate_limit": 100000
+        },
+        "quick_union": 125,
+        "deeper_union": 900,
+        "extra_inside_quick_rows": 250,
+        "extra_outside_quick_rows": 525
+      },
+      "seconds": [
+        {
+          "url": 0.04728704199078493,
+          "first_ready": 0.20795791699492838,
+          "first_result": 0.2213027089892421,
+          "quick_rerun": 0.20679212499817368,
+          "deeper_rerun": 0.48218483399250545
+        },
+        {
+          "url": 0.05084341700421646,
+          "first_ready": 0.20621220899920445,
+          "first_result": 0.22088637499837205,
+          "quick_rerun": 0.1663224590010941,
+          "deeper_rerun": 0.5225511659955373
+        },
+        {
+          "url": 0.052329665995785035,
+          "first_ready": 0.20760979100305121,
+          "first_result": 0.22208300000056624,
+          "quick_rerun": 0.17096766699978616,
+          "deeper_rerun": 0.4918509580020327
+        }
+      ],
+      "median_seconds": {
+        "url": 0.05084341700421646,
+        "first_ready": 0.20760979100305121,
+        "first_result": 0.2213027089892421,
+        "quick_rerun": 0.17096766699978616,
+        "deeper_rerun": 0.4918509580020327
+      }
+    }
+  ]
+}

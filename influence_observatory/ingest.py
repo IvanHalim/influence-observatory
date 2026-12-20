@@ -72,14 +72,15 @@ def iter_rows(path, file_format="auto"):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         if kind == "csv":
             reader = csv.DictReader(stream, strict=True)
-            if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
-                raise ValueError(f"{path.name}: missing or duplicate CSV headers")
             try:
+                headers = reader.fieldnames
+                if not headers or not all(h.strip() for h in headers) or len(headers) != len(set(headers)):
+                    raise ValueError(f"{path.name}: missing or duplicate CSV headers")
                 for row in reader:
                     error = "Wrong number of CSV columns" if None in row or any(v is None for v in row.values()) else None
                     yield reader.line_num, row if not error else {"malformed_csv": str(row)}, error
             except csv.Error as exc:
-                raise ValueError(f"{path.name}, near line {reader.line_num}: malformed CSV ({exc})") from exc
+                raise ValueError(f"{path.name}, near line {reader.reader.line_num}: malformed CSV ({exc})") from exc
         else:
             for line, text in enumerate(stream, 1):
                 if not text.strip():

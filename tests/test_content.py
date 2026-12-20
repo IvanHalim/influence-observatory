@@ -67,7 +67,11 @@ class SimilarityTests(unittest.TestCase):
                     expected={}
                     for i,j in combinations(range(len(rows)),2):
                         delta=abs((rows[i].timestamp-rows[j].timestamp).total_seconds())
-                        score=similarity_score(prepared[i],prepared[j],method)
+                        if method == 'jaccard':
+                            left, right = prepared[i], prepared[j]
+                            score = 100 * len(left & right) / len(left | right)
+                        else:
+                            score=similarity_score(prepared[i],prepared[j],method)
                         if rows[i].account_id==rows[j].account_id or delta>window: continue
                         if method in ('exact','normalized') and score!=100:continue
                         if score>=threshold:expected[frozenset((rows[i].post_id,rows[j].post_id))]=score
@@ -80,6 +84,25 @@ class SimilarityTests(unittest.TestCase):
         rows=[post(str(i),str(i),0,f'unique{i}') for i in range(100)]
         self.assertEqual(content_evidence(rows,'jaccard',1)['comparisons'],0)
         self.assertEqual(content_evidence(rows,'jaccard',0)['comparisons'],4950)
+
+    def test_author_changes_and_eviction_preserve_order_and_inclusive_limit(self):
+        rows = [post(pid, author, t, 'Ｆｏｏ bar' if author == 'A' else 'foo BAR')
+                for pid, author, t in [('a', 'A', 0), ('b', 'A', 0), ('c', 'B', 2),
+                                       ('d', 'B', 3), ('e', 'B', 5), ('f', 'A', 5)]]
+        for method, floor in [('jaccard', 0), ('jaccard', 100), ('normalized', 100), ('tfidf', 0)]:
+            with self.subTest(method=method, floor=floor):
+                result = content_evidence(reversed(rows), method, floor, 2, comparison_limit=4)
+                self.assertEqual(result['comparisons'], 4)
+                self.assertEqual([(e['post_a'], e['post_b']) for e in result['evidence']],
+                                 [('a', 'c'), ('b', 'c'), ('f', 'd'), ('f', 'e')])
+                with self.assertRaisesRegex(ValueError, f'{method} .*candidate 4 .*per-call limit of 3') as failure:
+                    content_evidence(rows, method, floor, 2, comparison_limit=3)
+                self.assertEqual('--min-similarity' in str(failure.exception), floor == 0)
+
+    def test_fixed_reference_guard_identifies_independent_window(self):
+        rows = [replace(post(str(i), str(i), i, 'foo'), url='https://example.org/') for i in range(2)]
+        with self.assertRaisesRegex(ValueError, 'shared url .*300s.*per-call limit of 0.*--skip-references'):
+            build_payload(rows, max_window_seconds=0, comparison_limit=0)
 
 
 class TemporalAndEventTests(unittest.TestCase):

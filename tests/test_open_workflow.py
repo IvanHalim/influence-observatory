@@ -99,6 +99,28 @@ class OpenWorkflow(unittest.TestCase):
             self.assertEqual(run["records"][0]["stances"], [])
             self.assertEqual(run["backend"]["name"], "open-en")
 
+    def test_inline_quotation_cannot_validate_as_author_evidence(self):
+        text = "Mira said, “I support more buses.”"
+        source = post("x", text)
+        # Simulate a parser returning valid offsets and IDs, but the wrong voice.
+        with patch.object(open_english, "_voices",
+                          return_value=[(text.index("I support"), text.index("”"), open_english.AUTHOR)]):
+            invalid = analyze(source)
+        self.assertEqual(invalid["scope"]["status_counts"], {"invalid_output": 1})
+        self.assertEqual(invalid["records"][0]["claims"], [])
+        self.assertEqual(invalid["records"][0]["stances"], [])
+        self.assertEqual(analyze(source)["records"][0]["claims"][0]["speaker"], "Mira")
+
+    def test_previous_grammar_review_requires_reassessment(self):
+        rows = [post("a", "Wind power produces no waste.")]
+        with patch.dict(open_analysis.BACKEND, revision="0.6.5-r1"):
+            old = payload(rows)["accounts"]
+        current = payload(rows)["accounts"]
+        self.assertEqual(old["dataset_fingerprint"], current["dataset_fingerprint"])
+        with self.assertRaisesRegex(ValueError, "Reassessment"):
+            analyze_account_view(current, {"account": ["import", "A"], "experimental": True,
+                                           "basis": "reviewed", "review": review_session(old, [])})
+
     def test_limits_and_partial_batch(self):
         # Advance the clock between records, leaving the actual extractor intact.
         now = 0

@@ -1,0 +1,2071 @@
+{
+  "reference": {
+    "settings": {
+      "model": "contextual/1",
+      "scope": "full eligible import",
+      "method": "normalized",
+      "min_events": 2,
+      "min_similarity": 70,
+      "window_seconds": 3600,
+      "repeats": 19,
+      "seed": 17,
+      "comparison_limit": 2000000,
+      "legacy_seconds": 2419200,
+      "constraints": [
+        "platform",
+        "declared language",
+        "UTC hour"
+      ],
+      "min_stratum_posts": 4,
+      "min_stratum_authors": 2
+    },
+    "dataset_fingerprint": "29a6898ab0f92e6e9df718577c0ce0de10f91f49984ff3b9b747cea3ec8e3c62",
+    "run_id": "a88f8a401908335408202af1e4fcb5bb7e036a9c6aa5a8e177abeafbae3d7279",
+    "eligible": 87,
+    "comparisons": 2808,
+    "candidate_pairs": 72,
+    "comparison_bound": 2808,
+    "observed": 8,
+    "contextual": {
+      "name": "Platform × declared language × UTC hour",
+      "counts": [
+        10,
+        17,
+        14,
+        12,
+        14,
+        15,
+        14,
+        13,
+        15,
+        15,
+        13,
+        12,
+        14,
+        13,
+        14,
+        12,
+        20,
+        11,
+        11
+      ],
+      "mean": 13.631578947368421,
+      "sd": 2.2292440615313023,
+      "difference": -5.631578947368421,
+      "valid": 19,
+      "effective": 19,
+      "degenerate": false,
+      "reason": null,
+      "strata": 13,
+      "movable_strata": 5,
+      "movable_posts": 76,
+      "comparisons": 1368
+    },
+    "legacy": {
+      "name": "Legacy 28-day UTC author shuffle",
+      "counts": [
+        12,
+        15,
+        14,
+        15,
+        8,
+        12,
+        9,
+        15,
+        12,
+        12,
+        13,
+        14,
+        13,
+        12,
+        16,
+        16,
+        12,
+        14,
+        14
+      ],
+      "mean": 13.052631578947368,
+      "sd": 2.0640706895923766,
+      "difference": -5.052631578947368,
+      "valid": 19,
+      "effective": 19,
+      "degenerate": false,
+      "reason": null,
+      "strata": 3,
+      "movable_strata": 2,
+      "movable_posts": 86,
+      "comparisons": 1368
+    },
+    "interpretation": "Descriptive sensitivity to author assignment. Simulation spread does not measure intent or population uncertainty.",
+    "unknown_context_posts": 1,
+    "accounts": 9,
+    "signal_posts": 87,
+    "status": "complete",
+    "reason": null
+  },
+  "capabilities": {
+    "format": "observatory-dataset/1",
+    "dataset_id": "fictional-harbour-1",
+    "completeness": "partial",
+    "period": {
+      "start": "2026-05-01T00:00:00Z",
+      "end": "2026-06-04T23:59:59.999999Z"
+    },
+    "gaps": [
+      {
+        "start": "2026-05-22T00:00:00Z",
+        "end": "2026-05-28T23:59:59.999999Z",
+        "reason": "Simulated feed outage"
+      }
+    ],
+    "exclusions": [
+      "Private notices omitted"
+    ],
+    "redistribution": "Fictional public teaching fixture, no platform data.",
+    "counts": {
+      "retained": 88,
+      "eligible": 87,
+      "accounts": 9,
+      "undated": 1,
+      "missing_language": 1,
+      "multi_link": 1,
+      "linked_posts": 1,
+      "relations": 4,
+      "observed": 88,
+      "collected": 88,
+      "observations": 4,
+      "observation_kinds": {
+        "post_metric": 1,
+        "list": 1,
+        "follow": 1,
+        "interaction": 1
+      }
+    },
+    "views": [
+      {
+        "name": "Account history",
+        "status": "available",
+        "detail": "87 dated posts with account IDs. Undated items stay in review."
+      },
+      {
+        "name": "Sharing communities",
+        "status": "available",
+        "detail": "9 observed accounts. Edges still need matching events."
+      },
+      {
+        "name": "Claim review",
+        "status": "limited",
+        "detail": "Review passages before comparing claims. Missing language stays unknown."
+      },
+      {
+        "name": "Shared URLs",
+        "status": "available",
+        "detail": "At most one URL per post contributes to matching."
+      },
+      {
+        "name": "Explicit relations",
+        "status": "available",
+        "detail": "Endpoints track supplied links. Missing action times remain unknown."
+      },
+      {
+        "name": "Follow snapshots",
+        "status": "available",
+        "detail": "Only at recorded observation times."
+      },
+      {
+        "name": "Engagement",
+        "status": "available",
+        "detail": "Counters are measurements. Only explicit interaction records describe individual actions."
+      },
+      {
+        "name": "Contextual reference",
+        "status": "limited",
+        "detail": "86 eligible posts have usable platform, language and time fields. Check mobility in the reference."
+      }
+    ]
+  },
+  "analysis": {
+    "schema_version": "communities/1",
+    "run_id": "6ca5899508d1a897",
+    "graph_id": "3c33b63534493dc5",
+    "dataset_fingerprint": "29a6898ab0f92e6e9df718577c0ce0de10f91f49984ff3b9b747cea3ec8e3c62",
+    "narrative_run_id": "run-342a5987a0695f08dde353c53bc119f77fa1df5255099e0bda8604ff0f42d0fe",
+    "review_revision": "91651ecd73129cf7",
+    "settings": {
+      "start": "2026-05-01",
+      "end": "2026-06-04",
+      "days": 7,
+      "method": "normalized",
+      "gap": 3600,
+      "minimum": 2,
+      "score": 70,
+      "overlap": 0.25,
+      "shared": 1,
+      "platform": "",
+      "basis": "reviewed"
+    },
+    "algorithm": {
+      "name": "Undirected connected components",
+      "seed": null,
+      "time": "Retrospective UTC publication dates, inclusive",
+      "weight": "Maximum one-to-one count of distinct content events within each snapshot",
+      "lineage": "Adjacent membership Jaccard, all qualifying overlaps retained"
+    },
+    "candidates": 72,
+    "coverage": {
+      "eligible": 87,
+      "accounts": 9,
+      "analyzed": 4,
+      "partial": 0,
+      "reviewed": 4,
+      "abstained": 81,
+      "rejected": 0,
+      "missing_context": 1,
+      "unsupported": 2,
+      "failed": 0,
+      "unavailable": 0,
+      "linked": 4,
+      "excluded": 1,
+      "outside": 0,
+      "declared_gaps": [
+        {
+          "start": "2026-05-22T00:00:00Z",
+          "end": "2026-05-28T23:59:59.999999Z",
+          "reason": "Simulated feed outage"
+        }
+      ]
+    },
+    "snapshots": [
+      {
+        "index": 0,
+        "start": "2026-05-01",
+        "end": "2026-05-07",
+        "groups": [
+          {
+            "members": [
+              "[\"town\",\"A\"]",
+              "[\"town\",\"B\"]",
+              "[\"town\",\"C\"]",
+              "[\"town\",\"D\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"B\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:note-001",
+                    "post_b": "town:note-002",
+                    "time_a": 1777593600,
+                    "time_b": 1777593605,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c",
+                    "event_b": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:note-005",
+                    "post_b": "town:note-006",
+                    "time_a": 1777594500,
+                    "time_b": 1777594505,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e",
+                    "event_b": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:weather-1",
+                    "post_b": "town:weather-2",
+                    "time_a": 1777707000,
+                    "time_b": 1777707180,
+                    "delta_seconds": 180,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              },
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"C\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-001",
+                    "post_b": "town:note-003",
+                    "time_a": 1777593600,
+                    "time_b": 1777593610,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c",
+                    "event_b": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-005",
+                    "post_b": "town:note-007",
+                    "time_a": 1777594500,
+                    "time_b": 1777594510,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e",
+                    "event_b": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:weather-1",
+                    "post_b": "town:weather-3",
+                    "time_a": 1777707000,
+                    "time_b": 1777707360,
+                    "delta_seconds": 360,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              },
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-001",
+                    "post_b": "town:note-004",
+                    "time_a": 1777593600,
+                    "time_b": 1777593615,
+                    "delta_seconds": 15,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c",
+                    "event_b": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-005",
+                    "post_b": "town:note-008",
+                    "time_a": 1777594500,
+                    "time_b": 1777594515,
+                    "delta_seconds": 15,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e",
+                    "event_b": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:weather-1",
+                    "post_b": "town:weather-4",
+                    "time_a": 1777707000,
+                    "time_b": 1777707540,
+                    "delta_seconds": 540,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              },
+              {
+                "a": "[\"town\",\"B\"]",
+                "b": "[\"town\",\"C\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-002",
+                    "post_b": "town:note-003",
+                    "time_a": 1777593605,
+                    "time_b": 1777593610,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c",
+                    "event_b": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c"
+                  },
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-006",
+                    "post_b": "town:note-007",
+                    "time_a": 1777594505,
+                    "time_b": 1777594510,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e",
+                    "event_b": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e"
+                  },
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:weather-2",
+                    "post_b": "town:weather-3",
+                    "time_a": 1777707180,
+                    "time_b": 1777707360,
+                    "delta_seconds": 180,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              },
+              {
+                "a": "[\"town\",\"B\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-002",
+                    "post_b": "town:note-004",
+                    "time_a": 1777593605,
+                    "time_b": 1777593615,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c",
+                    "event_b": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c"
+                  },
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-006",
+                    "post_b": "town:note-008",
+                    "time_a": 1777594505,
+                    "time_b": 1777594515,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e",
+                    "event_b": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e"
+                  },
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:weather-2",
+                    "post_b": "town:weather-4",
+                    "time_a": 1777707180,
+                    "time_b": 1777707540,
+                    "delta_seconds": 360,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              },
+              {
+                "a": "[\"town\",\"C\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-003",
+                    "post_b": "town:note-004",
+                    "time_a": 1777593610,
+                    "time_b": 1777593615,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c",
+                    "event_b": "53cc5ffb0a7851e0860af465706cc7dfddb0e0bd69301600aa7936ba781e206c"
+                  },
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-007",
+                    "post_b": "town:note-008",
+                    "time_a": 1777594510,
+                    "time_b": 1777594515,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e",
+                    "event_b": "ef088bca0e5e7f7638eb830a895bd6eab9b1add36d5cd13fec4a23ca8de9c94e"
+                  },
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:weather-3",
+                    "post_b": "town:weather-4",
+                    "time_a": 1777707360,
+                    "time_b": 1777707540,
+                    "delta_seconds": 180,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              }
+            ],
+            "incoming": [],
+            "outgoing": [
+              "w2-bf3d2ef2175f73f2",
+              "w2-56e7659a177b3ab6"
+            ],
+            "events": [
+              "split"
+            ],
+            "id": "w1-47f48808c236dab4",
+            "size": 4,
+            "posts": 25,
+            "post_ids": [
+              "town:note-001",
+              "town:note-005",
+              "town:weather-1",
+              "town:ferry-1",
+              "town:ferry-2",
+              "town:ferry-3",
+              "town:ferry-4",
+              "town:ferry-5",
+              "town:ferry-6",
+              "town:ferry-7",
+              "town:ferry-8",
+              "town:ferry-9",
+              "town:ferry-10",
+              "town:ferry-11",
+              "town:ferry-12",
+              "town:park-1",
+              "town:note-002",
+              "town:note-006",
+              "town:weather-2",
+              "town:note-003",
+              "town:note-007",
+              "town:weather-3",
+              "town:note-004",
+              "town:note-008",
+              "town:weather-4"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"E\"]",
+              "[\"town\",\"F\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"E\"]",
+                "b": "[\"town\",\"F\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-009",
+                    "post_b": "town:note-010",
+                    "time_a": 1777593600,
+                    "time_b": 1777593605,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "ba0ff1fe09b1c32bc9ac098aab779b900791bcbf438bf2ee5973662f0a7acd21",
+                    "event_b": "ba0ff1fe09b1c32bc9ac098aab779b900791bcbf438bf2ee5973662f0a7acd21"
+                  },
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-011",
+                    "post_b": "town:note-012",
+                    "time_a": 1777594500,
+                    "time_b": 1777594505,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "dd63a6cc4baab6f232df84ad58e79e81a3c1f22cfe823c6985840d86c6d85a4e",
+                    "event_b": "dd63a6cc4baab6f232df84ad58e79e81a3c1f22cfe823c6985840d86c6d85a4e"
+                  },
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:weather-5",
+                    "post_b": "town:weather-6",
+                    "time_a": 1777707720,
+                    "time_b": 1777707900,
+                    "delta_seconds": 180,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              }
+            ],
+            "incoming": [],
+            "outgoing": [
+              "w2-6f4eec020f594572"
+            ],
+            "events": [
+              "continuation"
+            ],
+            "id": "w1-87e26dc31facc913",
+            "size": 2,
+            "posts": 6,
+            "post_ids": [
+              "town:note-009",
+              "town:note-011",
+              "town:weather-5",
+              "town:note-010",
+              "town:note-012",
+              "town:weather-6"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"G\"]",
+              "[\"town\",\"H\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"G\"]",
+                "b": "[\"town\",\"H\"]",
+                "matching_events": 3,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-013",
+                    "post_b": "town:note-014",
+                    "time_a": 1777593600,
+                    "time_b": 1777593605,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "514d80fde8d2be064e0b999b4d0f5a70bb5f609e93d628941f858ea22c4baacb",
+                    "event_b": "514d80fde8d2be064e0b999b4d0f5a70bb5f609e93d628941f858ea22c4baacb"
+                  },
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-015",
+                    "post_b": "town:note-016",
+                    "time_a": 1777594500,
+                    "time_b": 1777594505,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "bc95ab3bb36743a80e8a84e2abb0c0ec0c647d5e3fc4b703f7b9b4cb0596cd4a",
+                    "event_b": "bc95ab3bb36743a80e8a84e2abb0c0ec0c647d5e3fc4b703f7b9b4cb0596cd4a"
+                  },
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:weather-7",
+                    "post_b": "town:weather-8",
+                    "time_a": 1777708080,
+                    "time_b": 1777708260,
+                    "delta_seconds": 180,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5",
+                    "event_b": "581f0f66f572da2a37cb17eb73f59e257e40f826566631e9914626b8430a1ad5"
+                  }
+                ],
+                "candidate_witnesses": 3
+              }
+            ],
+            "incoming": [],
+            "outgoing": [
+              "w2-3239e68a51fd2c3e"
+            ],
+            "events": [
+              "continuation"
+            ],
+            "id": "w1-1a0179b7cfa193df",
+            "size": 2,
+            "posts": 6,
+            "post_ids": [
+              "town:note-013",
+              "town:note-015",
+              "town:weather-7",
+              "town:note-014",
+              "town:note-016",
+              "town:weather-8"
+            ]
+          }
+        ],
+        "isolates": [
+          "[\"radio\",\"A\"]"
+        ],
+        "inactive": [],
+        "activity": [
+          {
+            "account_key": "[\"radio\",\"A\"]",
+            "posts": 1
+          },
+          {
+            "account_key": "[\"town\",\"A\"]",
+            "posts": 16
+          },
+          {
+            "account_key": "[\"town\",\"B\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"C\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"D\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"E\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"F\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"G\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"H\"]",
+            "posts": 3
+          }
+        ],
+        "coverage": {
+          "eligible": 38,
+          "accounts": 9,
+          "analyzed": 1,
+          "partial": 0,
+          "reviewed": 1,
+          "abstained": 36,
+          "rejected": 0,
+          "missing_context": 0,
+          "unsupported": 1,
+          "failed": 0,
+          "unavailable": 0,
+          "linked": 1,
+          "excluded": 0,
+          "declared_gaps": []
+        }
+      },
+      {
+        "index": 1,
+        "start": "2026-05-08",
+        "end": "2026-05-14",
+        "groups": [
+          {
+            "members": [
+              "[\"town\",\"A\"]",
+              "[\"town\",\"B\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"B\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:note-017",
+                    "post_b": "town:note-018",
+                    "time_a": 1778198400,
+                    "time_b": 1778198405,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "c263f198ee540f938b1dd89100ac8b18c75a69f37c9d4bbf6a6885f4644991e6",
+                    "event_b": "c263f198ee540f938b1dd89100ac8b18c75a69f37c9d4bbf6a6885f4644991e6"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:note-019",
+                    "post_b": "town:note-020",
+                    "time_a": 1778199300,
+                    "time_b": 1778199305,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "71d3b225bf904a3c38bfd55c981f78b8ee07d145e5f00d7f37ae1001cce6b5c6",
+                    "event_b": "71d3b225bf904a3c38bfd55c981f78b8ee07d145e5f00d7f37ae1001cce6b5c6"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w1-47f48808c236dab4"
+            ],
+            "outgoing": [
+              "w3-d78617ae45a77176"
+            ],
+            "events": [
+              "split",
+              "merge"
+            ],
+            "id": "w2-bf3d2ef2175f73f2",
+            "size": 2,
+            "posts": 5,
+            "post_ids": [
+              "town:note-017",
+              "town:note-019",
+              "town:clause-road",
+              "town:note-018",
+              "town:note-020"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"C\"]",
+              "[\"town\",\"D\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"C\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-021",
+                    "post_b": "town:note-022",
+                    "time_a": 1778198400,
+                    "time_b": 1778198405,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "cde584a3355e98c67b42df89a197a95b9670b5e0dfda48c4f0c9d511a58a41f3",
+                    "event_b": "cde584a3355e98c67b42df89a197a95b9670b5e0dfda48c4f0c9d511a58a41f3"
+                  },
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-023",
+                    "post_b": "town:note-024",
+                    "time_a": 1778199300,
+                    "time_b": 1778199305,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "00519c3b188518ef7a75143049c3dee310ba0fb8129034e621b293f9eb785f50",
+                    "event_b": "00519c3b188518ef7a75143049c3dee310ba0fb8129034e621b293f9eb785f50"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w1-47f48808c236dab4"
+            ],
+            "outgoing": [
+              "w3-d78617ae45a77176"
+            ],
+            "events": [
+              "split",
+              "merge"
+            ],
+            "id": "w2-56e7659a177b3ab6",
+            "size": 2,
+            "posts": 5,
+            "post_ids": [
+              "town:note-021",
+              "town:note-023",
+              "town:note-022",
+              "town:note-024",
+              "town:reply"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"E\"]",
+              "[\"town\",\"F\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"E\"]",
+                "b": "[\"town\",\"F\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-025",
+                    "post_b": "town:note-026",
+                    "time_a": 1778198400,
+                    "time_b": 1778198405,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "43fd047673d854a0727b086be2c60a53f59cfd809024cbe3a171e1cfb68fd371",
+                    "event_b": "43fd047673d854a0727b086be2c60a53f59cfd809024cbe3a171e1cfb68fd371"
+                  },
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-027",
+                    "post_b": "town:note-028",
+                    "time_a": 1778199300,
+                    "time_b": 1778199305,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "bc38998af5769b8dbe8590d8646f251860200080839080c7c42d2537b11e3260",
+                    "event_b": "bc38998af5769b8dbe8590d8646f251860200080839080c7c42d2537b11e3260"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w1-87e26dc31facc913"
+            ],
+            "outgoing": [
+              "w3-88742875baf1f851"
+            ],
+            "events": [
+              "continuation"
+            ],
+            "id": "w2-6f4eec020f594572",
+            "size": 2,
+            "posts": 5,
+            "post_ids": [
+              "town:note-025",
+              "town:note-027",
+              "town:park-2",
+              "town:note-026",
+              "town:note-028"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"G\"]",
+              "[\"town\",\"H\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"G\"]",
+                "b": "[\"town\",\"H\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-029",
+                    "post_b": "town:note-030",
+                    "time_a": 1778198400,
+                    "time_b": 1778198405,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "8ec3fd5085dcbb15abc6ef9761be92375f8e06e1893312612e0e7338d7339698",
+                    "event_b": "8ec3fd5085dcbb15abc6ef9761be92375f8e06e1893312612e0e7338d7339698"
+                  },
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-031",
+                    "post_b": "town:note-032",
+                    "time_a": 1778199300,
+                    "time_b": 1778199305,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "f6752cee7d08e1deff3b461035d966dde95963e832d57ffdb915908f732333e2",
+                    "event_b": "f6752cee7d08e1deff3b461035d966dde95963e832d57ffdb915908f732333e2"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w1-1a0179b7cfa193df"
+            ],
+            "outgoing": [
+              "w3-7479dfe1284ab09d"
+            ],
+            "events": [
+              "continuation"
+            ],
+            "id": "w2-3239e68a51fd2c3e",
+            "size": 2,
+            "posts": 5,
+            "post_ids": [
+              "town:note-029",
+              "town:note-031",
+              "town:clause-river",
+              "town:note-030",
+              "town:note-032"
+            ]
+          }
+        ],
+        "isolates": [],
+        "inactive": [
+          "[\"radio\",\"A\"]"
+        ],
+        "activity": [
+          {
+            "account_key": "[\"town\",\"A\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"B\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"C\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"D\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"E\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"F\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"G\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"H\"]",
+            "posts": 2
+          }
+        ],
+        "coverage": {
+          "eligible": 20,
+          "accounts": 8,
+          "analyzed": 1,
+          "partial": 0,
+          "reviewed": 1,
+          "abstained": 19,
+          "rejected": 0,
+          "missing_context": 1,
+          "unsupported": 0,
+          "failed": 0,
+          "unavailable": 0,
+          "linked": 1,
+          "excluded": 0,
+          "declared_gaps": []
+        }
+      },
+      {
+        "index": 2,
+        "start": "2026-05-15",
+        "end": "2026-05-21",
+        "groups": [
+          {
+            "members": [
+              "[\"town\",\"A\"]",
+              "[\"town\",\"B\"]",
+              "[\"town\",\"C\"]",
+              "[\"town\",\"D\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"B\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:note-033",
+                    "post_b": "town:note-034",
+                    "time_a": 1778803200,
+                    "time_b": 1778803205,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973",
+                    "event_b": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"B\"]",
+                    "post_a": "town:note-037",
+                    "post_b": "town:note-038",
+                    "time_a": 1778804100,
+                    "time_b": 1778804105,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223",
+                    "event_b": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223"
+                  }
+                ],
+                "candidate_witnesses": 2
+              },
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"C\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-033",
+                    "post_b": "town:note-035",
+                    "time_a": 1778803200,
+                    "time_b": 1778803210,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973",
+                    "event_b": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-037",
+                    "post_b": "town:note-039",
+                    "time_a": 1778804100,
+                    "time_b": 1778804110,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223",
+                    "event_b": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223"
+                  }
+                ],
+                "candidate_witnesses": 2
+              },
+              {
+                "a": "[\"town\",\"A\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-033",
+                    "post_b": "town:note-036",
+                    "time_a": 1778803200,
+                    "time_b": 1778803215,
+                    "delta_seconds": 15,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973",
+                    "event_b": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973"
+                  },
+                  {
+                    "a": "[\"town\",\"A\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-037",
+                    "post_b": "town:note-040",
+                    "time_a": 1778804100,
+                    "time_b": 1778804115,
+                    "delta_seconds": 15,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223",
+                    "event_b": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223"
+                  }
+                ],
+                "candidate_witnesses": 2
+              },
+              {
+                "a": "[\"town\",\"B\"]",
+                "b": "[\"town\",\"C\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-034",
+                    "post_b": "town:note-035",
+                    "time_a": 1778803205,
+                    "time_b": 1778803210,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973",
+                    "event_b": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973"
+                  },
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"C\"]",
+                    "post_a": "town:note-038",
+                    "post_b": "town:note-039",
+                    "time_a": 1778804105,
+                    "time_b": 1778804110,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223",
+                    "event_b": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223"
+                  }
+                ],
+                "candidate_witnesses": 2
+              },
+              {
+                "a": "[\"town\",\"B\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-034",
+                    "post_b": "town:note-036",
+                    "time_a": 1778803205,
+                    "time_b": 1778803215,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973",
+                    "event_b": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973"
+                  },
+                  {
+                    "a": "[\"town\",\"B\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-038",
+                    "post_b": "town:note-040",
+                    "time_a": 1778804105,
+                    "time_b": 1778804115,
+                    "delta_seconds": 10,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223",
+                    "event_b": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223"
+                  }
+                ],
+                "candidate_witnesses": 2
+              },
+              {
+                "a": "[\"town\",\"C\"]",
+                "b": "[\"town\",\"D\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-035",
+                    "post_b": "town:note-036",
+                    "time_a": 1778803210,
+                    "time_b": 1778803215,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973",
+                    "event_b": "6d62b3f19f02be940d37713a1d943d97bee941a4fba7f5e7a1d9f3eb304f5973"
+                  },
+                  {
+                    "a": "[\"town\",\"C\"]",
+                    "b": "[\"town\",\"D\"]",
+                    "post_a": "town:note-039",
+                    "post_b": "town:note-040",
+                    "time_a": 1778804110,
+                    "time_b": 1778804115,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223",
+                    "event_b": "49dbd8642d7df3e86c909e74c7129fe055059849ac43d4892855b7424ad4f223"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w2-bf3d2ef2175f73f2",
+              "w2-56e7659a177b3ab6"
+            ],
+            "outgoing": [],
+            "events": [
+              "merge",
+              "disappearance"
+            ],
+            "id": "w3-d78617ae45a77176",
+            "size": 4,
+            "posts": 10,
+            "post_ids": [
+              "town:note-033",
+              "town:note-037",
+              "town:note-034",
+              "town:note-038",
+              "town:notice",
+              "town:note-035",
+              "town:note-039",
+              "town:park-4",
+              "town:note-036",
+              "town:note-040"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"E\"]",
+              "[\"town\",\"F\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"E\"]",
+                "b": "[\"town\",\"F\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-041",
+                    "post_b": "town:note-042",
+                    "time_a": 1778803200,
+                    "time_b": 1778803205,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "0e718ef6ea0f46e6d39a0b24b297e3b2b0060fb54358a71119f70e988461c529",
+                    "event_b": "0e718ef6ea0f46e6d39a0b24b297e3b2b0060fb54358a71119f70e988461c529"
+                  },
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-043",
+                    "post_b": "town:note-044",
+                    "time_a": 1778804100,
+                    "time_b": 1778804105,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "387b435b5a660d138a9b5ebb89b84f1f637bc7034a47700e72cb7a68a9ec10eb",
+                    "event_b": "387b435b5a660d138a9b5ebb89b84f1f637bc7034a47700e72cb7a68a9ec10eb"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w2-6f4eec020f594572"
+            ],
+            "outgoing": [],
+            "events": [
+              "continuation",
+              "disappearance"
+            ],
+            "id": "w3-88742875baf1f851",
+            "size": 2,
+            "posts": 4,
+            "post_ids": [
+              "town:note-041",
+              "town:note-043",
+              "town:note-042",
+              "town:note-044"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"G\"]",
+              "[\"town\",\"H\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"G\"]",
+                "b": "[\"town\",\"H\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-045",
+                    "post_b": "town:note-046",
+                    "time_a": 1778803200,
+                    "time_b": 1778803205,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "18cd6e616545ac9d9b732bce546836b9981f0afe3bf586d2345b4fabb17a3723",
+                    "event_b": "18cd6e616545ac9d9b732bce546836b9981f0afe3bf586d2345b4fabb17a3723"
+                  },
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-047",
+                    "post_b": "town:note-048",
+                    "time_a": 1778804100,
+                    "time_b": 1778804105,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "35933a1f20e05cbca7e22a8105df298223e25d73ed06fbe11d9be31dc652e3bd",
+                    "event_b": "35933a1f20e05cbca7e22a8105df298223e25d73ed06fbe11d9be31dc652e3bd"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [
+              "w2-3239e68a51fd2c3e"
+            ],
+            "outgoing": [],
+            "events": [
+              "continuation",
+              "disappearance"
+            ],
+            "id": "w3-7479dfe1284ab09d",
+            "size": 2,
+            "posts": 6,
+            "post_ids": [
+              "town:note-045",
+              "town:note-047",
+              "town:park-3",
+              "town:note-046",
+              "town:note-048",
+              "town:park-5"
+            ]
+          }
+        ],
+        "isolates": [],
+        "inactive": [
+          "[\"radio\",\"A\"]"
+        ],
+        "activity": [
+          {
+            "account_key": "[\"town\",\"A\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"B\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"C\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"D\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"E\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"F\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"G\"]",
+            "posts": 3
+          },
+          {
+            "account_key": "[\"town\",\"H\"]",
+            "posts": 3
+          }
+        ],
+        "coverage": {
+          "eligible": 20,
+          "accounts": 8,
+          "analyzed": 2,
+          "partial": 0,
+          "reviewed": 2,
+          "abstained": 18,
+          "rejected": 0,
+          "missing_context": 0,
+          "unsupported": 0,
+          "failed": 0,
+          "unavailable": 0,
+          "linked": 2,
+          "excluded": 0,
+          "declared_gaps": []
+        }
+      },
+      {
+        "index": 3,
+        "start": "2026-05-22",
+        "end": "2026-05-28",
+        "groups": [],
+        "isolates": [],
+        "inactive": [
+          "[\"radio\",\"A\"]",
+          "[\"town\",\"A\"]",
+          "[\"town\",\"B\"]",
+          "[\"town\",\"C\"]",
+          "[\"town\",\"D\"]",
+          "[\"town\",\"E\"]",
+          "[\"town\",\"F\"]",
+          "[\"town\",\"G\"]",
+          "[\"town\",\"H\"]"
+        ],
+        "activity": [],
+        "coverage": {
+          "eligible": 0,
+          "accounts": 0,
+          "analyzed": 0,
+          "partial": 0,
+          "reviewed": 0,
+          "abstained": 0,
+          "rejected": 0,
+          "missing_context": 0,
+          "unsupported": 0,
+          "failed": 0,
+          "unavailable": 0,
+          "linked": 0,
+          "excluded": 0,
+          "declared_gaps": [
+            {
+              "start": "2026-05-22T00:00:00Z",
+              "end": "2026-05-28T23:59:59.999999Z",
+              "reason": "Simulated feed outage"
+            }
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "start": "2026-05-29",
+        "end": "2026-06-04",
+        "groups": [
+          {
+            "members": [
+              "[\"town\",\"E\"]",
+              "[\"town\",\"F\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"E\"]",
+                "b": "[\"town\",\"F\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-049",
+                    "post_b": "town:note-050",
+                    "time_a": 1780012800,
+                    "time_b": 1780012805,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "a09714528d2c0f3adfc8247e1a97016dbf0dd119fef81d97ccc0b8afe8315e8e",
+                    "event_b": "a09714528d2c0f3adfc8247e1a97016dbf0dd119fef81d97ccc0b8afe8315e8e"
+                  },
+                  {
+                    "a": "[\"town\",\"E\"]",
+                    "b": "[\"town\",\"F\"]",
+                    "post_a": "town:note-051",
+                    "post_b": "town:note-052",
+                    "time_a": 1780013700,
+                    "time_b": 1780013705,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "9d706b6a1abfa654ed82c8d56fc257bbf8de79ee42cab759f4395a7985f2ec86",
+                    "event_b": "9d706b6a1abfa654ed82c8d56fc257bbf8de79ee42cab759f4395a7985f2ec86"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [],
+            "outgoing": [],
+            "events": [
+              "emergence"
+            ],
+            "id": "w5-b1eac31f77e74597",
+            "size": 2,
+            "posts": 4,
+            "post_ids": [
+              "town:note-049",
+              "town:note-051",
+              "town:note-050",
+              "town:note-052"
+            ]
+          },
+          {
+            "members": [
+              "[\"town\",\"G\"]",
+              "[\"town\",\"H\"]"
+            ],
+            "edges": [
+              {
+                "a": "[\"town\",\"G\"]",
+                "b": "[\"town\",\"H\"]",
+                "matching_events": 2,
+                "evidence": [
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-053",
+                    "post_b": "town:note-054",
+                    "time_a": 1780012800,
+                    "time_b": 1780012805,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "d18de38bb9b9a56c2449bd15550042e94c1509c2773939df210253ae95003d56",
+                    "event_b": "d18de38bb9b9a56c2449bd15550042e94c1509c2773939df210253ae95003d56"
+                  },
+                  {
+                    "a": "[\"town\",\"G\"]",
+                    "b": "[\"town\",\"H\"]",
+                    "post_a": "town:note-055",
+                    "post_b": "town:note-056",
+                    "time_a": 1780013700,
+                    "time_b": 1780013705,
+                    "delta_seconds": 5,
+                    "similarity": 100,
+                    "method": "normalized",
+                    "event_a": "c78d6fe2d820c9a41e38414ff01d1b4568d46ca47cc56a6a848a9085458ab305",
+                    "event_b": "c78d6fe2d820c9a41e38414ff01d1b4568d46ca47cc56a6a848a9085458ab305"
+                  }
+                ],
+                "candidate_witnesses": 2
+              }
+            ],
+            "incoming": [],
+            "outgoing": [],
+            "events": [
+              "emergence"
+            ],
+            "id": "w5-6e4cad3be553f05b",
+            "size": 2,
+            "posts": 4,
+            "post_ids": [
+              "town:note-053",
+              "town:note-055",
+              "town:note-054",
+              "town:note-056"
+            ]
+          }
+        ],
+        "isolates": [
+          "[\"town\",\"B\"]"
+        ],
+        "inactive": [
+          "[\"radio\",\"A\"]",
+          "[\"town\",\"A\"]",
+          "[\"town\",\"C\"]",
+          "[\"town\",\"D\"]"
+        ],
+        "activity": [
+          {
+            "account_key": "[\"town\",\"B\"]",
+            "posts": 1
+          },
+          {
+            "account_key": "[\"town\",\"E\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"F\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"G\"]",
+            "posts": 2
+          },
+          {
+            "account_key": "[\"town\",\"H\"]",
+            "posts": 2
+          }
+        ],
+        "coverage": {
+          "eligible": 9,
+          "accounts": 5,
+          "analyzed": 0,
+          "partial": 0,
+          "reviewed": 0,
+          "abstained": 8,
+          "rejected": 0,
+          "missing_context": 0,
+          "unsupported": 1,
+          "failed": 0,
+          "unavailable": 0,
+          "linked": 0,
+          "excluded": 0,
+          "declared_gaps": []
+        }
+      }
+    ],
+    "lineage": [
+      {
+        "parent": "w1-47f48808c236dab4",
+        "child": "w2-bf3d2ef2175f73f2",
+        "members": [
+          "[\"town\",\"A\"]",
+          "[\"town\",\"B\"]"
+        ],
+        "shared": 2,
+        "jaccard": 0.5,
+        "parent_fraction": 0.5,
+        "child_fraction": 1,
+        "events": [
+          "split"
+        ]
+      },
+      {
+        "parent": "w1-47f48808c236dab4",
+        "child": "w2-56e7659a177b3ab6",
+        "members": [
+          "[\"town\",\"C\"]",
+          "[\"town\",\"D\"]"
+        ],
+        "shared": 2,
+        "jaccard": 0.5,
+        "parent_fraction": 0.5,
+        "child_fraction": 1,
+        "events": [
+          "split"
+        ]
+      },
+      {
+        "parent": "w1-87e26dc31facc913",
+        "child": "w2-6f4eec020f594572",
+        "members": [
+          "[\"town\",\"E\"]",
+          "[\"town\",\"F\"]"
+        ],
+        "shared": 2,
+        "jaccard": 1,
+        "parent_fraction": 1,
+        "child_fraction": 1,
+        "events": [
+          "continuation"
+        ]
+      },
+      {
+        "parent": "w1-1a0179b7cfa193df",
+        "child": "w2-3239e68a51fd2c3e",
+        "members": [
+          "[\"town\",\"G\"]",
+          "[\"town\",\"H\"]"
+        ],
+        "shared": 2,
+        "jaccard": 1,
+        "parent_fraction": 1,
+        "child_fraction": 1,
+        "events": [
+          "continuation"
+        ]
+      },
+      {
+        "parent": "w2-bf3d2ef2175f73f2",
+        "child": "w3-d78617ae45a77176",
+        "members": [
+          "[\"town\",\"A\"]",
+          "[\"town\",\"B\"]"
+        ],
+        "shared": 2,
+        "jaccard": 0.5,
+        "parent_fraction": 1,
+        "child_fraction": 0.5,
+        "events": [
+          "merge"
+        ]
+      },
+      {
+        "parent": "w2-56e7659a177b3ab6",
+        "child": "w3-d78617ae45a77176",
+        "members": [
+          "[\"town\",\"C\"]",
+          "[\"town\",\"D\"]"
+        ],
+        "shared": 2,
+        "jaccard": 0.5,
+        "parent_fraction": 1,
+        "child_fraction": 0.5,
+        "events": [
+          "merge"
+        ]
+      },
+      {
+        "parent": "w2-6f4eec020f594572",
+        "child": "w3-88742875baf1f851",
+        "members": [
+          "[\"town\",\"E\"]",
+          "[\"town\",\"F\"]"
+        ],
+        "shared": 2,
+        "jaccard": 1,
+        "parent_fraction": 1,
+        "child_fraction": 1,
+        "events": [
+          "continuation"
+        ]
+      },
+      {
+        "parent": "w2-3239e68a51fd2c3e",
+        "child": "w3-7479dfe1284ab09d",
+        "members": [
+          "[\"town\",\"G\"]",
+          "[\"town\",\"H\"]"
+        ],
+        "shared": 2,
+        "jaccard": 1,
+        "parent_fraction": 1,
+        "child_fraction": 1,
+        "events": [
+          "continuation"
+        ]
+      }
+    ],
+    "occurrences": [
+      {
+        "id": "stance-84980f8c5d0aed86ce53a8c9",
+        "post_id": "town:park-1",
+        "account_key": "[\"town\",\"A\"]",
+        "platform": "town",
+        "timestamp": "2026-05-03T10:00:00.000000Z",
+        "snapshot": 0,
+        "community": "w1-47f48808c236dab4",
+        "speaker": "author",
+        "speaker_role": "author",
+        "voice": "author",
+        "target": "park closure",
+        "label": "support",
+        "evidence": {
+          "field": "text",
+          "start": 0,
+          "end": 27,
+          "text": "I support the park closure."
+        },
+        "claim": "Close the park",
+        "confirmed": true,
+        "signature": "69a5055f7944f1af",
+        "source_hash": "eacd8be3bd7db088bed59a6d43d70af2f67c4bf22a2dde1b9f143175a39b0778",
+        "relations": [],
+        "status": "analyzed"
+      },
+      {
+        "id": "stance-0cb05426c03fafdf838d8f2f",
+        "post_id": "town:park-2",
+        "account_key": "[\"town\",\"E\"]",
+        "platform": "town",
+        "timestamp": "2026-05-09T10:55:00.000000Z",
+        "snapshot": 1,
+        "community": "w2-6f4eec020f594572",
+        "speaker": "author",
+        "speaker_role": "author",
+        "voice": "author",
+        "target": "park closure",
+        "label": "support",
+        "evidence": {
+          "field": "text",
+          "start": 0,
+          "end": 43,
+          "text": "I back the park closure to protect habitat."
+        },
+        "claim": "Close the park",
+        "confirmed": true,
+        "signature": "46ca87ef4d925001",
+        "source_hash": "ee3642d750f23aa00427b6ae60fddaf4ad888ae85a56c910040adb298d4ed814",
+        "relations": [
+          {
+            "type": "reply",
+            "platform_namespace": "town",
+            "post_id": "park-1",
+            "actor_id": "E",
+            "action_at": "2026-05-09T10:55:00+00:00",
+            "action_precision": "second"
+          }
+        ],
+        "status": "analyzed"
+      },
+      {
+        "id": "stance-319dfb373329f1de5c53b84d",
+        "post_id": "town:park-3",
+        "account_key": "[\"town\",\"G\"]",
+        "platform": "town",
+        "timestamp": "2026-05-17T11:30:00.000000Z",
+        "snapshot": 2,
+        "community": "w3-7479dfe1284ab09d",
+        "speaker": "author",
+        "speaker_role": "author",
+        "voice": "author",
+        "target": "park closure",
+        "label": "opposition",
+        "evidence": {
+          "field": "text",
+          "start": 0,
+          "end": 26,
+          "text": "I oppose the park closure."
+        },
+        "claim": "Close the park",
+        "confirmed": true,
+        "signature": "4a186e16174caa8a",
+        "source_hash": "d8ebfc39d460caf55f22cf8ace3f45f1dd96a9e0ba6d2100deb7523e283d79f4",
+        "relations": [],
+        "status": "analyzed"
+      },
+      {
+        "id": "stance-783d8c56c01f08118a1a4c34",
+        "post_id": "town:park-4",
+        "account_key": "[\"town\",\"C\"]",
+        "platform": "town",
+        "timestamp": "2026-05-18T08:30:00.000000Z",
+        "snapshot": 2,
+        "community": "w3-d78617ae45a77176",
+        "speaker": "author",
+        "speaker_role": "author",
+        "voice": "unknown",
+        "target": "park closure",
+        "label": "no_explicit_author_stance",
+        "evidence": {
+          "field": "quoted_text",
+          "start": 0,
+          "end": 27,
+          "text": "I support the park closure."
+        },
+        "claim": null,
+        "confirmed": false,
+        "signature": "e6746abafd3e2a94",
+        "source_hash": "fce88cbcc09ccfc6d59c22f83549f2c6592ddf9b4d801eb9dd46922317bb4f8a",
+        "relations": [
+          {
+            "type": "quote",
+            "platform_namespace": "town",
+            "post_id": "park-1"
+          }
+        ],
+        "status": "analyzed"
+      },
+      {
+        "id": "stance-c35ddd7147ac795dfbf4cc06",
+        "post_id": "town:park-4",
+        "account_key": "[\"town\",\"C\"]",
+        "platform": "town",
+        "timestamp": "2026-05-18T08:30:00.000000Z",
+        "snapshot": 2,
+        "community": "w3-d78617ae45a77176",
+        "speaker": "Resident A",
+        "speaker_role": "attributed",
+        "voice": "reported",
+        "target": "park closure",
+        "label": "support",
+        "evidence": {
+          "field": "quoted_text",
+          "start": 0,
+          "end": 27,
+          "text": "I support the park closure."
+        },
+        "claim": "Close the park",
+        "confirmed": true,
+        "signature": "1dcf764dcd3f46db",
+        "source_hash": "fce88cbcc09ccfc6d59c22f83549f2c6592ddf9b4d801eb9dd46922317bb4f8a",
+        "relations": [
+          {
+            "type": "quote",
+            "platform_namespace": "town",
+            "post_id": "park-1"
+          }
+        ],
+        "status": "analyzed"
+      },
+      {
+        "id": "stance-c9b91efc0cd96e008b500c55",
+        "post_id": "town:notice",
+        "account_key": "[\"town\",\"B\"]",
+        "platform": "town",
+        "timestamp": "2026-05-19T07:40:00.000000Z",
+        "snapshot": 2,
+        "community": "w3-d78617ae45a77176",
+        "speaker": "unattributed",
+        "speaker_role": "unattributed",
+        "voice": "unknown",
+        "target": "park closure",
+        "label": "support",
+        "evidence": {
+          "field": "text",
+          "start": 0,
+          "end": 27,
+          "text": "I support the park closure."
+        },
+        "claim": null,
+        "confirmed": false,
+        "signature": "b5c35d5f1e2af077",
+        "source_hash": "7d0839fa9464f33d61893494dd801b32f95bf19dbf3b81aea39f072481d6342a",
+        "relations": [
+          {
+            "type": "repost",
+            "platform_namespace": "town",
+            "post_id": "park-1",
+            "actor_id": "B",
+            "action_at": "2026-05-19T07:39:54+00:00",
+            "action_precision": "second"
+          }
+        ],
+        "status": "abstained"
+      },
+      {
+        "id": "stance-e3645ae781b4e0bdbbb10f1c",
+        "post_id": "town:notice",
+        "account_key": "[\"town\",\"B\"]",
+        "platform": "town",
+        "timestamp": "2026-05-19T07:40:00.000000Z",
+        "snapshot": 2,
+        "community": "w3-d78617ae45a77176",
+        "speaker": "author",
+        "speaker_role": "author",
+        "voice": "unknown",
+        "target": "park closure",
+        "label": "no_explicit_author_stance",
+        "evidence": {
+          "field": "text",
+          "start": 0,
+          "end": 27,
+          "text": "I support the park closure."
+        },
+        "claim": null,
+        "confirmed": false,
+        "signature": "cd0ce15d7a165723",
+        "source_hash": "7d0839fa9464f33d61893494dd801b32f95bf19dbf3b81aea39f072481d6342a",
+        "relations": [
+          {
+            "type": "repost",
+            "platform_namespace": "town",
+            "post_id": "park-1",
+            "actor_id": "B",
+            "action_at": "2026-05-19T07:39:54+00:00",
+            "action_precision": "second"
+          }
+        ],
+        "status": "abstained"
+      }
+    ],
+    "claims": [
+      {
+        "name": "Close the park",
+        "occurrences": 4,
+        "first": "2026-05-03T10:00:00.000000Z",
+        "posts": 4,
+        "accounts": 4,
+        "last": "2026-05-18T08:30:00.000000Z"
+      }
+    ],
+    "stale_links": 0
+  }
+}

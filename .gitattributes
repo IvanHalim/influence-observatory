@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve study inputs, protocol hashes and offline report bytes on checkout.
+* text=auto eol=lf
+*.png binary
+
+# Offline report snapshots only. The workspace guide and application are authored.
+reports/*_Observatory.html linguist-generated=true
+MANIFEST.json linguist-generated=true

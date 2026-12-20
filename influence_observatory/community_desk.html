@@ -1,0 +1,97 @@
+<style>
+.intro-actions{flex-wrap:wrap;max-width:490px;justify-content:flex-end;align-items:center;font-size:13px}
+#communityDesk{margin:0 0 24px;font-size:14px;overflow-wrap:anywhere;--sea:#096e68;--sand:#99571c;--dim:#516469;--soft:#f4f8f6}
+#communityDesk :is(h3,h4,p,blockquote){margin:0}
+#communityDesk h3{font-size:19px;letter-spacing:-.02em}
+#communityDesk h4{font-size:15px}
+#communityDesk summary{cursor:pointer;color:var(--sea);font-weight:600}
+#communityDesk summary:focus-visible{outline:3px solid var(--amber)}
+#communityDesk :is(input,button,select){padding:8px 11px;font:inherit;font-size:13px;max-width:100%;min-width:0}
+#communityDesk :is(input,select){border:1px solid #bdcac5;border-radius:6px;background:white;color:var(--ink);width:100%;display:block;font-weight:400}
+#communityDesk button{font-weight:550;white-space:normal;height:auto}
+#communityDesk button.primary{background:var(--sea);color:white}
+#communityDesk button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#communityDesk button:hover:not(:disabled){border-color:var(--teal)}
+#communityDesk button:disabled{opacity:.5;cursor:default}
+#communityDesk small,#communityDesk .cm-note{color:var(--dim);font-size:12px}
+#communityDesk small{display:block}
+#communityDesk .cm-warn{color:#893f20;font-size:13px}
+#communityDesk label{font-size:12px;display:block;min-width:0;font-weight:600}
+#communityDesk pre{font:12px/1.5 var(--mono);white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--soft);padding:12px}
+#communityDesk .cm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#communityDesk .cm-space{justify-content:space-between}
+#communityDesk .cm-pad{padding:16px 22px}
+#communityDesk .cm-stack{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#communityDesk .cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:12px;align-items:end}
+#communityDesk .cm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#communityDesk .cm-tile{border:1px solid var(--line);border-radius:8px;padding:14px}
+#communityDesk .cm-section{border-block-start:1px solid var(--line);padding-block-start:16px}
+#communityDesk .cm-accent{color:var(--sea);font:600 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#communityDesk .cm-source{border-inline-start:3px solid var(--sea);background:var(--soft);padding:12px 14px;white-space:pre-wrap;font:17px/1.5 Georgia,serif}
+#communityDesk .cm-metrics{display:flex;flex-wrap:wrap;gap:12px 28px}
+#communityDesk .cm-metrics b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+#communityDesk .cm-head{background:var(--soft);border-bottom:1px solid var(--line)}
+#communityDesk .cm-scroll{overflow:auto;padding:4px 4px 10px}
+#communityDesk .cm-map{position:relative;isolation:isolate}
+#communityDesk .cm-map svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#communityDesk .cm-map button{position:absolute;font-variant-numeric:tabular-nums;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#communityDesk .cm-map .cm-window{border:none;background:var(--soft);text-align:center}
+#communityDesk .cm-map .cm-group{background:#ebf6ef;border-color:#a9cfc4;color:#14504c}
+#communityDesk .cm-map button[aria-pressed=true]{background:var(--sea);color:white}
+#communityDesk .cm-map .cm-gap{color:var(--sand);background:#fcf2e5;text-align:center}
+#communityDesk .cm-map .cm-window small{color:inherit}
+#communityDesk .cm-list{display:grid;gap:8px}
+#communityDesk .cm-row{padding:10px 2px;border-top:1px solid var(--line)}
+#communityDesk .cm-nav button{border-radius:20px}
+#communityDesk .cm-message:empty{display:none}
+#communityDesk .cm-message{margin:10px 22px;padding:10px;background:#fff3df;border-left:3px solid var(--amber)}
+#communityDesk [hidden]{display:none!important}
+@media(max-width:1020px){.intro-actions{justify-content:start}}
+@media(max-width:760px){
+#communityDesk .cm-pad{padding:14px}
+#communityDesk .cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#communityDesk .cm-two{grid-template-columns:minmax(0,1fr)}
+#communityDesk .cm-bar{gap:6px}
+#communityDesk button{font-size:12px;padding:8px}
+#communityDesk .cm-tile{padding:10px}
+#communityDesk .cm-grid label:has(select){grid-column:1/-1}
+}
+</style>
+<section id="communityDesk" class="card" aria-label="Community investigation">
+  <div class="cm-pad cm-head cm-stack">
+    <div class="cm-bar cm-space">
+      <nav aria-label="Community views" class="cm-bar cm-nav">
+        <button id="cmGroups">Communities</button><button id="cmClaims">Claims</button><button id="cmReference">Reference</button>
+      </nav>
+      <div class="cm-bar"><button id="cmSettings" aria-controls="cmForm" aria-expanded="false">Study settings</button>
+        <button id="cmSave" class="primary">Export study ↓</button><button id="cmLoad">Restore</button>
+        <input id="cmFile" type="file" accept=".json" aria-label="Restore community evidence" hidden>
+      </div>
+    </div>
+    <details id="cmCapability"><summary id="cmScope"></summary><div class="cm-stack cm-section" id="cmSupply"></div></details>
+    <form class="cm-stack cm-section" id="cmForm" hidden>
+      <div class="cm-grid">
+        <label>First UTC date<input type="date" name="start" required></label>
+        <label>Last UTC date<input type="date" name="end" required></label>
+        <label>Days per window<input type="number" min="1" max="3660" name="days" required></label>
+        <label>Platform<select name="platform"></select></label>
+        <label>Shared content<select name="method"></select></label>
+        <label>Minimum score<input type="number" min="0" max="100" step="any" name="score" required></label>
+        <label>Maximum gap (seconds)<input type="number" min="0" step="any" name="gap" required></label>
+        <label>Distinct events per edge<input type="number" min="1" name="minimum" required></label>
+        <label>Minimum shared members<input type="number" min="1" name="shared" required></label>
+        <label>Minimum Jaccard overlap<input type="number" min="0" max="1" step="any" name="overlap" required></label>
+      </div>
+      <p class="cm-note" id="cmBounds"></p>
+      <div class="cm-bar"><button class="primary">Apply study</button><button type="button" id="cmReset">Reset settings</button></div>
+    </form>
+  </div>
+  <p id="cmMessage" class="cm-message" role="status" aria-live="polite"></p>
+  <div id="cmMain" class="cm-pad cm-stack"></div>
+  <div class="cm-pad cm-section cm-stack">
+    <details><summary>Review history and study identifiers</summary>
+      <p class="cm-note">The export includes all source records, observations, claim assignments, narrative review events, settings and results across pages. Store privately. Restore merges compatible histories with this report. Account bookmarks have a separate export below.</p>
+      <pre id="cmHistory"></pre>
+    </details>
+  </div>
+</section>

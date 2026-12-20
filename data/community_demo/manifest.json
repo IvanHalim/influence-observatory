@@ -1,0 +1,38 @@
+{
+  "schema_version": "observatory-dataset/1",
+  "dataset_id": "fictional-harbour-1",
+  "producer": {
+    "name": "Observatory consumer fixture",
+    "version": "1"
+  },
+  "files": {
+    "posts": {
+      "path": "posts.jsonl",
+      "bytes": 31355,
+      "sha256": "e3a9e9850790f91a9e45f567875ff1b43b721438f87d9c1dce219750cf2f2d19"
+    },
+    "observations": {
+      "path": "observations.jsonl",
+      "bytes": 1090,
+      "sha256": "e3870da4e00b086bec04abee9465300a96973d3e0e9bfadd0494af38629da26c"
+    }
+  },
+  "query": "Fictional public town and radio announcements",
+  "period": {
+    "start": "2026-05-01T00:00:00Z",
+    "end": "2026-06-04T23:59:59.999999Z"
+  },
+  "completeness": "partial",
+  "exclusions": [
+    "Private notices omitted"
+  ],
+  "gaps": [
+    {
+      "start": "2026-05-22T00:00:00Z",
+      "end": "2026-05-28T23:59:59.999999Z",
+      "reason": "Simulated feed outage"
+    }
+  ],
+  "provenance": "Generated offline by tools/build_community_fixture.py. Every post and account is fictional.",
+  "redistribution": "Fictional public teaching fixture, no platform data."
+}

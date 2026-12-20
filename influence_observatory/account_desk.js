@@ -875,7 +875,7 @@ function startAccountDesk(report) {
     el('acApply').onclick=()=>applyPeriod();el('acReset').onclick=()=>applyPeriod(true);
     globalThis.ObservatoryAccountDesk = {
       openAccount(key, tab, compareKey) {
-        if (!allAccountKeys.has(key) || !['compare','observations'].includes(tab)) return false;
+        if (!allAccountKeys.has(key) || !['history','compare','observations'].includes(tab)) return false;
         if (tab==='compare' && !allAccountKeys.has(compareKey)) return false;
         Object.assign(view,{selected:key,tab,compareKey:compareKey||'',otherPeriod:false,search:'',reviewFilter:''});
         el('acSearch').value='';el('acReviewFilter').value='';

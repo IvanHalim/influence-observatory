@@ -19,7 +19,7 @@ from influence_observatory.core import (
 )
 from influence_observatory.experiments import content_null
 from influence_observatory.report import build_payload
-from tools.package_release import RELEASE_FILES, build_release
+from tools.package_release import RELEASE_FILES, build_release, read_allowlist
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +125,7 @@ class ReleasePackagingTests(unittest.TestCase):
     def test_local_guide_and_notebook_links_resolve_in_release(self):
         members = set(RELEASE_FILES) | {"MANIFEST.json"}
         directories = {parent.as_posix() for name in members for parent in Path(name).parents}
+        anchors = {}
         for name in RELEASE_FILES:
             path = ROOT / name
             if name.endswith(".ipynb"):
@@ -136,19 +137,46 @@ class ReleasePackagingTests(unittest.TestCase):
                 continue
             for link in re.findall(r'(?:\]\(|href=")([^\s)"]+)', text):
                 url = urlsplit(link)
-                if url.scheme or url.netloc or not url.path:
+                if url.scheme or url.netloc:
                     continue
-                target = posixpath.join(posixpath.dirname(name), unquote(url.path))
+                target = name
+                if url.path:
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(url.path)))
                 with self.subTest(source=name, link=link):
-                    self.assertIn(posixpath.normpath(target), members | directories)
+                    self.assertIn(target, members | directories)
+                    if not url.fragment or not target.endswith((".md", ".html")):
+                        continue
+                    if target not in anchors:
+                        body = (ROOT / target).read_text(encoding="utf-8")
+                        anchors[target] = set(re.findall(r"""\b(?:id|name)=["']([^"']+)["']""", body))
+                        if target.endswith(".md"):
+                            # Simple GitHub-style heading anchors used by these guides.
+                            for heading in re.findall(r"^#{1,6} +(.+)$", body, re.MULTILINE):
+                                anchors[target].add(re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-"))
+                    self.assertIn(unquote(url.fragment), anchors[target])
 
     def make_project(self, root):
         for name in RELEASE_FILES:
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(("approved source: " + name + "\r\n").encode())
-        # Keep the actual tool runnable for the extracted-archive regression.
-        (root / "tools/package_release.py").write_bytes((ROOT / "tools/package_release.py").read_bytes())
+            path.write_bytes(("# approved source: " + name + "\r\n").encode())
+        # Keep the actual tool and shared allowlist runnable after extraction.
+        for name in ("tools/package_release.py", "MANIFEST.in"):
+            (root / name).write_bytes((ROOT / name).read_bytes())
+
+    def test_shared_allowlist_rejects_implicit_or_unsafe_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "MANIFEST.in"
+            base = "global-exclude *\ninclude MANIFEST.in MANIFEST.json\n"
+            for directive in ("recursive-include data *.json", "include data/*.csv",
+                              "include ../records.json", "include /absolute", "include data/../../private",
+                              "include MANIFEST.json", "include C:\\private", "include data//file"):
+                with self.subTest(directive=directive), self.assertRaises(ValueError):
+                    path.write_text(base + directive)
+                    read_allowlist(path)
+            path.write_text("include MANIFEST.in MANIFEST.json")
+            with self.assertRaisesRegex(ValueError, "automatic"):
+                read_allowlist(path)
 
     def test_archive_uses_explicit_list_and_excludes_runtime_and_arbitrary_files(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -159,7 +187,9 @@ class ReleasePackagingTests(unittest.TestCase):
             for name in (".cache/observatory/embeddings.sqlite3", "models/local/weights.bin",
                          ".venv/lib/package.py", "custom-environment/pyvenv.cfg",
                          "custom-environment/lib/package.py", "private-data.csv", ".env",
-                         "influence_observatory/local_settings.py", "benchmarks/private.json"):
+                         "influence_observatory/local_settings.py", "benchmarks/private.json", ".DS_Store",
+                         "data/private.csv", "data/open_case/private.jsonl", "data/model_case/checkpoint.json",
+                         "reports/private.html", "data/model_case/model.gguf"):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("MUST NOT SHIP")
@@ -172,7 +202,10 @@ class ReleasePackagingTests(unittest.TestCase):
                     data = bundle.read("influence-observatory/" + entry["path"])
                     self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
                     self.assertEqual(len(data), entry["bytes"])
-                    self.assertNotIn(b"\r\n", data)
+                    if entry["path"].endswith(".png"):
+                        self.assertEqual(data, (root / entry["path"]).read_bytes())
+                    else:
+                        self.assertNotIn(b"\r\n", data)
                     self.assertNotIn(b"MUST NOT SHIP", data)
             # Normalization belongs to the archive, not a destructive checkout edit.
             self.assertIn(b"\r\n", (root / "data/demo_posts.csv").read_bytes())
@@ -227,6 +260,20 @@ class ReleasePackagingTests(unittest.TestCase):
                 self.skipTest(f"This system does not permit symlink creation: {exc}")
             with self.assertRaisesRegex(ValueError, "symlink: data/"):
                 build_release(root)
+
+    def test_generated_manifest_does_not_follow_symlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_project(root)
+            private = root / "private.json"
+            private.write_text("{}")
+            try:
+                (root / "MANIFEST.json").symlink_to(private)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest(f"This system does not permit symlink creation: {exc}")
+            with self.assertRaisesRegex(ValueError, "symlinks"):
+                build_release(root)
+            self.assertEqual(private.read_text(), "{}")
 
     def test_extracted_zip_repackages_without_git_and_preserves_bytes(self):
         with tempfile.TemporaryDirectory() as directory:

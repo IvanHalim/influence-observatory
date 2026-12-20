@@ -1,3 +1,25 @@
+# v0.7.1 — 20 December 2026
+
+- Added `influence-observatory analyze "my_posts.csv"` for a local browser overview. Omit the path for file selection, drag and drop or the fictional Riverside market. Use `--no-open` to print the address without launching a browser.
+- Added [column previews and optional corrections](docs/QUICK_INPUTS.md), evidence for each finding, cancellation, retry and [offline HTML downloads](docs/LOCAL_SESSION.md).
+- Kept account, community, narrative and review tools in the advanced workspace. A deeper rerun uses the retained CSV and column choices. Existing expert commands retain their defaults.
+- Documented [how selecting the first 500 rows and using simpler matches affects coverage](docs/QUICK_MEASUREMENTS.md). Added [installed-command, browser and release checks](docs/validation/V071_VALIDATION_REPORT.md).
+
+# v0.7.0 — 20 December 2026
+
+- Added `--bundle` for the Social Confluence export sidecar and a separate [rich interchange contract](docs/DATASET_CONTRACT.md). Rich repost actions use only supplied actors and action times. The pinned producer still emits the CSV bridge.
+- Added `--communities` for existing imports. The [offline investigation](reports/Community_Observatory.html) connects shared-content components across UTC windows, compares source-bound claim assignments and restores compatible review histories.
+- Added a fixed platform, language and hour reference beside the legacy 28-day shuffle. The [held-out evaluation](docs/REFERENCE_EVALUATION.md) shows improvements for ordinary news and lost contrast in constrained scenarios.
+- Shipped [an executed lesson](notebooks/Communities_Claims_and_Context.ipynb), two replayable studies, new regression checks and [bounded measurements](docs/validation/V07_VALIDATION_REPORT.md). Existing narrative profiles and historical evaluations remain available.
+
+# v0.6.6 — 20 December 2026
+
+- Reorganized the [quickstart](README.md#quick-start), [workflow requirements](docs/SETUP.md), import troubleshooting, review guidance and [study records](docs/README.md#evaluation-records). Added a [research backlog](docs/ROADMAP.md).
+- Added CLI guidance for incomplete imports, missing models and unmatched replays. Malformed CSV headers now produce a file and line diagnostic.
+- Revised experimental `open-en` boundaries for descriptive clauses, withheld copied context and strengthened quotation checks. [Regression results](docs/validation/EXTRACTION_066.md) show six additional exact IBM targets and no new joint directional answers. Keep older grammar reviews with their reports. Civic, model and review schema identities are unchanged.
+- Reduced repeated comparison work while retaining the per-call limit, event definition and evidence. Published a [measured workload guide](docs/PERFORMANCE.md).
+- Refreshed four offline examples and the English lesson. Preserved frozen studies and prior reviews. Consolidated source allowlists, added Python distribution checks, scoped generated-file attributes and added CI. See [local validation](docs/validation/V066_VALIDATION_REPORT.md).
+
 # v0.6.5 — 20 December 2026
 
 - Moved offline workspaces to `reports/`, executable lessons to `notebooks/` and guides to `docs/`. See the [project map](README.md#project-map) for the new paths.

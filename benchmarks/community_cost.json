@@ -1,0 +1,368 @@
+{
+  "machine": {
+    "node": "v24.22.3",
+    "cpu": "Apple M1",
+    "logical_cpus": 8,
+    "ram_bytes": 17179869184,
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "architecture": "arm64"
+  },
+  "trials": 3,
+  "timing": "Wall seconds per fresh process including startup and file I/O, without browser rendering. Python builds the offline report and both references. Node exports all snapshots and occurrences.",
+  "memory": "Separate executions. Python tracemalloc peak bytes from before CLI import through export, excluding native allocations. Node process.resourceUsage().maxRSS in KiB. Do not add these measures.",
+  "scope": "CLI defaults except recorded options. No review links. Scratch paths are temporary. Window counts and edges include repeated activity across weeks. Reference counts pool the full import.",
+  "cases": [
+    {
+      "workload": "community teaching bundle",
+      "cli": [
+        "python",
+        "-m",
+        "influence_observatory",
+        "--bundle",
+        "data/community_demo/manifest.json",
+        "--methods",
+        "normalized",
+        "url",
+        "--permutations",
+        "19",
+        "--out",
+        "scratch/report.html"
+      ],
+      "export": [
+        "node",
+        "influence_observatory/community_export.js",
+        "scratch/report.json"
+      ],
+      "records": 88,
+      "eligible": 87,
+      "accounts": 9,
+      "windows": 5,
+      "groups": 12,
+      "edges": 22,
+      "candidate_comparisons": {
+        "normalized": 72,
+        "url": 0
+      },
+      "snapshot_witnesses": 72,
+      "settings": {
+        "start": "2026-05-01",
+        "end": "2026-06-04",
+        "days": 7,
+        "method": "normalized",
+        "gap": 3600,
+        "minimum": 2,
+        "score": 70,
+        "overlap": 0.25,
+        "shared": 1,
+        "platform": "",
+        "basis": "reviewed"
+      },
+      "study_run_id": "4dd2596192b92e17",
+      "reference": {
+        "settings": {
+          "model": "contextual/1",
+          "scope": "full eligible import",
+          "method": "normalized",
+          "min_events": 2,
+          "min_similarity": 70,
+          "window_seconds": 3600,
+          "repeats": 19,
+          "seed": 17,
+          "comparison_limit": 2000000,
+          "legacy_seconds": 2419200,
+          "constraints": [
+            "platform",
+            "declared language",
+            "UTC hour"
+          ],
+          "min_stratum_posts": 4,
+          "min_stratum_authors": 2
+        },
+        "dataset_fingerprint": "29a6898ab0f92e6e9df718577c0ce0de10f91f49984ff3b9b747cea3ec8e3c62",
+        "run_id": "a88f8a401908335408202af1e4fcb5bb7e036a9c6aa5a8e177abeafbae3d7279",
+        "eligible": 87,
+        "comparisons": 2808,
+        "candidate_pairs": 72,
+        "comparison_bound": 2808,
+        "observed": 8,
+        "contextual": {
+          "name": "Platform \u00d7 declared language \u00d7 UTC hour",
+          "counts": [
+            10,
+            17,
+            14,
+            12,
+            14,
+            15,
+            14,
+            13,
+            15,
+            15,
+            13,
+            12,
+            14,
+            13,
+            14,
+            12,
+            20,
+            11,
+            11
+          ],
+          "mean": 13.631578947368421,
+          "sd": 2.2292440615313023,
+          "difference": -5.631578947368421,
+          "valid": 19,
+          "effective": 19,
+          "degenerate": false,
+          "reason": null,
+          "strata": 13,
+          "movable_strata": 5,
+          "movable_posts": 76,
+          "comparisons": 1368
+        },
+        "legacy": {
+          "name": "Legacy 28-day UTC author shuffle",
+          "counts": [
+            12,
+            15,
+            14,
+            15,
+            8,
+            12,
+            9,
+            15,
+            12,
+            12,
+            13,
+            14,
+            13,
+            12,
+            16,
+            16,
+            12,
+            14,
+            14
+          ],
+          "mean": 13.052631578947368,
+          "sd": 2.0640706895923766,
+          "difference": -5.052631578947368,
+          "valid": 19,
+          "effective": 19,
+          "degenerate": false,
+          "reason": null,
+          "strata": 3,
+          "movable_strata": 2,
+          "movable_posts": 86,
+          "comparisons": 1368
+        },
+        "interpretation": "Descriptive sensitivity to author assignment. Simulation spread does not measure intent or population uncertainty.",
+        "unknown_context_posts": 1,
+        "accounts": 9,
+        "signal_posts": 87,
+        "status": "complete",
+        "reason": null
+      },
+      "bytes": {
+        "html": 742076,
+        "report_json": 604929,
+        "study_json": 35170
+      },
+      "elapsed_seconds": {
+        "python": [
+          0.11362812499282882,
+          0.09039208300237078,
+          0.09134395900764503
+        ],
+        "node": [
+          0.038234417006606236,
+          0.034717665999778546,
+          0.034834125006455
+        ]
+      },
+      "median_seconds": {
+        "python": 0.09134395900764503,
+        "node": 0.034834125006455
+      },
+      "python_peak_traced_bytes": 14361268,
+      "node_peak_rss_kib": 55504
+    },
+    {
+      "workload": "rotating weekly groups",
+      "cli": [
+        "python",
+        "-m",
+        "influence_observatory",
+        "--input",
+        "scratch/weekly.jsonl",
+        "--communities",
+        "--namespace",
+        "example",
+        "--methods",
+        "normalized",
+        "url",
+        "--permutations",
+        "19",
+        "--out",
+        "scratch/report.html"
+      ],
+      "export": [
+        "node",
+        "influence_observatory/community_export.js",
+        "scratch/report.json"
+      ],
+      "records": 1440,
+      "eligible": 1440,
+      "accounts": 120,
+      "windows": 12,
+      "groups": 72,
+      "edges": 3240,
+      "candidate_comparisons": {
+        "normalized": 6480,
+        "url": 6480
+      },
+      "snapshot_witnesses": 6480,
+      "settings": {
+        "start": "2025-03-01",
+        "end": "2025-05-17",
+        "days": 7,
+        "method": "normalized",
+        "gap": 3600,
+        "minimum": 2,
+        "score": 70,
+        "overlap": 0.25,
+        "shared": 1,
+        "platform": "",
+        "basis": "reviewed"
+      },
+      "study_run_id": "a01463350b9cf1fd",
+      "reference": {
+        "settings": {
+          "model": "contextual/1",
+          "scope": "full eligible import",
+          "method": "normalized",
+          "min_events": 2,
+          "min_similarity": 70,
+          "window_seconds": 3600,
+          "repeats": 19,
+          "seed": 17,
+          "comparison_limit": 2000000,
+          "legacy_seconds": 2419200,
+          "constraints": [
+            "platform",
+            "declared language",
+            "UTC hour"
+          ],
+          "min_stratum_posts": 4,
+          "min_stratum_authors": 2
+        },
+        "dataset_fingerprint": "1dd99554af87d9a6a29179574c2d594936101cbc692bfee735be86d5b0e495ad",
+        "run_id": "6e7d75c52afca54f7a0a456be8b3c0fce6dbcfd78ce29a629cd4a97b0fbe68f9",
+        "eligible": 1440,
+        "comparisons": 252720,
+        "candidate_pairs": 6480,
+        "comparison_bound": 252720,
+        "observed": 540,
+        "contextual": {
+          "name": "Platform \u00d7 declared language \u00d7 UTC hour",
+          "counts": [
+            540,
+            540,
+            539,
+            540,
+            539,
+            540,
+            540,
+            540,
+            540,
+            540,
+            540,
+            540,
+            540,
+            540,
+            539,
+            540,
+            540,
+            540,
+            540
+          ],
+          "mean": 539.8421052631579,
+          "sd": 0.36464227527765836,
+          "difference": 0.15789473684208133,
+          "valid": 19,
+          "effective": 19,
+          "degenerate": false,
+          "reason": null,
+          "strata": 72,
+          "movable_strata": 72,
+          "movable_posts": 1440,
+          "comparisons": 123120
+        },
+        "legacy": {
+          "name": "Legacy 28-day UTC author shuffle",
+          "counts": [
+            1412,
+            1426,
+            1389,
+            1485,
+            1429,
+            1430,
+            1456,
+            1443,
+            1463,
+            1422,
+            1465,
+            1434,
+            1430,
+            1401,
+            1464,
+            1372,
+            1367,
+            1472,
+            1422
+          ],
+          "mean": 1430.6315789473683,
+          "sd": 31.983894839213573,
+          "difference": -890.6315789473683,
+          "valid": 19,
+          "effective": 19,
+          "degenerate": false,
+          "reason": null,
+          "strata": 4,
+          "movable_strata": 4,
+          "movable_posts": 1440,
+          "comparisons": 123120
+        },
+        "interpretation": "Descriptive sensitivity to author assignment. Simulation spread does not measure intent or population uncertainty.",
+        "unknown_context_posts": 0,
+        "accounts": 120,
+        "signal_posts": 1440,
+        "status": "complete",
+        "reason": null
+      },
+      "bytes": {
+        "html": 11607221,
+        "report_json": 16319812,
+        "study_json": 3030538
+      },
+      "elapsed_seconds": {
+        "python": [
+          1.1136354580085026,
+          1.113434667000547,
+          1.1176439999981085
+        ],
+        "node": [
+          0.13215933300671168,
+          0.13488720801251475,
+          0.13137449999339879
+        ]
+      },
+      "median_seconds": {
+        "python": 1.1136354580085026,
+        "node": 0.13215933300671168
+      },
+      "python_peak_traced_bytes": 128227884,
+      "node_peak_rss_kib": 149840
+    }
+  ]
+}

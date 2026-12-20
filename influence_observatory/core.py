@@ -147,7 +147,11 @@ def shared_evidence(posts, window_seconds=60, signal="url", comparison_limit=200
                     continue
                 comparisons += 1
                 if comparisons > comparison_limit:
-                    raise ValueError("Too many within-window comparisons; use a smaller dataset or window, or explicitly increase comparison_limit.")
+                    raise ValueError(
+                        f"Too many within-window comparisons for shared {signal} (gap {window_seconds:g}s). "
+                        f"Cross-account candidate {comparisons:,} exceeds the per-call limit of {comparison_limit:,}. "
+                        "Narrow the input dates or the sharing window. For reports, --skip-references "
+                        "omits these fixed-window checks.")
                 left, right = sorted((post, earlier), key=lambda p: p.account_id)
                 delta = abs((left.timestamp - right.timestamp).total_seconds())
                 identity = (left.account_id, right.account_id, key)

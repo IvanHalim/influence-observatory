@@ -1,0 +1,34 @@
+{
+  "producer": "Social Confluence synthetic demo",
+  "commit": "2d5f6c8027417a2017f101685eee083a3ae3ed64",
+  "files": {
+    "export_manifest.json": "d30dd1d13f80d16e3d85ecf496a82e6c2e98e535786f604a77ebde42e64de619",
+    "observatory_posts.csv": "702c0a7b9567d3e6ae12bf59c3b9b097b51cfd54754e23fc01b5e071ebc3870e"
+  },
+  "sidecar": {
+    "rows": 53,
+    "skipped": {},
+    "posts_with_multiple_links": 0,
+    "url_policy": "One lexicographically first canonical URL per post; all links remain in the database/Parquet.",
+    "account_policy": "Namespaced platform IDs; no cross-platform identity matching."
+  },
+  "eligible": {
+    "strict_csv": 53,
+    "ordinary_input": 53,
+    "bundle": 53
+  },
+  "platforms": {
+    "reddit": 28,
+    "bluesky": 25
+  },
+  "accounts": 16,
+  "missing_language": 53,
+  "cli_capabilities_match": true,
+  "node_replay": {
+    "eligible": 53,
+    "accounts": 16,
+    "unsupported": 53,
+    "snapshots": 4,
+    "occurrences": 0
+  }
+}

@@ -157,7 +157,13 @@ validated interpretation. A new model or changed context therefore requires
 reassessment. A claimed model identity or a file checksum alone cannot
 authenticate an untrusted third party's journal. Use your own trusted recordings.
 
-The corrected grammar revision is `0.6.5-r1`. Keep the v0.6.4 HTML with its
-original [review](../data/open_case/example_review.json). The new grammar example
-has its [own review](../data/open_case/example_review_065.json). Never transplant
-a review by changing a stored run ID.
+## Review compatibility in v0.6.6
+
+The experimental grammar revision is `0.6.6-r1`. Changes to subject boundaries,
+copied context and quote validation require a new grammar review. Use the
+[current example](../data/open_case/example_review_066.json) with its matching report.
+Keep the [v0.6.4](../data/open_case/example_review.json) and
+[v0.6.5](../data/open_case/example_review_065.json) examples with their earlier
+HTML files. Never transplant a review by changing a stored run ID. Civic and
+model identities are unchanged. The updated grammar comparator in a model
+report does not change the primary model run or its journal keys.
