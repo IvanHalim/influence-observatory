@@ -208,6 +208,10 @@ async function main() {
     if (process.argv[2]) {
       await page.setViewportSize({width:1300,height:900});
       const example = await visit(process.argv[2]);
+      const previous = JSON.parse(fs.readFileSync(path.join(root,'data/open_case/example_review_065.json'),'utf8'));
+      assert.match(await restore(previous),/Reassessment required/);
+      assert.deepEqual((await download('ndExportReview')).events,[]);
+      checks.push('The previous grammar review cannot be applied to the revised Commons run.');
       const group = example.target_groups.find(g=>g.target==='new clause 29');
       assert.equal(group.post_ids.length,2);
       await press($('ndCompareTab'));
@@ -245,7 +249,14 @@ async function main() {
       assert.ok(!(await text('acMain')).includes(correction));
       await $('acBasis').selectOption('reviewed');
       assert.ok((await text('acMain')).includes(correction));
-      if (process.argv[4]) fs.writeFileSync(process.argv[4],json(exported));
+      if (process.argv[4]) {
+        fs.writeFileSync(process.argv[4],json(exported));
+      } else {
+        const packaged = JSON.parse(fs.readFileSync(path.join(root,'data/open_case/example_review_066.json'),'utf8'));
+        await freshRestore(packaged);
+        assert.equal(packaged.events[0].item,stance.id);
+        assert.equal(packaged.events[0].value,correction);
+      }
       walkthrough = {run_id:example.run_id,post_id:id,original_target:stance.target,corrected_target:correction,reviewer};
       checks.push('Hansard source, side-by-side comparison, target correction, portable export and reload into a fresh history. Corrected target visible with reviewer decisions applied in the account timeline.');
     }

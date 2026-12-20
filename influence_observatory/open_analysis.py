@@ -5,10 +5,10 @@ import time
 
 from .core import parse_timestamp
 from .ingest import stable_hash
-from .narrative import _groups, _normal, _prepare, validate_prediction
+from .narrative import _groups, _normal, _prepare, _quote_ranges, validate_prediction
 
 
-BACKEND = {"name": "open-en", "revision": "0.6.5-r1", "kind": "local deterministic English clause grammar",
+BACKEND = {"name": "open-en", "revision": "0.6.6-r1", "kind": "local deterministic English clause grammar",
            "score_semantics": "categorical rule match, no probability of correctness"}
 LIMITS = {"max_context_chars": 20000, "timeout_ms": 30000}
 FAILURES = {"invalid_output", "missing_dependency", "resource_limit"}
@@ -40,6 +40,7 @@ def _validate(row, base, source):
     if len(row["stances"]) > 128 or len(row["claims"]) > 64:
         raise TimeoutError("Occurrence limit exceeded.")
     targets, readings = {}, set()
+    quotes = _quote_ranges(base["text"] or "")
     fields = {"id", "target", "target_id", "speaker", "speaker_role", "label", "evidence", "target_evidence"}
     for kind in ("stances", "claims"):
         for item in row[kind]:
@@ -57,10 +58,15 @@ def _validate(row, base, source):
                 raise ValueError("Target does not reconstruct within its passage")
             targets[key] = (label, label, "")
             voice = item["speaker_role"]
-            shared = e["field"] != "text" or row["post_type"] in {"repost", "share", "retweet"}
-            if voice == "author" and (item["speaker"] != "author" or
-                    (shared and item["label"] not in {"no_explicit_author_stance", "unclear"})):
-                raise ValueError("Quoted or shared position assigned to author")
+            if voice == "author":
+                # A marker can cite the quoted passage to explain why an
+                # author stance is absent. An author claim cannot use it.
+                marker = kind == "stances" and item["label"] in {"no_explicit_author_stance", "unclear"}
+                if item["speaker"] != "author" or (not marker and (
+                        e["field"] != "text" or row["post_type"] in {"repost", "share", "retweet"}
+                        or row["context"].get("repost_of") or quotes is None
+                        or any(e["start"] < right and e["end"] > left for left, right in quotes))):
+                    raise ValueError("Quoted or shared position assigned to author")
             ref = (voice, item["speaker"], key, stable_hash([e, t]))
             if kind == "stances":
                 readings.add((*ref, item["label"]))

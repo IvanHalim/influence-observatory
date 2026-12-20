@@ -2,6 +2,7 @@
 import csv
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -24,6 +25,55 @@ class ImportTests(unittest.TestCase):
         return dict(post_id='1',account_id='a',timestamp='2026-01-01T00:00:00Z',text=' Same text! ',url='',**kwargs)
     def write(self, rows, name='input.jsonl'):
         p=self.root/name;p.write_text(''.join(json.dumps(r)+'\n' for r in rows),encoding='utf-8');return p
+    def run_cli(self, path, *args):
+        # No optional executables on PATH. Invoke Python by absolute path.
+        return subprocess.run([sys.executable, '-m', 'influence_observatory', '--input', str(path),
+                               '--out', str(self.root / 'report.html'), *args],
+                              cwd=ROOT, env={**os.environ, 'PATH': str(self.root)}, capture_output=True, text=True)
+    def test_malformed_header_and_unmapped_rows_give_cli_diagnostics(self):
+        source = self.root / 'records.csv'
+        source.write_text('"id,body\n1,hello\n', encoding='utf-8')
+        failure = self.run_cli(source)
+        self.assertEqual(failure.returncode, 2)
+        self.assertIn('records.csv, near line 2: malformed CSV', failure.stderr)
+        self.assertNotIn('Traceback', failure.stderr)
+        source.write_text('id,body\n1,hello\n', encoding='utf-8')
+        empty = self.run_cli(source, '--validate-only')
+        self.assertEqual(empty.returncode, 0)
+        self.assertIn('--mapping', empty.stderr)
+        rejected = json.loads((self.root / 'report_data/import.json').read_bytes())['issues']
+        self.assertEqual(rejected[0]['raw']['body'], 'hello')
+        mapping = self.root / 'mapping.json'
+        mapping.write_text('{"text":"body"}', encoding='utf-8')
+        review = self.run_cli(source, '--mapping', str(mapping))
+        self.assertIn('Review only', review.stderr)
+        self.assertTrue((self.root / 'report.html').exists())
+    def test_only_account_computation_requires_node(self):
+        source = self.write([self.row(language='en')])
+        built = self.run_cli(source, '--accounts')
+        self.assertEqual(built.returncode, 0, built.stderr)
+        self.assertIn('accounts', json.loads((self.root / 'report.json').read_bytes()))
+        query = self.root / 'query.json'
+        query.write_text('{}', encoding='utf-8')
+        failed = self.run_cli(source, '--accounts', '--account-query', str(query))
+        self.assertEqual(failed.returncode, 2)
+        self.assertIn('Node.js', failed.stderr)
+        self.assertFalse((self.root / 'report.account.json').exists())
+    def test_missing_model_is_distinct_from_abstention(self):
+        source = self.write([{**self.row(language='en'), 'text': 'I support the park closure.'}])
+        missing = self.run_cli(source, '--narrative-profile', 'open-model', '--gguf', str(self.root / 'missing.gguf'))
+        self.assertEqual(missing.returncode, 0)
+        self.assertIn('--gguf', missing.stderr)
+        run = json.loads((self.root / 'report.json').read_bytes())['narrative']
+        self.assertEqual(run['scope']['status_counts'], {'missing_dependency': 1})
+        self.assertFalse(run['records'][0]['stances'])
+        replay = self.run_cli(source, '--narrative-profile', 'open-model', '--model-replay',
+                              '--model-checkpoint', 'data/model_case/recorded.jsonl')
+        self.assertIn('Missing replay entries', replay.stderr)
+        self.assertEqual(json.loads((self.root / 'report.json').read_bytes())['narrative']['inference']['calls'], 0)
+        semantic = self.run_cli(source, '--methods', 'semantic')
+        self.assertEqual(semantic.returncode, 2)
+        self.assertIn('--semantic-model', semantic.stderr)
     def test_raw_text_and_labels_preserved_but_labels_never_enter_detector(self):
         r=self.row(label='operation');result=import_dataset([self.write([r])])
         self.assertEqual(result.posts[0].text,' Same text! ')

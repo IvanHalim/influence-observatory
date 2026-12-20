@@ -48,9 +48,10 @@
 <body>
   <header>
     <div class="wrap">
-      <p class="product">Influence Observatory · v0.6.2</p>
+      <p class="product">Influence Observatory · v0.7.1</p>
       <h1>How to use the workspace</h1>
       <p>Follow two fictional accounts through a week of posts, find similar posts while hiding perfect matches, and save the evidence behind your review.</p>
+      <a class="open" href="Community_Observatory.html#communityDesk" target="_blank" rel="noopener">Trace a claim across five weeks</a>
       <a class="open" href="Account_Observatory.html#accountDesk" target="_blank" rel="noopener">Open the fictional civic workspace</a>
       <a class="open" href="UK_Parliament_Observatory.html#parliamentTour" target="_blank" rel="noopener">Open the real Parliament tour</a>
     </div>
@@ -149,6 +150,8 @@
 
       <section id="imports">
         <h2>Open another dataset</h2>
+        <p>After <a href="../README.md#quick-start">installing the application</a>, start with a CSV. Select <strong>Open advanced workspace</strong> in the overview to inspect the same records here.</p>
+        <pre><code>influence-observatory analyze "my_posts.csv"</code></pre>
         <h3>Work through real Parliament records</h3>
         <p>Open <a href="UK_Parliament_Observatory.html">UK Parliament across two platforms</a>. Its tour connects all three workspaces. Choose <strong>Compare chamber histories</strong> to compare the Commons and Lords, <strong>Inspect problem and remedy</strong> to trace a committee’s proposed remedy to the original passage, or <strong>Inspect the shared briefing</strong> to compare the same publication on Bluesky and Mastodon. <strong>Explore near matches</strong> sets Jaccard word overlap to 45–100 and excludes the upper endpoint.</p>
         <p>Posts cover 1–11 December 2026 UTC. When you select a publication period, enter <strong>12 December 2026</strong> under <strong>Measurements as of (UTC)</strong> and choose <strong>Apply period</strong> to include the later snapshot of engagement and follows. <a href="../docs/UK_PARLIAMENT_CASE_STUDY.md">Worked findings and controls</a> · <a href="../data/parliament_bluesky/SOURCE.md">Source records and coverage</a></p>
@@ -156,7 +159,7 @@
         <h3>Build a report from your own posts</h3>
         <p>From the extracted project folder, put a CSV named <code>posts.csv</code> beside the README. Common columns are <code>post_id,account_id,timestamp,text,language</code>. Use a timestamp with an explicit offset, such as <code>2026-05-01T12:00:00Z</code>. In a terminal with Python 3.10 or newer, run this command from that folder.</p>
         <pre><code>python -m influence_observatory --accounts --input posts.csv --namespace my_archive --methods normalized jaccard tfidf --out outputs/my_accounts.html</code></pre>
-        <p>Open <code>outputs/my_accounts.html</code> in your browser. The import defaults to a minimum exported post score of 70. For a small dataset, add <code>--min-similarity 0</code> if you need the full score range. To add dated counts, follow lists or interaction records, supply <code>--observations observations.jsonl</code> when building the report. <a href="../docs/OBSERVATION_SCHEMA.md">Observation file format</a> · <a href="../README.md">Full CLI examples</a></p>
+        <p>Open <code>outputs/my_accounts.html</code> in your browser. The import defaults to a minimum exported post score of 70. For a small dataset, add <code>--min-similarity 0</code> if you need the full score range. To add dated counts, follow lists or interaction records, supply <code>--observations observations.jsonl</code> when building the report. <a href="../docs/OBSERVATION_SCHEMA.md">Observation file format</a> · <a href="../docs/WORKFLOWS.md">Full CLI examples</a></p>
       </section>
     </main>
   </div>

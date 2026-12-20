@@ -1,0 +1,39 @@
+{
+  "format": "influence-observatory/claim-links/1",
+  "dataset_fingerprint": "29a6898ab0f92e6e9df718577c0ce0de10f91f49984ff3b9b747cea3ec8e3c62",
+  "run_id": "run-342a5987a0695f08dde353c53bc119f77fa1df5255099e0bda8604ff0f42d0fe",
+  "events": [
+    {
+      "post_id": "town:park-1",
+      "item": "stance-84980f8c5d0aed86ce53a8c9",
+      "signature": "69a5055f7944f1af",
+      "claim": "Close the park",
+      "reviewer": "Fictional teaching review",
+      "at": "2026-06-05T12:00:00Z"
+    },
+    {
+      "post_id": "town:park-2",
+      "item": "stance-0cb05426c03fafdf838d8f2f",
+      "signature": "46ca87ef4d925001",
+      "claim": "Close the park",
+      "reviewer": "Fictional teaching review",
+      "at": "2026-06-05T12:00:00Z"
+    },
+    {
+      "post_id": "town:park-3",
+      "item": "stance-319dfb373329f1de5c53b84d",
+      "signature": "4a186e16174caa8a",
+      "claim": "Close the park",
+      "reviewer": "Fictional teaching review",
+      "at": "2026-06-05T12:00:00Z"
+    },
+    {
+      "post_id": "town:park-4",
+      "item": "stance-c35ddd7147ac795dfbf4cc06",
+      "signature": "1dcf764dcd3f46db",
+      "claim": "Close the park",
+      "reviewer": "Fictional teaching review",
+      "at": "2026-06-05T12:00:00Z"
+    }
+  ]
+}

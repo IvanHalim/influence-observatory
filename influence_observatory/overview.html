@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Influence Observatory</title>
+<link rel="icon" href="data:,">
+<style>__CSS__</style>
+</head>
+<body>
+<div id="simple">
+  <header><div class="wrap top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0c4e49"/>
+        <g fill="none" stroke="#d4f8e6" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6.4"/><path d="M20 20 30 10"/></g>
+        <circle cx="20" cy="20" r="2.4" fill="#d4f8e6"/><circle cx="29" cy="11" r="3.1" fill="#ffcd76"/></svg>
+      Influence Observatory
+    </div>
+    <button class="quiet" id="choose" hidden><span data-icon="folder"></span>New file</button>
+    <span id="offlineLabel" class="sub" hidden>Saved report</span>
+  </div></header>
+  <main class="wrap">
+    <input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+    <p id="alert" role="alert" hidden></p>
+    <section id="start" class="center" hidden>
+      <h1>Explore your posts</h1>
+      <p class="lead">See when people posted, which words repeated and what links they shared.</p>
+      <div id="drop" class="card">
+        <span class="fileIcon" data-icon="upload"></span><h2>Drop a CSV file here</h2>
+        <p class="sub">A column named “text” is enough. Up to 16 MiB.</p>
+        <button id="browse" class="primary">Choose a CSV</button>
+      </div>
+      <button id="example" class="link"><span data-icon="spark"></span>Try an example</button>
+      <p class="sub">A fictional week at Riverside market</p>
+    </section>
+    <section id="pending" class="center" aria-live="polite" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 id="stage">Reading your file</h1><p class="lead" id="pendingFile"></p>
+      <button id="cancel">Cancel</button>
+    </section>
+    <section id="recovery" class="center card" hidden>
+      <div class="kicker" id="recoveryFile"></div>
+      <h1 id="recoveryTitle" tabindex="-1"></h1>
+      <p id="reason" class="lead"></p>
+      <div id="recoveryButtons" class="actions"></div>
+      <p id="diagnostic" class="sub"></p>
+    </section>
+    <section id="mapping" hidden>
+      <div class="kicker" id="mappingFile"></div>
+      <h1 id="question" tabindex="-1">Check your file</h1><p class="lead" id="mappingHelp"></p>
+      <div class="card editor" id="mappingBody"></div>
+      <p class="sub">A minimal CSV has a first line of <code>text</code> and a post on the next line.</p>
+    </section>
+    <p id="previous" class="sub center" hidden></p>
+    <section id="results" hidden>
+      <div class="heading">
+        <div><div class="kicker" id="mode">Quick overview</div>
+        <h1 id="fileTitle" tabindex="-1"></h1></div>
+        <a id="save" class="primary" download><span data-icon="download"></span>Save report</a>
+      </div>
+      <p id="scope"></p>
+      <p id="saved" class="sub" role="status"></p>
+      <div id="notice" hidden></div>
+      <div class="dashboard">
+        <section class="card overview">
+          <div class="facts" id="facts"></div>
+          <div id="primary"></div>
+        </section>
+        <section class="card highlights"><h2>What stands out</h2><div id="findings"></div></section>
+      </div>
+      <div class="secondary">
+        <button id="more" class="link"><span data-icon="options"></span>More options</button>
+        <a id="advanced" href="#advanced">Open advanced workspace<span data-icon="arrow"></span></a>
+      </div>
+    </section>
+    <footer class="sub"><span data-icon="lock"></span><span id="privacy">Analysis runs on this computer. Saved reports include source data.</span></footer>
+  </main>
+</div>
+<section id="expert" aria-label="Advanced workspace" hidden>
+  <div id="expertNav"><a href="#overview" id="back"><span data-icon="back"></span>Back to overview</a>
+    <span id="expertScope"></span><button id="deeper" class="primary">Run deeper analysis</button></div>
+  <iframe id="workspace" title="Advanced analysis and review" referrerpolicy="no-referrer"></iframe>
+</section>
+<dialog id="drawer" aria-labelledby="panelTitle">
+  <div class="drawerHead"><h2 id="panelTitle"></h2><button id="close" aria-label="Close panel" class="quiet" data-icon="close"></button></div>
+  <div id="panel"></div>
+</dialog>
+<script id="overview-data" type="application/json">__SESSION__</script>
+<script>__JS__</script>
+</body></html>

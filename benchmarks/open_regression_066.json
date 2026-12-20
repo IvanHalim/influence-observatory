@@ -1,0 +1,451 @@
+{
+  "purpose": "Exposed open-en regression only. No held-out evidence or fresh model inference.",
+  "baseline_commit": "4a62341d741996eb99c21b5beec6359871c6d353",
+  "protocol_sha256": {
+    "OPEN_PROTOCOL.md": "07b1f6168c4081cb3996e65e89ad43a028be9859077347297bcab602feb2e5c3",
+    "OPEN_STANCE_PROTOCOL.md": "641dc8a948f86adb837130d71bd5fe6533090c1688dd6367cb51304d671d2b24",
+    "OPEN_EZ_PROTOCOL.md": "2a3f4c15153252404c427be133ca07a3a3351ffdeb459fbb894fa89d68ab0b10",
+    "MODEL_PROTOCOL.md": "7ae1ba40525d808ef268e285ca207541f6c9cbde55545756586e29ecfb4b41da"
+  },
+  "external_sha256": {
+    "archive": "4683d124c8c8dde1b1282c3f534efa6c0b92e22335a8821249ef1d63cb26455b",
+    "subtaskA/noun_phrase/raw_val_all_onecol.csv": "914c4427313fc6b09fea259c356bf00841e241287a597d922a070ba498cafc31",
+    "subtaskA/noun_phrase/raw_test_all_onecol.csv": "c7a3ab039ec9084c4233deb3e7085b4f59c230e7f4c8d7b36b5b6ea5e2034e86",
+    "ibm": "15d385d505b763eaea7461fcdaa0d00ac687d298701fc17bb8a7513bde8a0aed",
+    "vast": "32931d3390c5bf71fcfbb98e517ae38a11388d4258afbb5b0d612a6211335cec"
+  },
+  "sample_sha256": "e4f051c5bd05874bf456621dba844b841c2a7d84ef63dbb353b50aceee320a0d",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-13.4-arm64-arm-64bit"
+  },
+  "source_sha256": {
+    "data/open_review/challenges.json": "686c71b0d26cc04c34b9e46f250dacb0f4f955d51e1efeaf25ec5c1e2b907830",
+    "data/target_probe/environment.jsonl": "5b4281563376ab0fff552b56d3693a32dc7004f77cb7649009471935fffb21a4",
+    "data/park_policy.jsonl": "1f64b2649ac50954e00dcfc8b8f9c9e737bca111b033830b61cea7059ad06ddc",
+    "data/open_case/posts.jsonl": "33d9395572f3d19f3c70dd3ce4ec851fa3c3a452f7591a56beaefe44644f1134",
+    "tools/evaluate_open.py": "1ddebb7a3ead65b83cbef1a1d11199b1bb296104706aee7063f012688b0c0a2b",
+    "tools/prepare_target_probe.py": "5b5ea9e6b9cb4a4e39ae474cbfb9f8d2d9c509257c18222d7bdb91cb4d8dd6e7",
+    "influence_observatory/narrative.py": "46b9f39cee880b4b112642f02679178d5295156b40967e37dc6996b90a880d07",
+    "influence_observatory/open_english.py": "00feea021b211513e1d9afc38c97c5ca650968e3674d12408de6fd87d5ef92b9",
+    "influence_observatory/open_analysis.py": "7b4cbdb509a87b1ad50e040874779461664795425e0c92cc289094ee374aa5a7",
+    "influence_observatory/ingest.py": "1a037891784888c091d2c2e2fc3eaec5ae21d78424b9d07373afc839cd366c26",
+    "tools/evaluate_ez_stance.py": "32c78b8184b60fc96ead53e4cf9a4c7cff97f67cab3833b2d417a24d8e795718",
+    "tools/evaluate_model.py": "127d5491142083a5e223c8b949903c8745b6d91d680a5827604f1658fe7945c2"
+  },
+  "baseline_source_changes": {
+    "influence_observatory/open_english.py": "ac30147d48a8dd4cc87140ae888c74d30fabe550f1a929e905209e169e78eb77",
+    "influence_observatory/open_analysis.py": "44b2f3b97931c00e89e6e24ce2cf04bd3de807f9d3d4df6c5faf3f754be25d9e",
+    "influence_observatory/ingest.py": "4e273550c0e9b996f25eda4979f32c76e8681ec6858a62ec44f1b8da7270610b"
+  },
+  "before": {
+    "revision": "0.6.5-r1",
+    "ibm_audit_sha256": "c9477d1cf07002f5cec0047fc32d28a0297ba48472d8f4477fd9ad4e0349c19f",
+    "development": {
+      "input_hash": "d2d730bd223ca940ebb1122c306ed908eb7a38af81295f2676cbdb4698f5d34c",
+      "prediction_hash": "47b62f50a152ab2f05e9b6e19c970f581fd7e8cdc7d2fdc5097b9a13b02594ed",
+      "seconds_uncached_with_input_hash": 0.003802,
+      "status": {
+        "abstained": 3,
+        "analyzed": 23,
+        "partial": 1
+      },
+      "truncated": false,
+      "span_checks": 122,
+      "missed_equivalents": [
+        [
+          "a01",
+          "a03",
+          "paraphrase"
+        ],
+        [
+          "a11",
+          "a13",
+          "same attributed statement"
+        ]
+      ],
+      "false_merges": [],
+      "negative_both_extracted": 12,
+      "positive_pairs": 4,
+      "extras": [],
+      "speaker_target_stance": {
+        "n": 28,
+        "answered": 28,
+        "correct": 28,
+        "confusion": {
+          "support": {
+            "support": 18
+          },
+          "opposition": {
+            "opposition": 7
+          },
+          "mixed_conditional": {
+            "mixed_conditional": 2
+          },
+          "explicit_neutrality": {
+            "explicit_neutrality": 1
+          }
+        },
+        "coverage": 1.0,
+        "conditional_accuracy": 1.0,
+        "correct_coverage": 1.0
+      }
+    },
+    "ibm_diagnostic": {
+      "input_hash": "027cfd96b15c2453d15e4c694dc9975e840f3970be56e81d936cb8dc8bf4d71a",
+      "prediction_hash": "8b28a4850e2101605d1be9e288444a537b64fdd7ee95548710980a83351bce29",
+      "seconds_uncached_with_input_hash": 0.013173,
+      "status": {
+        "abstained": 40,
+        "analyzed": 75,
+        "partial": 1
+      },
+      "truncated": false,
+      "span_checks": 306,
+      "overall": {
+        "gold": 116,
+        "emitted": 76,
+        "targets": 76,
+        "exact": 50,
+        "coverage": 0.6551724137931034,
+        "precision": 0.6578947368421053,
+        "recall": 0.43103448275862066,
+        "among_emitted": 0.6578947368421053,
+        "mean_best_token_f1": 0.5839671343981687,
+        "spans": 76,
+        "span_exact": 50
+      }
+    },
+    "ibm_regression": {
+      "input_hash": "b4c6805b61136369992ec1c3b49efc58b84df10404ec34927b4f221203d1b5ba",
+      "prediction_hash": "7a0e7cdbd32880f2bb701c8bfde84e310eca461f76c2d6bb4572effb07559192",
+      "seconds_uncached_with_input_hash": 0.129771,
+      "status": {
+        "abstained": 492,
+        "analyzed": 666,
+        "partial": 12
+      },
+      "truncated": false,
+      "span_checks": 2716,
+      "overall": {
+        "gold": 1170,
+        "emitted": 678,
+        "targets": 678,
+        "exact": 420,
+        "coverage": 0.5794871794871795,
+        "precision": 0.6194690265486725,
+        "recall": 0.358974358974359,
+        "among_emitted": 0.6194690265486725,
+        "mean_best_token_f1": 0.46943513411224014,
+        "spans": 678,
+        "span_exact": 420
+      }
+    },
+    "vast": {
+      "input_hash": "5b8a58c4ae9589fbfdbe72bebd3e24147d44241f3c1a37a3bf2be6c8b8d603a6",
+      "prediction_hash": "7d396443ed02506b8c2f87afc919a644728c0081b8f9a1ae39af0f34b06431a3",
+      "seconds_uncached_with_input_hash": 0.251809,
+      "status": {
+        "abstained": 323,
+        "analyzed": 4,
+        "partial": 459
+      },
+      "truncated": false,
+      "span_checks": 3178,
+      "exact_topic": 55,
+      "other_directional_targets": 1,
+      "joint": {
+        "n": 1914,
+        "answered": 0,
+        "correct": 0,
+        "confusion": {
+          "support": {
+            "[abstain]": 924
+          },
+          "opposition": {
+            "[abstain]": 990
+          }
+        },
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "correct_coverage": 0.0
+      }
+    },
+    "ez_test": {
+      "input_hash": "dd77488801143b68f5fdb4d52887f9dc7909a4661a7f4574fe6a11f2be123e32",
+      "prediction_hash": "2dcaf1f1b05377ed4ee604988b2604dfeb91ecf558751da313e0beec9c1766a5",
+      "seconds_uncached_with_input_hash": 0.33479,
+      "status": {
+        "abstained": 1021,
+        "analyzed": 97,
+        "partial": 443
+      },
+      "truncated": false,
+      "span_checks": 2694,
+      "emitting_texts": 561,
+      "emitted_targets": 679,
+      "exact_topics": 122,
+      "directional_on_none": 0,
+      "directional_on_unjudged": 1,
+      "joint": {
+        "n": 1721,
+        "answered": 0,
+        "correct": 0,
+        "confusion": {
+          "opposition": {
+            "[abstain]": 764
+          },
+          "support": {
+            "[abstain]": 957
+          }
+        },
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "exact_topics": 88,
+        "correct_coverage": 0.0
+      }
+    },
+    "ez_validation_sample": {
+      "input_hash": "325a4de6b0ce10d528121850c1c608b0833e47b437a03048f7580620ed8b1ae1",
+      "prediction_hash": "4b3c1134b52f3fa4d1309884c3178873ea6686ef1c74cf348d468cae63d26766",
+      "seconds_uncached_with_input_hash": 0.026381,
+      "status": {
+        "partial": 52,
+        "abstained": 78,
+        "analyzed": 5
+      },
+      "truncated": false,
+      "span_checks": 274,
+      "emitting_texts": 58,
+      "emitted_targets": 67,
+      "exact_topics": 13,
+      "outcomes": {
+        "target_missed": 170,
+        "stance_abstention": 13,
+        "partial_token_overlap": 19
+      },
+      "errors": {},
+      "joint": {
+        "n": 202,
+        "answered": 0,
+        "correct": 0,
+        "confusion": {
+          "support": {
+            "[abstain]": 115
+          },
+          "opposition": {
+            "[abstain]": 87
+          }
+        },
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "correct_coverage": 0.0
+      }
+    }
+  },
+  "after": {
+    "revision": "0.6.6-r1",
+    "ibm_audit_sha256": "3a54d6de4c2c2a59e07553c9bd80f6c5313c649a88eb82d72a19cdd2cfadf259",
+    "development": {
+      "input_hash": "d2d730bd223ca940ebb1122c306ed908eb7a38af81295f2676cbdb4698f5d34c",
+      "prediction_hash": "37a1dac4d63f682fb60af27122fbd4335b5bc4fc947b46fb601d640eef706191",
+      "seconds_uncached_with_input_hash": 0.003628,
+      "status": {
+        "abstained": 3,
+        "analyzed": 23,
+        "partial": 1
+      },
+      "truncated": false,
+      "span_checks": 122,
+      "missed_equivalents": [
+        [
+          "a01",
+          "a03",
+          "paraphrase"
+        ],
+        [
+          "a11",
+          "a13",
+          "same attributed statement"
+        ]
+      ],
+      "false_merges": [],
+      "negative_both_extracted": 12,
+      "positive_pairs": 4,
+      "extras": [],
+      "speaker_target_stance": {
+        "n": 28,
+        "answered": 28,
+        "correct": 28,
+        "confusion": {
+          "support": {
+            "support": 18
+          },
+          "opposition": {
+            "opposition": 7
+          },
+          "mixed_conditional": {
+            "mixed_conditional": 2
+          },
+          "explicit_neutrality": {
+            "explicit_neutrality": 1
+          }
+        },
+        "coverage": 1.0,
+        "conditional_accuracy": 1.0,
+        "correct_coverage": 1.0
+      }
+    },
+    "ibm_diagnostic": {
+      "input_hash": "027cfd96b15c2453d15e4c694dc9975e840f3970be56e81d936cb8dc8bf4d71a",
+      "prediction_hash": "96b2003038563e1ef5a36bf968ded54fc5de7b03e583ad96b9a94afb07a7831b",
+      "seconds_uncached_with_input_hash": 0.012641,
+      "status": {
+        "abstained": 34,
+        "analyzed": 81,
+        "partial": 1
+      },
+      "truncated": false,
+      "span_checks": 330,
+      "overall": {
+        "gold": 116,
+        "emitted": 82,
+        "targets": 82,
+        "exact": 57,
+        "coverage": 0.7068965517241379,
+        "precision": 0.6951219512195121,
+        "recall": 0.49137931034482757,
+        "among_emitted": 0.6951219512195121,
+        "mean_best_token_f1": 0.6393858536099915,
+        "spans": 82,
+        "span_exact": 57
+      }
+    },
+    "ibm_regression": {
+      "input_hash": "b4c6805b61136369992ec1c3b49efc58b84df10404ec34927b4f221203d1b5ba",
+      "prediction_hash": "1b0ae762c92e5d6fb15ae1ab4eae9ff7f2352ef0438d348c1aed68b8aa68417c",
+      "seconds_uncached_with_input_hash": 0.124815,
+      "status": {
+        "abstained": 484,
+        "analyzed": 674,
+        "partial": 12
+      },
+      "truncated": false,
+      "span_checks": 2748,
+      "overall": {
+        "gold": 1170,
+        "emitted": 686,
+        "targets": 686,
+        "exact": 426,
+        "coverage": 0.5863247863247864,
+        "precision": 0.6209912536443148,
+        "recall": 0.3641025641025641,
+        "among_emitted": 0.6209912536443148,
+        "mean_best_token_f1": 0.47593086060796663,
+        "spans": 686,
+        "span_exact": 426
+      }
+    },
+    "vast": {
+      "input_hash": "5b8a58c4ae9589fbfdbe72bebd3e24147d44241f3c1a37a3bf2be6c8b8d603a6",
+      "prediction_hash": "e6f1cf2f7fa3a5f3bf2d1b2748f5bf1cc1d80e720aada3df2707c6530fa26655",
+      "seconds_uncached_with_input_hash": 0.253499,
+      "status": {
+        "abstained": 323,
+        "analyzed": 4,
+        "partial": 459
+      },
+      "truncated": false,
+      "span_checks": 3182,
+      "exact_topic": 55,
+      "other_directional_targets": 1,
+      "joint": {
+        "n": 1914,
+        "answered": 0,
+        "correct": 0,
+        "confusion": {
+          "support": {
+            "[abstain]": 924
+          },
+          "opposition": {
+            "[abstain]": 990
+          }
+        },
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "correct_coverage": 0.0
+      }
+    },
+    "ez_test": {
+      "input_hash": "dd77488801143b68f5fdb4d52887f9dc7909a4661a7f4574fe6a11f2be123e32",
+      "prediction_hash": "a64967a2cb5783a5a0d7badbccd85d0a0f42247cbe6c65573de4ba81ca9d4862",
+      "seconds_uncached_with_input_hash": 0.259783,
+      "status": {
+        "abstained": 1021,
+        "analyzed": 97,
+        "partial": 443
+      },
+      "truncated": false,
+      "span_checks": 2694,
+      "emitting_texts": 561,
+      "emitted_targets": 679,
+      "exact_topics": 122,
+      "directional_on_none": 0,
+      "directional_on_unjudged": 1,
+      "joint": {
+        "n": 1721,
+        "answered": 0,
+        "correct": 0,
+        "confusion": {
+          "opposition": {
+            "[abstain]": 764
+          },
+          "support": {
+            "[abstain]": 957
+          }
+        },
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "exact_topics": 88,
+        "correct_coverage": 0.0
+      }
+    },
+    "ez_validation_sample": {
+      "input_hash": "325a4de6b0ce10d528121850c1c608b0833e47b437a03048f7580620ed8b1ae1",
+      "prediction_hash": "7ea9e8b5255f46f5f04709932acc28ad1dd7ca123ae36cd1778f238977d9c87b",
+      "seconds_uncached_with_input_hash": 0.022644,
+      "status": {
+        "partial": 52,
+        "abstained": 78,
+        "analyzed": 5
+      },
+      "truncated": false,
+      "span_checks": 274,
+      "emitting_texts": 58,
+      "emitted_targets": 67,
+      "exact_topics": 13,
+      "outcomes": {
+        "target_missed": 170,
+        "stance_abstention": 13,
+        "partial_token_overlap": 19
+      },
+      "errors": {},
+      "joint": {
+        "n": 202,
+        "answered": 0,
+        "correct": 0,
+        "confusion": {
+          "support": {
+            "[abstain]": 115
+          },
+          "opposition": {
+            "[abstain]": 87
+          }
+        },
+        "coverage": 0.0,
+        "conditional_accuracy": null,
+        "correct_coverage": 0.0
+      }
+    }
+  }
+}

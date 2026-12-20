@@ -68,7 +68,7 @@ async function main(){
  assert.match(e.text('dates'),/No analysis-eligible/);e.dom.window.close();
  checked.push('Review-only dataset renders without fake dates; hostile source text is escaped');
  const result={status:'passed',engine:'JSDOM 26 (DOM behavior; not a visual browser)',checks:checked};
- fs.writeFileSync(path.join(root,'benchmarks','review_dom_validation.json'),JSON.stringify(result,null,2)+'\n');
+ if(process.argv[3]) fs.writeFileSync(process.argv[3],JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result,null,2));
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

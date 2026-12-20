@@ -1,0 +1,5 @@
+{"definition": "Cumulative reposts visible to the fictional town feed", "id": "measurement-1", "kind": "post_metric", "metric": "reposts", "namespace": "town", "observed_at": "2026-06-03T11:00:00+00:00", "post_id": "park-1", "value": 9}
+{"account_id": "A", "coverage": "partial", "direction": "following", "id": "scope-1", "kind": "list", "namespace": "town", "observed_at": "2026-06-03T11:00:00+00:00", "scope": "Visible contacts on the first page", "snapshot_id": "june"}
+{"id": "follow-1", "kind": "follow", "namespace": "town", "observed_at": "2026-06-03T11:00:00+00:00", "snapshot_id": "june", "source_account_id": "A", "target_account_id": "G"}
+{"action": "like", "actor_id": "H", "id": "like-1", "kind": "interaction", "namespace": "town", "object_id": "park-3", "observed_at": "2026-05-20T00:00:00Z", "occurred_at": "2026-05-18T09:00:00+07:00"}
+{"definition": "Cumulative reposts visible to the fictional town feed", "id": "measurement-1", "kind": "post_metric", "metric": "reposts", "namespace": "town", "observed_at": "2026-06-03T11:00:00+00:00", "post_id": "park-1", "value": 9}

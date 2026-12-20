@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "influence-observatory"
-version = "0.6.5"
-description = "An offline, notebook-first lab for account histories, engagement, source-grounded narrative review and network evidence"
+version = "0.7.1"
+description = "Explore content similarity, timing and account histories offline and review narrative claims against source passages"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["tzdata>=2024.1; platform_system == 'Windows'"]
@@ -23,7 +23,7 @@ Repository = "https://github.com/IvanHalim/influence-observatory"
 influence-observatory = "influence_observatory.__main__:main"
 
 [tool.setuptools.package-data]
-influence_observatory = ["explorer.html", "relationships.js", "review.js", "narrative_desk.js", "narrative_desk.html", "account_desk.html", "account_desk.js", "account_history.js", "account_engagement.js", "account_layers.js", "account_contradictions.js", "account_export.js", "parliament_tour.html", "parliament_tour.js", "parliament_readings.json"]
+influence_observatory = ["overview.html", "overview.js", "overview.css", "riverside.csv", "explorer.html", "communities.js", "community_desk.js", "community_desk.html", "community_export.js", "relationships.js", "review.js", "narrative_desk.js", "narrative_desk.html", "account_desk.html", "account_desk.js", "account_history.js", "account_engagement.js", "account_layers.js", "account_contradictions.js", "account_export.js", "parliament_tour.html", "parliament_tour.js", "parliament_readings.json"]
 
 [tool.setuptools.packages.find]
 include = ["influence_observatory*"]

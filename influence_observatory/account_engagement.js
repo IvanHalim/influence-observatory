@@ -24,15 +24,24 @@ const AccountEngagement = (() => {
     for (const r of validPosts) {
       const type = r.analysis?.post_type || r.metadata.post_type;
       if (type !== 'repost' || !r.account_key) continue;
-      const stamp = H.instant(r.timestamp);
-      if (stamp && !before(stamp, scope.as_of)) continue;
-      const cited = posts.get(H.key(r.platform_namespace, r.metadata.repost_of));
+      // Rich bundles distinguish publications from actions. Only one explicit,
+      // same-platform repost with a known actor fits this account layer.
+      const links = r.relations?.filter(link => link.type === 'repost');
+      const link = links?.[0];
+      if (links && (links.length !== 1 || !link.actor_id || link.platform_namespace !== r.platform_namespace)) continue;
+      const stamp = H.instant(link ? link.action_at : r.timestamp);
+      const seen = link ? H.instant(r.observed_at) : null;
+      if ([stamp,seen,H.instant(r.timestamp)].some(t=>t && !before(t, scope.as_of))) continue;
+      const object = link ? link.post_id : r.metadata.repost_of;
+      const cited = posts.get(H.key(r.platform_namespace, object));
       const original = cited?.timestamp && stamp && H.instant(cited.timestamp)<=stamp ? cited : null;
-      add({namespace:r.platform_namespace, actor_id:r.source_account_id, action:'repost',
-        object_id:r.metadata.repost_of || null, target_author_id:r.repost_author_id || original?.source_account_id || null,
-        source_post_id:r.source_post_id, occurred_at:stamp, precision:r.timestamp_precision || 'unknown',
-        observed_at:null, post_id:r.post_id, observation_id:null,
-        conflict:false}, [tuple(r.platform_namespace,'publication',r.source_post_id)]);
+      add({namespace:r.platform_namespace, actor_id:link?.actor_id || r.source_account_id, action:'repost',
+        object_id:object || null, target_author_id:r.repost_author_id || original?.source_account_id || null,
+        source_post_id:r.source_post_id, occurred_at:stamp,
+        precision:(link ? link.action_precision : r.timestamp_precision) || 'unknown',
+        observed_at:seen, post_id:r.post_id, observation_id:null,
+        conflict:Boolean(link && (link.actor_id !== r.source_account_id || (stamp && seen && stamp > seen)))},
+        [tuple(r.platform_namespace,'publication',r.source_post_id)]);
     }
     for (const o of history.observations) {
       if (o.kind !== 'interaction') continue;

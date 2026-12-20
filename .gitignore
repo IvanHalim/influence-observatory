@@ -1,4 +1,9 @@
 __pycache__/
+.DS_Store
+node_modules/
+.venv-*/
+playwright-report/
+test-results/
 *.py[cod]
 .venv/
 .cache/observatory/

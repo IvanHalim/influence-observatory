@@ -38,8 +38,11 @@ def main():
               "kernel_python": nb.metadata["language_info"]["version"],
               "runner_python": sys.version.split()[0], "nbclient": version("nbclient"),
               "nbformat": version("nbformat"), "outputs_saved": args.write_outputs}
-    filename = "model_notebook_validation.json" if args.open_en else "narrative_notebook_validation.json"
-    (ROOT / "benchmarks" / filename).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    # The v0.6.5 model notebook result is part of the frozen study.
+    output = ROOT / ("outputs/model_notebook_validation.json" if args.open_en
+                     else "benchmarks/narrative_notebook_validation.json")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(report)
 
 

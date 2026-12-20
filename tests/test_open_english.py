@@ -15,6 +15,40 @@ def positions(row):
 
 
 class EnglishClauseTests(unittest.TestCase):
+    def test_effect_subject_excludes_negation_and_nested_nouns(self):
+        for text in ("Wind power produces a net decrease in emissions.",
+                     "Wind power does not increase emissions.",
+                     "Wind power doesn’t emit carbon.",
+                     "Wind power consumes no fuel."):
+            with self.subTest(text=text):
+                row = read(text)
+                self.assertEqual(positions(row), {("author", "wind power", "no_explicit_author_stance")})
+                self.assertEqual(row["claims"][0]["target_evidence"]["text"], "Wind power")
+                self.assertEqual(row["claims"][0]["evidence"]["text"], text)
+        self.assertEqual(read("A produce market is opening.")["topics"], ["produce market"])
+        self.assertEqual(read("The cost of fuel is rising.")["topics"], ["cost of fuel"])
+        self.assertFalse(read("Mira said, “Wind power produces no waste.”")["claims"])
+        text = "🌱 The  Cafe\u0301  panels don’t produce waste."
+        row = read(text)
+        self.assertEqual(row["topics"], ["café panels"])
+        span = row["claims"][0]["target_evidence"]
+        self.assertEqual(text[span["start"]:span["end"]], "Cafe\u0301  panels")
+
+    def test_context_copy_with_changed_terminal_punctuation(self):
+        statement = "I oppose wind energy"
+        for metadata in ({"parent_text": statement + "."},
+                         {"linked_context": {"reply_to": {"text": statement + "!"}}}):
+            row = read(statement, **metadata)
+            self.assertEqual(row["analysis_status"], "abstained")
+            self.assertNotIn(("author", "wind energy", "opposition"), positions(row))
+        row = read(statement + ". I support storage.", post_type="quote",
+                   quoted_text=statement + "!", quoted_speaker="Mira")
+        self.assertEqual([(c["speaker"], c["stance"], c["evidence"]["field"]) for c in row["claims"]],
+                         [("Mira", "opposition", "quoted_text"), ("author", "support", "text")])
+        self.assertEqual(row["claims"][1]["evidence"]["text"], "I support storage.")
+        reply = read("I support wind energy", parent_text=statement + ".")
+        self.assertEqual(positions(reply), {("author", "wind energy", "support")})
+
     def test_scope_continuations_and_multiple_adjacent_voices(self):
         row = read("I support the new toll. (But only if costs fall.)")
         self.assertEqual(positions(row), {("author", "new toll", "mixed_conditional")})

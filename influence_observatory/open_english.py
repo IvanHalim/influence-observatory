@@ -49,8 +49,8 @@ QUALIFIER = re.compile(
 PURPOSE = re.compile(r"\bto (?:" + "|".join(PURPOSE_VERBS) + r")\b", re.I)
 AUXILIARY = re.compile(r"(?<!\s)\s+(?:is|are|was|were|has|have|had|can|cannot|could|will|would|may|might)\s+\S", re.I)
 EFFECT = re.compile(
-    r"(?<!\s)(?<!\bto)\s+(?:"
-    r"costs?|causes?|creates?|leads?|results?|provides?|improves?|reduces?|increases?|"
+    r"(?<!\s)(?<!\bto)\s+(?:(?:do|does|did)(?:\s+not|n['’]t)\s+)?(?:"
+    r"costs?|causes?|creates?|leads?|results?|provides?|produces?|emits?|consumes?|improves?|reduces?|increases?|"
     r"decreases?|affects?|prevents?|threatens?|requires?|protects?|harms?|makes?)\s+(?!of\b)\S", re.I)
 UNCLEAR_ACTOR = re.compile(r"\b(?:he|she|it|they|you|we|i|this|that|who|what|someone|according|author)\b", re.I)
 PRONOUN = re.compile(
@@ -217,6 +217,11 @@ def _read(text, voice):
         yield span, voice, label
 
 
+def _context_texts(context):
+    return [context.get("quoted_text"), context.get("parent_text"),
+            *(c.get("text") for c in context.get("linked_context", {}).values())]
+
+
 def _fields(row):
     context = row["context"]
     text = row["text"] or ""
@@ -231,7 +236,7 @@ def _fields(row):
               or context.get("repost_of") or re.match(r"^\s*(?:RT\b|>)", text, re.I))
     quotes = _quote_ranges(text)
     # Check for pasted first-person speech outside the explicit quote spans.
-    copies = [quoted, context.get("parent_text"), *(c.get("text") for c in linked.values())]
+    copies = _context_texts(context)
     if quotes and any(copies):
         cuts = [0, *(i for pair in quotes for i in pair), len(text)]
         normal = _normal(" ".join(text[i:j] for i, j in zip(cuts[::2], cuts[1::2])))
@@ -273,6 +278,9 @@ def extract(row, check_budget):
     issues = set()
     first = {}
     authored = set()
+    # An imported parent can retain punctuation stripped from a pasted
+    # sentence. Compare whole clauses only, never infer a new speaker.
+    copies = {_normal(s).rstrip(".!?") for s in _context_texts(row["context"]) if s}
     for field, source, base, quotes in _fields(row):
         check_budget()
         if quotes is None:
@@ -287,7 +295,9 @@ def extract(row, check_budget):
                 if not text.strip(" ,:.!?-"):
                     continue
                 evidence = _span(field, source, start, end)
-                for target, (actor, span, label) in _readings(text, voice, sarcastic, issues, check_budget):
+                copied = voice == AUTHOR and copies and _normal(text).rstrip(".!?") in copies
+                speaker = UNKNOWN if copied else voice
+                for target, (actor, span, label) in _readings(text, speaker, sarcastic, issues, check_budget):
                     if len(row["stances"]) >= 64:
                         raise TimeoutError("More than 64 target occurrences in one post.")
                     target_span = _span(field, source, start + span[0], start + span[1])

@@ -1,8 +1,12 @@
 # Grounded English stance extraction · v0.6.5
 
+> Historical measurements below use their original revisions. For the current
+> English rules see the [v0.6.6 regression](validation/EXTRACTION_066.md).
+> The linked workspaces use the current grammar and the original model recording.
+
 **The model returned 36 correct exact-topic directions where the grammar returned zero. The release missed the practical coverage target.** The opt-in model supports passage review. Keep the civic profile as default.
 
-[Open the model comparison](../reports/Model_Narrative_Observatory.html) · [Run the lesson](../notebooks/Discovering_English_Issues.ipynb) · [Set up local inference](../README.md#local-model-setup) · [Reproduce the study](../MODEL_PROTOCOL.md#reproduction)
+[Open the model comparison](../reports/Model_Narrative_Observatory.html) · [Run the lesson](../notebooks/Discovering_English_Issues.ipynb) · [Set up local inference](SETUP.md#local-model-setup) · [Reproduce the study](../MODEL_PROTOCOL.md#reproduction)
 
 ## Local model results
 
@@ -136,7 +140,7 @@ python -m influence_observatory --input data/open_case/posts.jsonl data/open_cas
 1. Choose **Narrative → Compare positions** and select **new clause 29**. The two Railways Bill paragraphs share an object. Lewis Cocking supports it. Ben Spencer describes what the clause would do. Compare their exact passages. No recurring claim joins them.
 2. Under **Targets and claims**, choose **new clause 1**. Open Tom Collins's record. The civic result abstains. The open result marks opposition. Check the source link or the raw record for the debate title. The extracted label alone cannot disambiguate the many bills with a first clause.
 3. Enter a reviewer name under **Review files**. In **Stance · opposition** expand **Review target**, enter `Sustainable Aviation Fuel Bill · new clause 1` and save. This is a reviewer clarification. Only the original phrase is verbatim. Inspect the history and the original claim, which remains independently reviewable.
-4. **Export review history** and restore the JSON in a fresh copy of the matching report. Alternatively restore [the automated example](../data/open_case/example_review_065.json) in a clean session. Open **Account**, choose **hansard / 5087**, then **Summary and positions**. Switch to reviewed annotations to see the correction. The full evidence export includes both machine runs, imported data and the event history.
+4. **Export review history** and restore the JSON in a fresh copy of the matching report. Alternatively restore [the current automated example](../data/open_case/example_review_066.json) in a clean session. Open **Account**, choose **hansard / 5087**, then **Summary and positions**. Switch to reviewed annotations to see the correction. The full evidence export includes both machine runs, imported data and the event history.
 
 The [selection and attribution record](../data/open_case/SOURCE.md) separates the 21 initial records from a single follow-up paragraph selected after freeze to demonstrate a repeated target. The primary sample includes 15 Hansard paragraphs and six social notices. It informed development. The follow-up is outside the independent evaluation. All 22 are unlabeled. Two remain undated and reviewable.
 

@@ -1,3 +1,17 @@
+# v0.7.1 local CSV overview
+
+[Quick start](../README.md#quick-start) · [CSV preparation](QUICK_INPUTS.md) · [Scope and measurements](QUICK_MEASUREMENTS.md) · [Verification](validation/V071_VALIDATION_REPORT.md)
+
+# v0.7 community investigation
+
+Use the [walkthrough](COMMUNITY_WALKTHROUGH.md) to inspect a period, compare linked readings and export reviews. The [dataset contract](DATASET_CONTRACT.md) separates verified CSV support from the consumer-only rich example. See [reference results](REFERENCE_EVALUATION.md) and [verification](validation/V07_VALIDATION_REPORT.md).
+
+# v0.6.6 maintenance
+
+[Validation and limitations](validation/V066_VALIDATION_REPORT.md) · [Exposed regression](validation/EXTRACTION_066.md) · [Performance](PERFORMANCE.md)
+
+Earlier entries describe the releases in which each workflow appeared.
+
 # v0.6.5 local model
 
 The [model workspace](../reports/Model_Narrative_Observatory.html) compares recorded

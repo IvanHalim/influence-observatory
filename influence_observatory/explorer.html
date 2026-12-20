@@ -19,10 +19,11 @@ input[type=number],input[type=datetime-local]{width:100%;min-width:0;border:1px 
 </style>
 </head>
 <body>
-<header class="top"><div class="shell"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9dd8bd" stroke-width="1.3" fill="none"><path d="M16 3 28 10 28 23 16 30 4 23 4 10Z M4 10 16 17 28 10 M16 17V30 M16 3V17 M4 23 16 17 28 23"/></g><circle cx="16" cy="17" r="3" fill="#a9dec6"/></svg>INFLUENCE / OBSERVATORY</div><nav class="nav"><a href="#analysis">Explore</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav><span class="version">INFLUENCE OBSERVATORY · v0.6</span></div></header>
+<header class="top"><div class="shell"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9dd8bd" stroke-width="1.3" fill="none"><path d="M16 3 28 10 28 23 16 30 4 23 4 10Z M4 10 16 17 28 10 M16 17V30 M16 3V17 M4 23 16 17 28 23"/></g><circle cx="16" cy="17" r="3" fill="#a9dec6"/></svg>INFLUENCE / OBSERVATORY</div><nav class="nav"><a href="#analysis">Explore</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav><span class="version">INFLUENCE OBSERVATORY · v0.7.1</span></div></header>
 <main class="shell">
 <section class="intro"><div><div class="eyebrow">Content and temporal intelligence</div><h1>Follow the pattern.<br>Inspect the evidence.</h1><p>Discover similar content across minutes or months. Inspect source posts, recurring patterns and alternative explanations.</p></div><div class="intro-actions"><a id="accountLink" href="#accountDesk" hidden>Account workspace ↓</a><a id="narrativeLink" href="#narrativeDesk" hidden>Review claims ↓</a><a id="reviewLink" href="#reviewDesk" hidden>Review imported data ↓</a><button id="csvHelp">Use your own CSV</button><button class="primary" id="download">Export selected pairs ↓</button></div></section>
 <div class="dataset"><span class="badge" id="dataBadge"><i class="dot"></i>SYNTHETIC DATA</span><span id="datasetTitle"></span><span id="dates"></span></div>
+__OBSERVATORY_COMMUNITY_PANEL__
 __OBSERVATORY_ACCOUNT_PANEL__
 __OBSERVATORY_NARRATIVE_PANEL__
 <section class="stats" aria-label="Dataset and selected network"><div class="stat"><div class="label">Posts observed</div><strong id="postCount">—</strong><small>Within this dataset</small></div><div class="stat"><div class="label">Accounts observed</div><strong id="accountCount">—</strong><small>Unique account IDs</small></div><div class="stat"><div class="label">Qualifying account pairs</div><strong id="pairCount">—</strong><small id="pairCaption">At the selected settings</small></div><div class="stat"><div class="label">Connected components</div><strong id="groupCount">—</strong><small>Graph structure; not organizations</small></div></section>
@@ -268,5 +269,6 @@ __OBSERVATORY_REVIEW__
 startReviewDesk();
 __OBSERVATORY_NARRATIVE_SCRIPT__
 __OBSERVATORY_ACCOUNT_SCRIPT__
+__OBSERVATORY_COMMUNITY_SCRIPT__
 </script>
 </body></html>

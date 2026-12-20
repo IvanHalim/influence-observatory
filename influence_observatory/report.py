@@ -12,7 +12,7 @@ from . import __version__
 
 def build_payload(posts, title=None, truth=None, repeats=31, *, minimum_similarity=30,
                   max_window_seconds=90*86400, encoder=None, comparison_limit=2000000,
-                  run_references=True, methods=None):
+                  run_references=True, methods=None, skip_dense_layers=False):
     if not posts:
         raise ValueError("A report requires at least one post")
     finite_number(max_window_seconds, "max_window_seconds")
@@ -32,9 +32,17 @@ def build_payload(posts, title=None, truth=None, repeats=31, *, minimum_similari
     if encoder is not None:
         if "semantic" not in methods:
             methods.append("semantic")
-    analyses = {method: content_evidence(posts, method, minimum_similarity, scope_window,
-                                         encoder=encoder, comparison_limit=comparison_limit)
-                for method in methods}
+    analyses, omitted = {}, {}
+    for method in methods:
+        try:
+            analyses[method] = content_evidence(posts, method, minimum_similarity, scope_window,
+                                                encoder=encoder, comparison_limit=comparison_limit)
+        except ValueError as exc:
+            if not skip_dense_layers or not str(exc).startswith("Too many content comparisons"):
+                raise
+            # Only the lightweight CSV preset may drop a whole comparison layer.
+            # Never return the part of a layer examined before the guard fired.
+            omitted[method] = str(exc)
     payload = {"schema_version": 4, "version": __version__, "title": title,
                "synthetic": truth is not None, "posts": rows,
                "max_window_seconds": 300,
@@ -48,9 +56,14 @@ def build_payload(posts, title=None, truth=None, repeats=31, *, minimum_similari
                "semantic": encoder.metadata() if encoder is not None else {
                    "unavailable": "Not precomputed. Rebuild with --semantic-model and a local sentence model."},
                "event_definition": "Maximum one-to-one matching of distinct normalized text per account pair (canonical URLs for links). Repeated identical content counts once across the selected period.",
-               "defaults": {"method": "jaccard" if "jaccard" in methods else methods[0], "similarity": max(70, minimum_similarity),
+               "defaults": {"method": "jaccard" if "jaccard" in analyses else next(iter(analyses), methods[0]), "similarity": max(70, minimum_similarity),
                             "window_seconds": min(14*86400, scope_window), "min_events": 3},
                "content_reference": content_null(posts, repeats=repeats, comparison_limit=comparison_limit) if run_references else None}
+    if omitted:
+        payload["scope"]["omitted_methods"] = omitted
+        if not analyses:
+            payload["scope"]["complete_within_bounds"] = False
+            payload["semantic"]["unavailable"] = "No pair comparisons completed within the quick limit. Try a shorter gap in the advanced settings."
     if truth is not None and run_references:
         payload["synthetic_evaluation"] = evaluate_pairs(
             score_pairs(payload["signals"]["url"], 3, 60), truth)
@@ -58,7 +71,29 @@ def build_payload(posts, title=None, truth=None, repeats=31, *, minimum_similari
     return payload
 
 
-def explorer_template(include_narrative=False, include_accounts=False, parliament_case=False):
+def attach_community(payload, result, capabilities, *, days=7, method="normalized", minimum=2,
+                     gap=3600, score=70, repeats=19, seed=17, comparison_limit=2_000_000):
+    """Attach fixed full-import comparisons. The browser/Node engine builds the windows."""
+    from .contextual import compare
+    from .core import parse_timestamp
+
+    config = result.manifest["config"]
+    period = result.manifest.get("period") or {}
+    stamps = [p.timestamp for p in result.posts]
+    settings = dict(days=days, method=method, minimum=minimum, gap=gap, score=score,
+                    platform="", overlap=0.25, shared=1, basis="reviewed")
+    for key, boundary in [("start", min), ("end", max)]:
+        value = config.get(key) or period.get(key)
+        if value or stamps:
+            timestamp = parse_timestamp(value) if value else boundary(stamps)
+            settings[key] = timestamp.date().isoformat()
+    reference = (compare(result, method=method, min_events=minimum, min_similarity=score, window_seconds=gap,
+                         seed=seed, repeats=repeats, comparison_limit=comparison_limit)
+                 if repeats else {"status": "skipped", "reason": "Reference experiments disabled at import."})
+    payload["community"] = dict(settings=settings, capabilities=capabilities, reference=reference)
+
+
+def explorer_template(include_narrative=False, include_accounts=False, parliament_case=False, include_community=False):
     template = Path(__file__).with_name("explorer.html").read_text(encoding="utf-8")
     assets = {"SCORER": "relationships.js", "REVIEW": "review.js",
               "NARRATIVE_PANEL": "narrative_desk.html", "NARRATIVE_SCRIPT": "narrative_desk.js"}
@@ -78,12 +113,19 @@ def explorer_template(include_narrative=False, include_accounts=False, parliamen
         if parliament_case:
             panel = Path(__file__).with_name("parliament_tour.html").read_text(encoding="utf-8") + panel
             script += "\n" + Path(__file__).with_name("parliament_tour.js").read_text(encoding="utf-8")
-    return template.replace("__OBSERVATORY_ACCOUNT_PANEL__", panel).replace("__OBSERVATORY_ACCOUNT_SCRIPT__", script)
+    template = template.replace("__OBSERVATORY_ACCOUNT_PANEL__", panel).replace("__OBSERVATORY_ACCOUNT_SCRIPT__", script)
+    panel = script = ""
+    if include_community:
+        panel = Path(__file__).with_name("community_desk.html").read_text(encoding="utf-8")
+        script = "\n".join(Path(__file__).with_name(name).read_text(encoding="utf-8")
+                           for name in ("communities.js", "community_desk.js"))
+        script += "\nstartCommunityDesk(data);"
+    return template.replace("__OBSERVATORY_COMMUNITY_PANEL__", panel).replace("__OBSERVATORY_COMMUNITY_SCRIPT__", script)
 
 
 def render_html(payload):
     template = explorer_template("narrative" in payload, "accounts" in payload,
-                                 payload.get("case_study", {}).get("id") == "uk-parliament")
+                                 payload.get("case_study", {}).get("id") == "uk-parliament", "community" in payload)
     # The JSON lives inside a script element. Escape '<' even for application/json
     # so imported text cannot terminate that element with a closing script tag.
     encoded = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c").replace(
@@ -155,5 +197,6 @@ def _with_linked_context(result):
 def save_report(payload, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_html(payload), encoding="utf-8")
+    # Rebuild the same bytes as the LF-normalized offline examples on every OS.
+    path.write_text(render_html(payload), encoding="utf-8", newline="\n")
     return path

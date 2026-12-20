@@ -23,7 +23,11 @@ def normalize_text(text):
 
 def tokenize(text):
     """Unicode word tokens; no stemming, stopword list, or language inference."""
-    return re.findall(r"[^\W_]+", normalize_text(text), flags=re.UNICODE)
+    return _tokens(normalize_text(text))
+
+
+def _tokens(normalized):
+    return re.findall(r"[^\W_]+", normalized, flags=re.UNICODE)
 
 
 def tfidf_vectors(texts):
@@ -47,7 +51,9 @@ def similarity_score(left, right, method):
     if method in {"url", "text", "exact", "normalized"}:
         return 100.0 if left and left == right else 0.0
     if method == "jaccard":
-        return 100 * len(left & right) / len(left | right) if left or right else 0.0
+        overlap = len(left & right)
+        union_size = len(left) + len(right) - overlap
+        return 100 * overlap / union_size if union_size else 0.0
     if method == "tfidf":
         dot = sum(v * right.get(t, 0) for t, v in left.items())
         return 100.0 if math.isclose(dot, 1, rel_tol=0, abs_tol=1e-12) else min(100.0, 100 * dot)
@@ -107,7 +113,7 @@ def content_evidence(posts, method="jaccard", min_similarity=0, window_seconds=9
     elif method == "normalized":
         prepared = norms
     elif method == "jaccard":
-        prepared = [set(tokenize(p.text)) for p in posts]
+        prepared = [set(_tokens(text)) for text in norms]
     elif method == "tfidf":
         prepared = tfidf_vectors([p.text for p in posts])
     else:
@@ -123,7 +129,7 @@ def content_evidence(posts, method="jaccard", min_similarity=0, window_seconds=9
     equality = method in {"url", "text", "exact", "normalized"}
     index = defaultdict(set)
     recent = deque()
-    active = set()
+    active_counts = Counter()
     result, comparisons = [], 0
     for i, post in enumerate(posts):
         if (lo is not None and stamps[i] < lo) or (hi is not None and stamps[i] > hi):
@@ -133,22 +139,40 @@ def content_evidence(posts, method="jaccard", min_similarity=0, window_seconds=9
         keys = [prepared[i]] if equality else list(prepared[i]) if indexed else []
         while recent and stamps[i] - stamps[recent[0][0]] > window_seconds:
             old, old_keys = recent.popleft()
-            active.remove(old)
+            author = posts[old].account_id
+            active_counts[author] -= 1
+            if not active_counts[author]:
+                del active_counts[author]
             for key in old_keys:
                 index[key].discard(old)
                 if not index[key]:
                     del index[key]
-        candidates = set().union(*(index.get(k, ()) for k in keys)) if indexed else active
-        for j in sorted(candidates):
+        if active_counts[post.account_id] == len(recent):
+            # Even a dense window has no candidates if all posts are by this author.
+            candidates = ()
+        elif equality:
+            candidates = sorted(index.get(prepared[i], ()))
+        elif indexed:
+            candidates = sorted(set().union(*(index.get(k, ()) for k in keys)))
+        else:
+            # The deque already follows (timestamp, post ID) order.
+            candidates = (j for j, _ in recent)
+        for j in candidates:
             if posts[j].account_id == post.account_id:
                 continue
             comparisons += 1
             if comparisons > comparison_limit:
-                raise ValueError("Too many content comparisons; narrow the period/window, raise the lexical floor, or explicitly increase comparison_limit")
+                hint = (" A positive --min-similarity enables token indexing for this method."
+                        if method in {"jaccard", "tfidf"} and min_similarity == 0 else "")
+                raise ValueError(
+                    f"Too many content comparisons for {method} (gap {window_seconds:g}s, floor {min_similarity:g}). "
+                    f"Cross-account candidate {comparisons:,} exceeds the per-call limit of {comparison_limit:,}. "
+                    "Narrow the input dates or --max-window-days, restrict --methods, "
+                    "or use --skip-references for fixed reference runs." + hint)
             score = similarity_score(prepared[i], prepared[j], method)
             if score < min_similarity:
                 continue
-            a, b = sorted((i, j), key=lambda k: posts[k].account_id)
+            a, b = (i, j) if post.account_id < posts[j].account_id else (j, i)
             result.append({"a": posts[a].account_id, "b": posts[b].account_id,
                            "post_a": posts[a].post_id, "post_b": posts[b].post_id,
                            "time_a": stamps[a], "time_b": stamps[b],
@@ -156,7 +180,7 @@ def content_evidence(posts, method="jaccard", min_similarity=0, window_seconds=9
                            "similarity": score, "method": method,
                            "event_a": event_keys[a], "event_b": event_keys[b]})
         recent.append((i, keys))
-        active.add(i)
+        active_counts[post.account_id] += 1
         for key in keys:
             index[key].add(i)
     return {"evidence": result, "method": method, "minimum_similarity": min_similarity,

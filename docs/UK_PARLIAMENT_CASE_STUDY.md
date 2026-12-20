@@ -37,7 +37,7 @@ Open **Experiment** to inspect the two seeded, 19-shuffle reference runs. Their 
 
 ## Rebuild from the frozen inputs
 
-From the checkout or extracted release, run this with Python 3.10 or newer. The default output is the ready-to-open HTML at the project root. Use the optional JSON output to inspect all posts, annotations, observation timestamps, model provenance and comparison evidence.
+From the checkout or extracted release, run this with Python 3.10 or newer. The default output is the ready-to-open HTML under `reports/`. Use the optional JSON output to inspect all posts, annotations, observation timestamps, model provenance and comparison evidence.
 
 ```sh
 python tools/build_parliament_case.py --out outputs/parliament/UK_Parliament_Observatory.html --json outputs/parliament/report.json

@@ -1,0 +1,44 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Core analysis and ingestion
+        run: python -m unittest tests.test_analysis tests.test_ingest.RealFixtureTests tests.test_narrative tests.test_quick tests.test_local_app tests.test_quick_workflow
+      - name: Build and verify distributions
+        run: |
+          python -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0
+          python tools/package_release.py
+          python -m build --no-isolation
+          python tools/validate_release.py --packages dist
+      - name: Exercise the installed wheel outside the source tree
+        run: |
+          python -m venv "$RUNNER_TEMP/core"
+          "$RUNNER_TEMP/core/bin/python" -m pip install --no-index dist/*.whl
+          cd "$RUNNER_TEMP"
+          core/bin/influence-observatory analyze --help
+          core/bin/python -m influence_observatory --demo --out outputs/demo.html
+          core/bin/influence-observatory --accounts --input "$GITHUB_WORKSPACE/data/park_policy.jsonl" --out outputs/park.html
+          test -s outputs/demo.html && test -s outputs/park.json
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+      - run: python -m unittest discover -s tests -v
+      - run: npm run test:review

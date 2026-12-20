@@ -636,7 +636,7 @@ Word tokens use Unicode letter/number runs. This is transparent but not a full
 multilingual tokenizer: compounds, morphology, CJK word segmentation and sarcasm
 need special care. There is no stemming or hidden stopword list.
 """)
-code(definitions('content', 'normalize_text', 'tokenize', 'tfidf_vectors', 'similarity_score'))
+code(definitions('content', 'normalize_text', '_tokens', 'tokenize', 'tfidf_vectors', 'similarity_score'))
 code("""
 assert normalize_text('Ｆｏｏ  BAR') == 'foo bar'
 assert 'Ｆｏｏ  BAR' != 'foo bar'
@@ -684,8 +684,9 @@ case. An explicit comparison guard raises an error rather than silently dropping
 matches. The limit counts cross-account candidates per collector call, including
 each observed or shuffled reference run. Same-account pairs do not consume it.
 The fixed references retain their own labeled windows, independently of the export
-window. Exporting a higher lexical score floor or shorter period reduces analytical
-work, but a reference may still require an explicitly larger comparison budget.
+window. Raising an already positive lexical floor can reduce the number of saved
+witnesses while leaving the candidate count unchanged. To reduce comparisons, try
+a shorter period or gap. A burst of simultaneous posts still fits a zero gap.
 
 Retain **all** qualifying witnesses, including repeated posts: a later date filter
 might exclude the globally closest pair. Counting distinct events is a separate step.

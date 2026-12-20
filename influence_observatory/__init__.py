@@ -1,3 +1,3 @@
-"""A small, inspectable laboratory for coordinated sharing analysis."""
+"""Offline exploration of content similarity, timing, account histories and narrative evidence."""
 
-__version__ = "0.6.5"
+__version__ = "0.7.1"
